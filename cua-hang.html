@@ -882,17 +882,23 @@ a[style*="rgba(244,242,237,0.75)"], a[style*="rgba(244, 242, 237, 0.75)"] {
         <span style="color: #1B1D1F">{{ detail.name }}</span>
       </div>
 
-      <div data-m="detail-grid" style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px; align-items: start">
+      <div data-m="detail-grid" style="display: grid; grid-template-columns: {{ detail.gridCols }}; gap: 80px; align-items: start">
+        <sc-if value="{{ detail.hasMain }}" hint-placeholder-val="{{ true }}">
         <div>
           <div style="width: 100%; aspect-ratio: 4 / 3; background: #EAE7DE; overflow: hidden">
             <image-slot id="{{ detail.slotMain }}" shape="rect" fit="contain" src="{{ detail.src }}" placeholder="{{ detail.ph1 }}"></image-slot>
           </div>
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px">
-            <div style="aspect-ratio: 4 / 3; background: #EAE7DE; overflow: hidden"><image-slot id="{{ detail.slot2 }}" shape="rect" fit="contain" placeholder="{{ detail.ph2 }}"></image-slot></div>
-            <div style="aspect-ratio: 4 / 3; background: #EAE7DE; overflow: hidden"><image-slot id="{{ detail.slot3 }}" shape="rect" fit="contain" placeholder="{{ detail.ph3 }}"></image-slot></div>
-            <div style="aspect-ratio: 4 / 3; background: #EAE7DE; overflow: hidden"><image-slot id="{{ detail.slot4 }}" shape="rect" fit="cover" placeholder="{{ detail.ph4 }}"></image-slot></div>
+          <!-- 11/12/2026: anh phu chi render tu anh that trong du lieu san pham (p.gallery),
+               da tai duoc. Khong co anh phu thi khong co khung/luoi anh phu nao. -->
+          <sc-if value="{{ detail.hasGallery }}" hint-placeholder-val="{{ false }}">
+          <div data-m="detail-gallery" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px">
+            <sc-for list="{{ detail.gallery }}" as="g" hint-placeholder-count="0">
+            <div style="aspect-ratio: 4 / 3; background: #EAE7DE; overflow: hidden"><image-slot id="{{ g.slotId }}" shape="rect" fit="contain" src="{{ g.src }}"></image-slot></div>
+            </sc-for>
           </div>
+          </sc-if>
         </div>
+        </sc-if>
 
         <div data-m="detail-info" style="position: sticky; top: 150px">
           <p style="margin: 0 0 14px; font-size: 10px; letter-spacing: 0.22em; color: #6E6759">{{ seasonLabel }} · {{ detail.tierLabel }}</p>
@@ -1389,6 +1395,25 @@ function isSun(p) { return SUN_RE.test([p.material, p.shape, p.name].join(" "));
    thanh the trong. Mot tab ma moi san pham deu la ban giu cho thi an tab do; du lieu
    goc van giu nguyen de bo sung sau. */
 function isPlaceholderProduct(p) { return !String(p.name || "").trim() && !p.img; }
+/* 11/12/2026: anh phu cua trang chi tiet san pham. Truoc day trang chi tiet luon ve
+   3 o anh phu co dinh (cang kinh / goc 3/4 / khi deo) du san pham khong co anh nao,
+   nen moi trang san pham hien 3 o trong. Gio anh phu chi lay tu p.gallery: mang ten
+   file anh that trong uploads-opt, vd. gallery: ["ten-anh-side.jpg", "ten-anh-34.jpg"].
+   Bo qua phan tu rong, trung anh chinh, hoac con nguyen chu placeholder/template.
+   Them anh phu that cho san pham nao thi chi can them truong gallery cho san pham do. */
+function galleryImages(p) {
+  const list = p && Array.isArray(p.gallery) ? p.gallery : [];
+  const seen = new Set([p && p.img]);
+  const out = [];
+  list.forEach(f => {
+    const name = typeof f === "string" ? f.trim() : "";
+    if (!name || seen.has(name) || /placeholder|\{\{/i.test(name)) return;
+    seen.add(name);
+    const url = imgSrc(name);
+    if (url) out.push(url);
+  });
+  return out;
+}
 const SUN_KEY = "SUN";
 const CATALOG = {
   SS26: {
@@ -1700,7 +1725,7 @@ const TXT = {
     material: "MATERIAL", size: "SIZE", weight: "WEIGHT", fit: "FIT", origin: "ORIGIN",
     alsoLike: "YOU MAY ALSO LIKE",
     ctaStore: "TRY ON AND BUY IN STORE · 147A LÊ DUẨN · 8:00–21:30",
-    phFront: "Product photo — front view", phSide: "Product photo — side / temple", phAngle: "Product photo — 3/4 angle", phWorn: "Product photo — worn on model",
+    phFront: "Product photo — front view",
     bag: "Shopping bag", bagEmpty: "Your bag is empty.", browse: "BROWSE THE COLLECTION", remove: "REMOVE",
     orderSummary: "ORDER SUMMARY", subtotal: "Subtotal", shipping: "Shipping", total: "Total", checkout: "CHECKOUT",
     checkoutNote: "Prescription details are collected after checkout, or fitted free at the Cửa Nam studio.",
@@ -1760,7 +1785,7 @@ const TXT = {
     material: "Chất liệu", size: "Kích thước", weight: "Trọng lượng", fit: "Dáng kính", origin: "Xuất xứ",
     alsoLike: "Có thể bạn cũng thích",
     ctaStore: "THỬ VÀ MUA TẠI CỬA HÀNG · 147A LÊ DUẨN · 8:00–21:30",
-    phFront: "Ảnh sản phẩm — mặt trước", phSide: "Ảnh sản phẩm — càng kính", phAngle: "Ảnh sản phẩm — góc 3/4", phWorn: "Ảnh sản phẩm — khi đeo",
+    phFront: "Ảnh sản phẩm — mặt trước",
     bag: "Giỏ hàng", bagEmpty: "Giỏ hàng của bạn đang trống.", browse: "Xem bộ sưu tập", remove: "Xóa",
     orderSummary: "Tóm tắt đơn hàng", subtotal: "Tạm tính", shipping: "Vận chuyển", total: "Tổng cộng", checkout: "Thanh toán",
     checkoutNote: "Thông tin đơn kính được thu thập sau khi thanh toán, hoặc lắp miễn phí tại cửa hàng Cửa Nam.",
@@ -3505,7 +3530,7 @@ const LEARN_ARTICLES = [  { id: "crizal-natural-look", imgId: "learn-crizal-cove
     related: ["essilor-lenses", "zeiss-lenses", "contacts-vs-glasses", "choosing-frames-face-shape"]
   }
 ];class Component extends DCLogic {
-  state = { season: null, filter: "all", view: "home", learnPage: 1, learnCategory: "all", pid: null, qty: 1, colorIdx: 0, lens: "sun", cart: [], lang: "vi", page: 1, searchQuery: "", searchResults: [], infoTab: "faq", authMode: "login", authName: "", authEmail: "", authPassword: "", authError: "", authUser: null, catalog: JSON.parse(JSON.stringify(CATALOG)) };
+  state = { season: null, filter: "all", view: "home", learnPage: 1, learnCategory: "all", pid: null, qty: 1, colorIdx: 0, lens: "sun", cart: [], lang: "vi", page: 1, searchQuery: "", searchResults: [], infoTab: "faq", authMode: "login", authName: "", authEmail: "", authPassword: "", authError: "", authUser: null, imgOk: {}, catalog: JSON.parse(JSON.stringify(CATALOG)) };
 
   componentDidMount() {
     // Ngon ngu mac dinh cua "/" la tieng Viet, khop <html lang="vi">, canonical,
@@ -3679,11 +3704,31 @@ const LEARN_ARTICLES = [  { id: "crizal-natural-look", imgId: "learn-crizal-cove
   // one silently replaced the earlier, so image priming never ran after a
   // re-render (page / filter / season / search / product change). Merged here.
   componentDidUpdate() {
+    this.checkGallery();
     this.schedulePrime();
     this.observeMap();
     this.updateSEO();
     const open = this.state.view === "article" ? this.state.articleId : null;
     if (open !== this._trackedArticle) { this._trackedArticle = open; this.scheduleView(open); }
+  }
+
+  // 11/12/2026: anh phu chi duoc hien sau khi tai thanh cong. Anh thieu hoac loi
+  // thi khong bao gio co o anh (khong co o loi, khong co o trong).
+  checkGallery() {
+    if (this.state.view !== "product" || !this.state.pid) return;
+    const found = this.findProduct(this.state.pid);
+    if (!found) return;
+    const ok = this.state.imgOk || {};
+    if (!this._imgChecking) this._imgChecking = new Set();
+    galleryImages(found.p).forEach(url => {
+      if (url in ok || this._imgChecking.has(url)) return;
+      this._imgChecking.add(url);
+      const im = new Image();
+      const done = good => this.setState(s => ({ imgOk: Object.assign({}, s.imgOk, { [url]: good }) }));
+      im.onload = () => done(im.naturalWidth > 0);
+      im.onerror = () => done(false);
+      im.src = url;
+    });
   }
 
   // Leaflet (~150KB) + map tiles only load once the store section is close to
@@ -3836,7 +3881,8 @@ const LEARN_ARTICLES = [  { id: "crizal-natural-look", imgId: "learn-crizal-cove
     if (m) {
       const pid = decodeURIComponent(m[1]);
       // Ma san pham khong co trong danh muc: ve trang chu, khong hien bua mau dau tien.
-      if (!this.findProduct(pid)) { this.setState({ view: "home", pid: null }); history.replaceState(null, "", location.pathname); return; }
+      const found = this.findProduct(pid);
+      if (!found || isPlaceholderProduct(found.p)) { this.setState({ view: "home", pid: null }); history.replaceState(null, "", location.pathname); return; }
       this.setState({ view: "product", pid: pid });
       return;
     }
@@ -4202,19 +4248,18 @@ const LEARN_ARTICLES = [  { id: "crizal-natural-look", imgId: "learn-crizal-cove
       })),
       addProduct: () => this.addProduct(key),
       products: pageItems.map(x => Object.assign({}, this.tile(x), { remove: (e) => { e.stopPropagation(); this.removeProduct(key, x.id); } })),
-      related: relSeason.items.filter(x => x.id !== p.id).slice(0, 4).map(x => this.tile(x)),
+      related: relSeason.items.filter(x => x.id !== p.id && !isPlaceholderProduct(x)).slice(0, 4).map(x => this.tile(x)),
       detail: {
         name: PD.name(p, lang), shape: PD.shape(p, lang), size: p.size, weight: p.weight, fit: PD.fit(p, lang), material: PD.material(p, lang), origin: p.origin || "",
         tierLabel: ((t.tiers && t.tiers[p.tier]) || p.tier).toUpperCase(),
         slotMain: "frame-" + p.id,
         src: imgSrc(p.img),
-        slot2: "detail-" + p.id + "-side",
-        slot3: "detail-" + p.id + "-angle",
-        slot4: "detail-" + p.id + "-worn",
+        hasMain: !!p.img,
+        gridCols: p.img ? "1.15fr 1fr" : "1fr",
         ph1: t.phFront,
-        ph2: t.phSide,
-        ph3: t.phAngle,
-        ph4: t.phWorn,
+        gallery: galleryImages(p).filter(u => (this.state.imgOk || {})[u] === true)
+          .map((u, i) => ({ slotId: "detail-" + p.id + "-g" + (i + 2), src: u })),
+        hasGallery: galleryImages(p).some(u => (this.state.imgOk || {})[u] === true),
         was: this.price(p.was),
         now: this.price(p.now + extra),
         off: "",

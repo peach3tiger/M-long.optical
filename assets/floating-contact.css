@@ -1,7 +1,7 @@
-/* WhatsApp + Zalo contact — one component, two layouts.
+/* WhatsApp + Zalo contact (plus hotline on the VI/EN homepages) — one component, two layouts.
    Markup is written into each page by tools/floating-contact.py (edit there, not in pages).
-   >860px : two round floating buttons on the right.
-   <=860px: full-width fixed bottom bar (2 equal columns, icon + label). 860px is the site's
+   >860px : two or three round floating buttons on the right.
+   <=860px: full-width fixed bottom bar (2 or 3 equal columns, icon + label). 860px is the site's
             existing mobile breakpoint (the old .stickycta bar used the same one).
    z-index 150: above header (40), search results (60) and the old .stickycta (100);
    below the customer-feedback lightbox (.fbbox, 200) so an open photo is never covered. */
@@ -12,6 +12,7 @@
 .floating-contact__button svg{display:block;flex:none;width:34px;height:34px;pointer-events:none}
 .floating-contact__button--whatsapp{background:#25D366}
 .floating-contact__button--zalo{background:#0068FF}
+.floating-contact__button--call{background:#BC3333}
 .floating-contact__button--zalo svg{width:44px;height:44px}
 .floating-contact__label{display:none}
 .floating-contact__button:focus{outline:none}
@@ -25,7 +26,10 @@
   .floating-contact{left:0;right:0;bottom:0;flex-direction:row;gap:0;background:#22254F;border-top:1px solid rgba(244,242,237,.22);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 14px rgba(0,0,0,.12)}
   .floating-contact__button{flex:1 1 0;width:auto;height:64px;border-radius:0;box-shadow:none;background:transparent;gap:10px;color:#F4F2ED;transition:background-color .15s ease}
   .floating-contact__button + .floating-contact__button{border-left:1px solid rgba(244,242,237,.22)}
-  .floating-contact__button--whatsapp,.floating-contact__button--zalo{background:transparent}
+  .floating-contact__button--whatsapp,.floating-contact__button--zalo,.floating-contact__button--call{background:transparent}
+  .floating-contact--with-call .floating-contact__button{min-width:0;gap:6px}
+  .floating-contact--with-call .floating-contact__label{font-size:13px;letter-spacing:0;white-space:nowrap}
+  .floating-contact__button--call svg{width:26px;height:26px;color:#FF9292}
   .floating-contact__button:active{background:rgba(244,242,237,.08)}
   .floating-contact__button--whatsapp svg{width:26px;height:26px;color:#25D366}
   .floating-contact__button--zalo svg{width:30px;height:30px;border-radius:50%;background:#0068FF;color:#fff}

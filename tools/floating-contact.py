@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""WhatsApp + Zalo contact for every public page: ONE snippet, TWO languages.
+"""WhatsApp + Zalo contact for every public page, plus a hotline on both homepages.
 
 One component, two layouts (assets/floating-contact.css):
-  >860px  two round floating buttons on the right (labels hidden)
-  <=860px full-width fixed bottom bar, two equal columns, icon + label;
+  >860px  two or three round floating buttons on the right (labels hidden)
+  <=860px full-width fixed bottom bar, two or three equal columns, icon + label;
           it replaces the older per-page .stickycta bar, which the CSS hides.
 
 Writes the block below just before </body> of each page, between the markers.
 Language follows <html lang="..."> (vi / en); only the aria-labels differ.
 Styles: assets/floating-contact.css (linked from inside the block, so <head> is never touched).
 Clicks are already tracked by the site-wide listener in each page's <head>
-(wa.me -> whatsapp_click, zalo.me -> zalo_click, plus Meta Pixel Contact); no JS here.
+(wa.me -> whatsapp_click, zalo.me -> zalo_click, tel: -> call_click, plus Meta Pixel Contact); no JS here.
 
 Run from the repo root:  python3 tools/floating-contact.py
 Idempotent: re-running replaces the existing block. Run again after adding new pages.
@@ -24,6 +24,12 @@ END = '<!-- floating-contact:end -->'
 # Verified: same numbers as every existing contact link and the LocalBusiness schema.
 WA = 'https://wa.me/84777986999'
 ZALO = 'https://zalo.me/0777986999'
+TEL = 'tel:+84777986999'
+CALL_LABELS = {
+    'vi': ('Gọi Manh Long Optical: 0777 986 999', 'Gọi ngay'),
+    'en': ('Call Manh Long Optical: +84 777 986 999', 'Call now'),
+}
+CALL_ICON = '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z"/></svg>'
 
 LABELS = {
     'vi': ('Nhắn tin cho Manh Long Optical qua WhatsApp', 'Nhắn tin cho Manh Long Optical qua Zalo', 'Liên hệ nhanh'),
@@ -39,14 +45,18 @@ ZALO_ICON = ('<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"
              'font-size="15.5" font-weight="700" letter-spacing="-.2">Zalo</text></svg>')
 
 
-def block(lang):
+def block(lang, include_call=False):
     wa_label, zalo_label, group_label = LABELS[lang]
+    modifier = ' floating-contact--with-call' if include_call else ''
+    call_label, call_text = CALL_LABELS[lang]
+    call = (f'  <a class="floating-contact__button floating-contact__button--call" href="{TEL}" aria-label="{call_label}" title="{call_label}">{CALL_ICON}<span class="floating-contact__label">{call_text}</span></a>\n' if include_call else '')
     return (
         f'{START}\n'
         '<link rel="stylesheet" href="/assets/floating-contact.css">\n'
-        f'<div class="floating-contact" role="group" aria-label="{group_label}">\n'
+        f'<div class="floating-contact{modifier}" role="group" aria-label="{group_label}">\n'
         f'  <a class="floating-contact__button floating-contact__button--whatsapp" href="{WA}" target="_blank" rel="noopener noreferrer" aria-label="{wa_label}">{WA_ICON}<span class="floating-contact__label">WhatsApp</span></a>\n'
         f'  <a class="floating-contact__button floating-contact__button--zalo" href="{ZALO}" target="_blank" rel="noopener noreferrer" aria-label="{zalo_label}">{ZALO_ICON}<span class="floating-contact__label">Zalo</span></a>\n'
+        f'{call}'
         '</div>\n'
         f'{END}\n'
     )
@@ -80,7 +90,8 @@ def main():
         lang = 'vi' if (m and m.group(1).lower() == 'vi') else 'en'
         new = BLOCK_RE.sub('', text)
         idx = new.rfind('</body>')
-        new = new[:idx] + block(lang) + new[idx:]
+        include_call = path.relative_to(ROOT).as_posix() in {'index.html', 'en/index.html'}
+        new = new[:idx] + block(lang, include_call=include_call) + new[idx:]
         if new != text:
             path.write_text(new, encoding='utf-8')
             changed.append((path, lang))

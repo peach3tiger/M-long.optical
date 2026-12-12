@@ -143,6 +143,28 @@ footer a{color:#B7AB92}
 .stickycta a:first-child{background:#8A6A3B}
 @media(min-width:861px){.stickycta{display:none}footer{padding-bottom:36px}}
 footer .fpolicy{margin:26px auto 0;padding-top:20px;border-top:1px solid rgba(183,171,146,.35);max-width:760px}footer .fpolicy-h{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.2em;color:#F4F2ED}footer .fpolicy ul{list-style:none;margin:0;padding:0}footer .fpolicy li{margin:0 0 6px;font-size:14px;line-height:1.6}
+/* shop section (12/2026): H2 + paragraph + local photo linking to the YouTube Short. No YouTube request until a visitor follows the link; the consent-gated embed ships in a separate PR once a consent tool is live. */
+.shopvideo{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px;margin:44px 0 0;padding:24px 22px;background:#fff;border:1px solid var(--hair)}
+.shopvideo h2{margin:0 0 12px}
+.shopvideo__body p{margin:0 0 16px}
+.shopvideo__media{margin:4px auto 20px;width:100%;max-width:360px}
+.shopvideo__frame{position:relative;display:block;aspect-ratio:1/1;background:var(--navy);overflow:hidden;border:1px solid var(--hair)}
+.shopvideo__frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shopvideo__icon{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--navy);border:2px solid #F4F2ED;display:flex;align-items:center;justify-content:center}
+.shopvideo__icon svg{display:block;margin-left:4px}
+.shopvideo__frame:hover .shopvideo__icon,.shopvideo__frame:focus-visible .shopvideo__icon{background:#8A6A3B}
+.shopvideo__frame:focus-visible{outline:3px solid #8A6A3B;outline-offset:3px}
+.shopvideo__caption{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.shopvideo__nap{font-size:15px;margin:0 0 16px}
+.shopvideo__cta{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.shopvideo__cta a{flex:1 1 150px;min-height:48px;display:flex;align-items:center;justify-content:center;padding:10px 14px;border:1px solid var(--navy);color:var(--navy);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:center;text-decoration:none}
+.shopvideo__cta a:first-child{background:var(--navy);color:#F4F2ED}
+.shopvideo__cta a:hover{text-decoration:underline}
+@media(min-width:760px){
+  .shopvideo{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"head media" "body media" "cta media";align-items:start;padding:28px}
+  .shopvideo h2{grid-area:head}.shopvideo__body{grid-area:body}.shopvideo__cta{grid-area:cta}
+  .shopvideo__media{grid-area:media;margin:0;max-width:300px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -249,9 +271,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="note">Offers apply in store and may change; the staff confirm the final figure with you before anything is cut. Glasses are a vision aid; they do not reduce a prescription or cure short-sightedness. If your vision blurs suddenly, you see double, you have severe pain, or your eye is injured, go to an eye hospital rather than an optical shop.</div>
 
-<div class="cta"><h2>Looking for an Optical Shop in Hanoi?</h2>
-<p>Visit Manh Long Optical for prescription glasses, sunglasses, progressive lenses and a free eye test, whether you buy or not. Choose from around 1,000 frames with English-speaking staff. No appointment needed.</p>
-<p><strong>Manh Long Optical — 147A Le Duan, Cua Nam ward, Hanoi</strong><br>Open daily 8:00 – 21:30<br><a href="https://wa.me/84777986999" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+84777986999">+84 777 986 999</a> · <a href="https://zalo.me/0777986999" target="_blank" rel="noopener">Zalo</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=147A+L%C3%AA+Du%E1%BA%A9n,+C%E1%BB%ADa+Nam,+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener">Directions</a></p></div>
+<section class="shopvideo" id="shop-video" aria-labelledby="shop-video-h">
+<h2 id="shop-video-h">See Our Optical Shop in Hanoi</h2>
+<div class="shopvideo__body">
+<p>This 20-second clip is your walk into Manh Long Optical: in from the pavement at 147A Le Duan, near Hanoi Railway Station, through the door and along the counters where around 1,000 eyeglass frames are laid out to try. Come in any day between 8:00 and 21:30 without an appointment, have your eyes tested free of charge whether you buy or not, and talk through prescription glasses, lenses and prices in English with an optician before anything is cut. Until 12 February 2027, Essilor progressive lenses, Varilux included, come with a frame worth up to 1,850,000₫, and sunglasses at 850,000₫ are buy one, get one (prescription lenses sold separately). One offer per bill, in store only.</p>
+<p class="shopvideo__nap"><strong>Manh Long Optical — 147A Le Duan, Cua Nam ward, Hanoi</strong><br>Open daily 8:00 – 21:30 · <a href="https://zalo.me/0777986999" target="_blank" rel="noopener">Zalo</a> · <a href="tel:+84777986999">+84 777 986 999</a></p>
+</div>
+<div class="shopvideo__media">
+<a class="shopvideo__frame" href="https://www.youtube.com/shorts/rX-qSmVJwxI" target="_blank" rel="noopener" aria-label="Watch a 20-second look inside Manh Long Optical on YouTube (opens in a new tab)"><img src="/uploads-opt/ban-gong-kinh-manh-long-147a-600w.webp" srcset="/uploads-opt/ban-gong-kinh-manh-long-147a-300w.webp 300w, /uploads-opt/ban-gong-kinh-manh-long-147a-600w.webp 600w, /uploads-opt/ban-gong-kinh-manh-long-147a-900w.webp 900w" sizes="(min-width:760px) 300px, (min-width:400px) 360px, 90vw" width="600" height="800" loading="lazy" decoding="async" alt="The frame tables inside Manh Long Optical at 147A Le Duan, Hanoi, with hundreds of frames laid out under glass and along both walls"><span class="shopvideo__icon" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 22 24" fill="#F4F2ED" focusable="false"><path d="M0 0l22 12L0 24z"/></svg></span></a>
+<p class="shopvideo__caption">20 seconds, music only. <a href="https://www.youtube.com/shorts/rX-qSmVJwxI" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div>
+<p class="shopvideo__cta"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=147A+L%C3%AA+Du%E1%BA%A9n,+C%E1%BB%ADa+Nam,+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener">Get Directions</a><a href="https://wa.me/84777986999" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+84777986999">Call</a></p>
+</section>
 
 <nav class="related"><h2>Read next</h2><ul>
 <li><a href="/en/lenses.html">Lenses in Hanoi: what they cost and how to choose</a></li>

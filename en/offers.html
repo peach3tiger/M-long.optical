@@ -166,7 +166,7 @@ footer a{color:#B7AB92}
 .stickycta a:first-child{background:#8A6A3B}
 @media(min-width:861px){.stickycta{display:none}footer{padding-bottom:36px}}
 footer .fpolicy{margin:26px auto 0;padding-top:20px;border-top:1px solid rgba(183,171,146,.35);max-width:760px}footer .fpolicy-h{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.2em;color:#F4F2ED}footer .fpolicy ul{list-style:none;margin:0;padding:0}footer .fpolicy li{margin:0 0 6px;font-size:14px;line-height:1.6}
-/* shop section (12/2026): H2 + paragraph + local photo linking to the YouTube Short. No YouTube request until a visitor follows the link; the consent-gated embed ships in a separate PR once a consent tool is live. */
+/* shop section (12/2026): H2 + paragraph + consent-gated, click-to-load YouTube embed. Nothing is requested from YouTube unless the visitor has accepted the CookieYes category in VIDEO_CATEGORY AND presses play. */
 .shopvideo{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px;margin:44px 0 0;padding:24px 22px;background:#fff;border:1px solid var(--hair)}
 .shopvideo h2{margin:0 0 12px}
 .shopvideo__body p{margin:0 0 16px}
@@ -177,6 +177,14 @@ footer .fpolicy{margin:26px auto 0;padding-top:20px;border-top:1px solid rgba(18
 .shopvideo__icon svg{display:block;margin-left:4px}
 .shopvideo__frame:hover .shopvideo__icon,.shopvideo__frame:focus-visible .shopvideo__icon{background:#8A6A3B}
 .shopvideo__frame:focus-visible{outline:3px solid #8A6A3B;outline-offset:3px}
+.shopvideo__frame iframe,.shopvideo__play{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0}
+.shopvideo__play{background:var(--navy);cursor:pointer;display:block}
+.shopvideo__play[hidden]{display:none}
+.shopvideo__play:hover .shopvideo__icon,.shopvideo__play:focus-visible .shopvideo__icon{background:#8A6A3B}
+.shopvideo__play:focus-visible{outline:3px solid #8A6A3B;outline-offset:3px}
+.shopvideo__notice{font-size:13px;line-height:1.5;margin:8px 0 0;padding:10px 12px;background:var(--paper);border-left:3px solid var(--navy);color:var(--ink)}
+.shopvideo__notice[hidden]{display:none}
+.shopvideo__notice button,.shopvideo__notice a{font:inherit;color:var(--brass);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .shopvideo__caption{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.5}
 .shopvideo__nap{font-size:15px;margin:0 0 16px}
 .shopvideo__cta{display:flex;flex-wrap:wrap;gap:10px;margin:0}
@@ -301,11 +309,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="shopvideo__nap"><strong>Manh Long Optical — 147A Le Duan, Cua Nam ward, Hanoi</strong><br>Open daily 8:00 – 21:30 · <a href="https://zalo.me/0777986999" target="_blank" rel="noopener">Zalo</a> · <a href="tel:+84777986999">+84 777 986 999</a></p>
 </div>
 <div class="shopvideo__media">
-<a class="shopvideo__frame" href="https://www.youtube.com/shorts/rX-qSmVJwxI" target="_blank" rel="noopener" aria-label="Watch a 20-second look inside Manh Long Optical on YouTube (opens in a new tab)"><img src="/uploads-opt/ban-gong-kinh-manh-long-147a-600w.webp" srcset="/uploads-opt/ban-gong-kinh-manh-long-147a-300w.webp 300w, /uploads-opt/ban-gong-kinh-manh-long-147a-600w.webp 600w, /uploads-opt/ban-gong-kinh-manh-long-147a-900w.webp 900w" sizes="(min-width:760px) 300px, (min-width:400px) 360px, 90vw" width="600" height="800" loading="lazy" decoding="async" alt="The frame tables inside Manh Long Optical at 147A Le Duan, Hanoi, with hundreds of frames laid out under glass and along both walls"><span class="shopvideo__icon" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 22 24" fill="#F4F2ED" focusable="false"><path d="M0 0l22 12L0 24z"/></svg></span></a>
+<div class="shopvideo__frame"><button type="button" class="shopvideo__play" data-video="rX-qSmVJwxI" aria-label="Play video: a 20-second look inside Manh Long Optical in Hanoi (loads from YouTube)"><img src="/uploads-opt/ban-gong-kinh-manh-long-147a-600w.webp" srcset="/uploads-opt/ban-gong-kinh-manh-long-147a-300w.webp 300w, /uploads-opt/ban-gong-kinh-manh-long-147a-600w.webp 600w, /uploads-opt/ban-gong-kinh-manh-long-147a-900w.webp 900w" sizes="(min-width:760px) 300px, (min-width:400px) 360px, 90vw" width="600" height="800" loading="lazy" decoding="async" alt="The frame tables inside Manh Long Optical at 147A Le Duan, Hanoi, with hundreds of frames laid out under glass and along both walls"><span class="shopvideo__icon" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 22 24" fill="#F4F2ED" focusable="false"><path d="M0 0l22 12L0 24z"/></svg></span></button></div>
+<p class="shopvideo__notice" role="status" aria-live="polite" hidden>To play the video here, please allow Functional cookies in <button type="button" class="cky-banner-element">Cookie preferences</button>, or <a href="https://www.youtube.com/shorts/rX-qSmVJwxI" target="_blank" rel="noopener">watch it on YouTube</a>.</p>
 <p class="shopvideo__caption">20 seconds, music only. <a href="https://www.youtube.com/shorts/rX-qSmVJwxI" target="_blank" rel="noopener">Watch on YouTube</a></p>
 </div>
 <p class="shopvideo__cta"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=147A+L%C3%AA+Du%E1%BA%A9n,+C%E1%BB%ADa+Nam,+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener">Get Directions</a><a href="https://wa.me/84777986999" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+84777986999">Call</a></p>
 </section>
+<script>
+/* Shop video: two conditions before any request to YouTube - (1) consent for VIDEO_CATEGORY in CookieYes, (2) a press on Play.
+   Consent is only read (getCkyConsent, documented by CookieYes), never written here. Preferences reopen through the documented
+   "cky-banner-element" class on the notice button. Without CookieYes on the page the answer is always "no". */
+(function(){
+  var VIDEO_CATEGORY='functional'; /* embedded third-party media = CookieYes 'Functional' ("other third-party features"). If a later scan files YouTube cookies under another category, CookieYes' own iframe blocking still holds the video back until that category is accepted. */
+  var frame=document.querySelector('.shopvideo__frame');if(!frame)return;
+  var btn=frame.querySelector('.shopvideo__play'),note=document.querySelector('.shopvideo__notice');
+  if(!btn||!note)return;
+  function hasConsent(){
+    try{if(typeof window.getCkyConsent==='function'){var c=window.getCkyConsent();return !!(c&&c.categories&&c.categories[VIDEO_CATEGORY]===true);}}catch(e){}
+    return false;
+  }
+  function load(){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+btn.getAttribute('data-video')+'?rel=0&playsinline=1&autoplay=1'; /* starts on the visitor's own press of Play, never on page load */
+    f.title='A 20-second look inside Manh Long Optical, Hanoi';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;
+    note.hidden=true;btn.hidden=true;frame.appendChild(f);f.focus();
+  }
+  function unload(){var f=frame.querySelector('iframe');if(f)frame.removeChild(f);btn.hidden=false;}
+  btn.addEventListener('click',function(){if(hasConsent())load();else note.hidden=false;});
+  document.addEventListener('cookieyes_consent_update',function(){if(!hasConsent())unload();else note.hidden=true;});
+})();
+</script>
 
 <nav class="related"><h2>Read next</h2><ul>
 <li><a href="/en/lenses.html">Lenses in Hanoi: what they cost and how to choose</a></li>

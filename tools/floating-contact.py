@@ -2,9 +2,9 @@
 """WhatsApp + Zalo contact for every public page, plus a hotline on both homepages.
 
 One component, two layouts (assets/floating-contact.css):
-  >860px  two or three round floating buttons on the right (labels hidden)
-  <=860px full-width fixed bottom bar, two or three equal columns, icon + label;
-          it replaces the older per-page .stickycta bar, which the CSS hides.
+  >860px  two or three round floating buttons on the right, 62px (labels hidden)
+  <=860px the same round buttons at 52px, bottom-right; only the circles are tappable.
+          The older per-page .stickycta bar stays hidden by the CSS.
 
 Writes the block below just before </body> of each page, between the markers.
 Language follows <html lang="..."> (vi / en); only the aria-labels differ.

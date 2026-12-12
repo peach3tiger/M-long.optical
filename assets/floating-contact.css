@@ -3,6 +3,9 @@
    >860px : two or three round floating buttons on the right, 62px.
    <=860px: the same round buttons, 52px, bottom-right, clear of the screen edge and the
             iPhone home indicator. Only the circles are tappable; nothing spans the screen.
+            32px between buttons: Chrome moves a tap up to ~8px outside a button (and further
+            for a large finger contact) onto it; at 32px a tap in the middle of the gap hits
+            neither button even with a 40px-wide contact (tested 12/12/2026).
             (Until 12/12/2026 this was a full-width 64px bottom bar whose two or three links
             covered every pixel of the bottom strip, so any stray tap there opened a chat.)
    z-index 150: above header (40), search results (60) and the old .stickycta (100);
@@ -25,7 +28,7 @@
 
 /* ---------- Mobile: compact round buttons, bottom-right ---------- */
 @media (max-width:860px){
-  .floating-contact{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));gap:16px;pointer-events:none}
+  .floating-contact{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));gap:32px;pointer-events:none}
   .floating-contact__button{width:52px;height:52px;pointer-events:auto;touch-action:manipulation}
   .floating-contact__button svg{width:28px;height:28px}
   .floating-contact__button--zalo svg{width:38px;height:38px}

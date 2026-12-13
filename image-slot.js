@@ -438,7 +438,7 @@
 
   class ImageSlot extends HTMLElement {
     static get observedAttributes() {
-      return ['shape', 'radius', 'mask', 'fit', 'placeholder', 'src', 'id', 'credit', 'credit-href'];
+      return ['shape', 'radius', 'mask', 'fit', 'placeholder', 'src', 'id', 'credit', 'credit-href', 'alt'];
     }
 
     /** Duplicate-slide hook (called by deck-stage, see its
@@ -1167,6 +1167,8 @@
           y: stored && Number.isFinite(stored.y) ? stored.y : 0,
         };
       }
+      // 13/12/2026: chuyen alt cua the <image-slot> vao <img> ben trong (truoc day luon rong).
+      { const a = this.getAttribute('alt') || ''; this._img.alt = a.indexOf('{{') === -1 ? a : ''; }
       this._cap.textContent = this.getAttribute('placeholder') || 'Drop an image';
       // Toggle via style.display — the [hidden] attribute alone loses to
       // the display:flex / display:block rules in the stylesheet above.

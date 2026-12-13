@@ -92,13 +92,6 @@ CONTENT = {
     contact_label='Liên hệ',
     directions_label='Đường đi',
     directions_link='Mở Google Maps',
-    policies_label='Chính sách',
-    policies=[('/dieu-khoan-dich-vu.html', 'Điều khoản dịch vụ'),
-              ('/chinh-sach-thanh-toan.html', 'Chính sách thanh toán'),
-              ('/chinh-sach-giao-hang.html', 'Chính sách giao hàng'),
-              ('/chinh-sach-bao-hanh.html', 'Chính sách bảo hành'),
-              ('/chinh-sach-doi-tra.html', 'Chính sách đổi trả'),
-              ('/chinh-sach-bao-mat.html', 'Chính sách bảo mật và quyền riêng tư')],
     home='/',
     footer_links=[('/cua-hang.html#collection', 'Bộ sưu tập', ''),
                   ('/trong-kinh.html', 'Tròng kính', ''),
@@ -110,7 +103,6 @@ CONTENT = {
                   (MAIL, 'Liên hệ', '')],
     base_lines=['Manh Long Optical Co., Ltd. · Hà Nội',
                 '147A Lê Duẩn, Phường Cửa Nam, Hà Nội · Mở 8:00 – 21:30 hằng ngày · 0777 986 999'],
-    policies_aria='Chính sách',
     nb_title='Mạnh Long Optical gần với:',
     nb_intro='Cửa hàng tại 147A Lê Duẩn nằm gần nhiều điểm tham quan nổi tiếng của Hà Nội. Xem khoảng cách, thời gian đi bộ và chỉ đường trên Google Maps.',
     nb_caption='Khoảng cách và thời gian đi bộ từ Mạnh Long Optical, 147A Lê Duẩn',
@@ -135,13 +127,6 @@ CONTENT = {
     contact_label='Contact',
     directions_label='Directions',
     directions_link='Open Google Maps',
-    policies_label='Policies',
-    policies=[('/en/terms-of-service.html', 'Terms of Service'),
-              ('/en/payment-policy.html', 'Payment Policy'),
-              ('/en/delivery-policy.html', 'Delivery Policy'),
-              ('/en/warranty-policy.html', 'Warranty Policy'),
-              ('/en/returns-policy.html', 'Return &amp; Exchange Policy'),
-              ('/en/privacy-policy.html', 'Privacy Policy')],
     home='/en/',
     footer_links=[('/cua-hang.html?lang=en#collection', 'Frames', ''),
                   ('/en/lenses.html', 'Lenses', ''),
@@ -153,7 +138,6 @@ CONTENT = {
                   (MAIL, 'Contact', '')],
     base_lines=['Manh Long Optical · Hanoi',
                 '147A Le Duan, Cua Nam, Ha Noi · Open 8:00 – 21:30 daily · 0777 986 999'],
-    policies_aria='Policies',
     nb_title='Manh Long Optical near:',
     nb_intro="Our store at 147A Le Duan is near many of Hanoi's popular attractions. See walking distances, times and directions on Google Maps.",
     nb_caption='Walking distance and time from Manh Long Optical, 147A Le Duan',
@@ -209,14 +193,14 @@ def render_nearby(c, lang):
       <p class="nb-note">{c['nb_note']}</p>
     </section>'''
 
-def render(c, lang):
+def render(c, lang, in_header=()):
     ext = 'target="_blank" rel="noopener"'
     addr = '<br>'.join(c['address_lines']) + '<br><a href="%s">%s</a>' % c['address_link']
-    pol = ''.join('<li><a href="%s">%s</a></li>' % p for p in c['policies'])
     # Site-wide footer, "home" variant. The link row keeps this page's footer links; the language
     # link and the mailto link of the old row are now the language switcher and the Email line.
-    nav = [(h, t) for h, t, l in c['footer_links'] if not l and not h.startswith('mailto:')]
-    alt = next(h for h, t, l in c['footer_links'] if l)
+    # Links the page header already shows are hidden on phones; the others stay visible.
+    nav = [(h, t, h in in_header) for h, t, l in c['footer_links'] if not l and not h.startswith('mailto:')]
+    alt = next(h for h, t, l in c['footer_links'] if l)   # the other homepage = this page's hreflang alternate
     footer = _site_footer().render(lang, alt, 'home', nav=nav)
     return f'''{START}
 <section class="storeblk">
@@ -233,7 +217,6 @@ def render(c, lang):
         <div><dt>{c['hours_label']}</dt><dd>{'<br>'.join(c['hours_lines'])}</dd></div>
         <div><dt>{c['contact_label']}</dt><dd><a href="{TEL}">0777 986 999</a><br><a href="{ZALO}" {ext}>Zalo</a> · <a href="{WA}" {ext}>WhatsApp</a><br><a href="{MAIL}">mlong.optical@gmail.com</a></dd></div>
         <div><dt>{c['directions_label']}</dt><dd><a href="{MAP_DIR}" {ext}>{c['directions_link']}</a></dd></div>
-        <div class="spolicy-group"><dt>{c['policies_label']}</dt><dd><ul class="spolicy" aria-label="{c['policies_aria']}">{pol}</ul></dd></div>
       </dl>
     </div>
 {render_nearby(c, lang)}
@@ -246,7 +229,8 @@ def apply(lang):
     c = CONTENT[lang]
     f = ROOT / c['file']
     s = f.read_text(encoding='utf-8')
-    block = render(c, lang)
+    hdr = re.search(r'<header\b[\s\S]*?</header>', s)
+    block = render(c, lang, set(re.findall(r'href="([^"]+)"', hdr.group(0))) if hdr else ())
     if START in s:
         s = re.sub(re.escape(START) + r'[\s\S]*?' + re.escape(END), lambda m: block, s, count=1)
     else:

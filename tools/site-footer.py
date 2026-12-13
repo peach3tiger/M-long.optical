@@ -9,7 +9,12 @@ Layout (assets/site-footer.css):
 
 Writes the block between the markers below in place of each page's <footer>. The stylesheet is
 linked from inside the block, so <head> is never touched. Language follows <html lang="...">.
-The language switcher points to the same page the header's EN | VI toggle points to.
+
+Language switcher target, in this order (see other_lang_href):
+  1. the page's own hreflang alternate for the other language (the declared translation);
+  2. LANG_FALLBACK below, for pages that have no translation and already linked somewhere specific;
+  3. the header's EN | VI toggle target;
+  4. the other language's homepage.
 
 Three variants, same template:
   page   every article, policy, landing and listing page (inner width 1080px)
@@ -143,7 +148,7 @@ def grid(lang, switch, home_link=None):
         <ul class="sf-contact">
           <li><span class="sf-k">{c['k_phone']}</span><a href="{TEL}">{c['phone']}</a></li>
           <li><span class="sf-k">{c['k_mail']}</span><a href="{MAIL}">{EMAIL}</a></li>
-          <li><span class="sf-k">{c['k_chat']}</span><span class="sf-pair"><a href="{WA}" {ext}>WhatsApp</a><span class="sf-sep" aria-hidden="true">·</span><a href="{ZALO}" {ext}>Zalo</a></span></li>
+          <li class="sf-chat"><span class="sf-k">{c['k_chat']}</span><span class="sf-pair"><a href="{WA}" {ext}>WhatsApp</a><span class="sf-sep" aria-hidden="true">·</span><a href="{ZALO}" {ext}>Zalo</a></span></li>
         </ul>
         <ul class="sf-social" aria-label="{c['social_aria']}">{social}</ul>
       </div>
@@ -158,26 +163,29 @@ def grid(lang, switch, home_link=None):
       </nav>'''
 
 
-def switch_link(lang, href):
+def switch_link(lang, href, exact=True):
+    """`exact` = href is this page's declared translation; only then does the link say "this page"."""
     c = CONTENT[lang]
-    return '<a href="%s" hreflang="%s" lang="%s" aria-label="%s">%s</a>' % (
-        href, c['other_code'], c['other_code'], c['other_aria'], c['other_lang'])
+    aria = ' aria-label="%s"' % c['other_aria'] if exact else ''
+    return '<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
+        href, c['other_code'], c['other_code'], aria, c['other_lang'])
 
 
 def bottom(lang, year, company=False):
     c = CONTENT[lang]
     extra = '\n      <p>%s</p>' % c['company'] if company else ''
     return f'''    <div class="sf-bottom">
-      <p>© <span class="sf-year">{year}</span> Manh Long Optical. All rights reserved.</p>{extra}
+      <p>© <span class="sf-year">{year}</span> Manh Long Optical.<span class="sf-arr"> All rights reserved.</span></p>{extra}
     </div>'''
 
 
-def render(lang, alt_href, variant='page', nav=None):
-    """Full block for a static page. `nav` (home variant) is a list of (href, text) links."""
+def render(lang, alt_href, variant='page', nav=None, exact=True):
+    """Full block for a static page. `nav` (home variant) is a list of (href, text, in_header):
+    links the page header already shows are hidden on phones (class sf-inhdr), the rest stay."""
     c = CONTENT[lang]
     navrow = ''
     if nav:
-        items = ''.join('<a href="%s">%s</a>' % l for l in nav)
+        items = ''.join('<a href="%s"%s>%s</a>' % (h, ' class="sf-inhdr"' if dup else '', t) for h, t, dup in nav)
         navrow = '    <nav class="sf-nav" aria-label="%s">%s</nav>\n' % (c['nav_aria'], items)
     cls = 'site-footer' + ('' if variant == 'page' else ' site-footer--' + variant)
     return f'''{START}
@@ -185,7 +193,7 @@ def render(lang, alt_href, variant='page', nav=None):
 <footer class="{cls}">
   <div class="sf-wrap">
 {navrow}    <div class="sf-grid">
-{grid(lang, switch_link(lang, alt_href))}
+{grid(lang, switch_link(lang, alt_href, exact))}
     </div>
 {bottom(lang, YEAR, company=(variant == 'home'))}
   </div>
@@ -217,12 +225,31 @@ def render_store():
   {END}'''
 
 
+# Pages without a translation whose footer already pointed to a specific page in the other language.
+# Kept as on main until the owner decides (the header toggle of these two goes to /en/frames.html).
+LANG_FALLBACK = {
+    'gong-kinh-acetate.html': '/en/faq.html',
+    'gong-kinh-titanium.html': '/en/faq.html',
+}
+SITE = 'https://manhlongoptical.com'
+
+
 def other_lang_href(s, lang, rel):
-    """Where the header's EN | VI toggle sends the visitor; the footer switcher uses the same target."""
+    """(href, exact). exact=True when href is the page's own hreflang alternate for the other language."""
+    other = CONTENT[lang]['other_code']
+    for tag in re.findall(r'<link[^>]*rel="alternate"[^>]*>', s):
+        h = re.search(r'hreflang="([^"]+)"', tag)
+        u = re.search(r'href="([^"]+)"', tag)
+        if h and u and h.group(1).lower().split('-')[0] == other:
+            href = u.group(1)
+            return (href[len(SITE):] if href.startswith(SITE) else href) or '/', True
+    if rel in LANG_FALLBACK:
+        return LANG_FALLBACK[rel], False
     tog = re.search(r'<span class="langtog">.*?<a href="([^"]+)"', s, re.S)
     if tog:
-        return tog.group(1)
-    return CONTENT[lang]['other_home']   # pages without a header toggle (404)
+        href = tog.group(1)
+        return (href[len(SITE):] if href.startswith(SITE) else href) or '/', False
+    return CONTENT[lang]['other_home'], False   # pages without a header toggle (404)
 
 
 def page_lang(s):
@@ -264,7 +291,8 @@ def main():
             block = render_store()
         else:
             lang = page_lang(s)
-            block = render(lang, other_lang_href(s, lang, rel))
+            href, exact = other_lang_href(s, lang, rel)
+            block = render(lang, href, exact=exact)
         new = put(s, block, rel)
         (changed if new != s else same).append(rel)
         if new != s:

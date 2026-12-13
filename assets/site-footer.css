@@ -11,6 +11,7 @@ footer.site-footer{
   --sf-line:rgba(183,171,146,.3);
   --sf-max:1080px;--sf-pad:24px;
   --sf-fab:0px;                               /* room kept free for the floating contact buttons */
+  --sf-cky:0px;                               /* room kept free for the CookieYes revisit button */
   background:var(--sf-navy);color:var(--sf-paper);
   margin:0;border:0;padding:40px 0 calc(18px + env(safe-area-inset-bottom,0px));
   font-family:Archivo,'Archivo Fallback','Helvetica Neue',Arial,sans-serif;
@@ -62,7 +63,7 @@ footer.site-footer:lang(en) .sf-h,footer.site-footer :lang(en) .sf-h{letter-spac
 footer.site-footer:lang(en) .sf-k,footer.site-footer :lang(en) .sf-k{letter-spacing:.12em}
 
 /* ---------- bottom bar ---------- */
-footer.site-footer .sf-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;margin-top:28px;padding:14px var(--sf-fab) 0 0;border-top:1px solid var(--sf-line);font-size:12px;line-height:1.7;color:var(--sf-soft)}
+footer.site-footer .sf-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;margin-top:28px;padding:14px var(--sf-fab) 0 var(--sf-cky);border-top:1px solid var(--sf-line);font-size:12px;line-height:1.7;color:var(--sf-soft)}
 
 /* ---------- homepages and the store page: their own footer link row, above the columns ---------- */
 footer.site-footer .sf-nav{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 26px;padding:0 var(--sf-fab) 20px 0;border-bottom:1px solid var(--sf-line);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.7}
@@ -106,16 +107,14 @@ footer.site-footer .sf-set--en{display:none}
   [data-lang="vi"] footer.site-footer p.sf-h{letter-spacing:.02em !important}
   footer.site-footer .sf-bottom{margin-top:20px}
 }
-@media (max-width:400px){
+/* 360-374px: the two groups still fit side by side with links at 13px */
+@media (min-width:360px) and (max-width:374px){
   footer.site-footer .sf-links,footer.site-footer .sf-lang{font-size:13px}
-}
-@media (max-width:374px){
-  footer.site-footer .sf-links,footer.site-footer .sf-lang{font-size:12.5px}
   footer.site-footer .sf-h{font-size:10.5px}
   footer.site-footer .sf-grid{column-gap:12px}
 }
 /* Very narrow screens: one column. */
-@media (max-width:349px){
+@media (max-width:359px){
   footer.site-footer .sf-grid{grid-template-columns:minmax(0,1fr)}
 }
 /* Touch screens: every link is at least 44px tall. */
@@ -134,6 +133,29 @@ footer.site-footer .sf-set--en{display:none}
   footer.site-footer .sf-nav{gap:0 24px}
 }
 
+/* ---------- phones: compact spacing (after the touch rules above, so these win) ----------
+   Tap targets stay 44px and no text gets smaller; only the space between groups shrinks.
+   WhatsApp and Zalo are already on screen as the floating buttons at this width, so their text
+   links are not repeated here; they stay in the footer from 720px up. */
+@media (max-width:719px){
+  footer.site-footer{padding:24px 0 calc(14px + env(safe-area-inset-bottom,0px))}
+  footer.site-footer .sf-contact .sf-chat{display:none}
+  footer.site-footer .sf-name{margin-bottom:0}
+  footer.site-footer .sf-contact{margin-top:2px}
+  footer.site-footer .sf-social{margin-top:2px}
+  footer.site-footer .sf-grid{row-gap:14px}
+  footer.site-footer .sf-bottom{margin-top:16px;padding-top:10px}
+  footer.site-footer .sf-arr{display:none}   /* "All rights reserved." from 720px up; the line stays on one row here */
+  /* homepages: the links the header already shows at the top of the same page are not repeated */
+  footer.site-footer--home .sf-nav{margin:0 0 4px;padding-bottom:0;border-bottom:0}
+  footer.site-footer--home .sf-nav .sf-inhdr{display:none}
+}
+/* ...and the one or two that remain sit on the brand-name row, at its right end, instead of on a row of their own */
+@media (min-width:350px) and (max-width:719px){
+  footer.site-footer--home .sf-wrap{position:relative}
+  footer.site-footer--home .sf-nav{position:absolute;top:0;right:var(--sf-pad);margin:0;padding:0}
+}
+
 /* ---------- floating contact buttons (assets/floating-contact.css) ----------
    The buttons are fixed at the right edge. When the page is scrolled to its end they sit over the
    footer, so the footer keeps that strip empty wherever its content would otherwise reach it.
@@ -149,6 +171,17 @@ footer.site-footer .sf-set--en{display:none}
 @media (min-width:861px) and (max-width:1207px){footer.site-footer{--sf-fab:64px}}
 @media (min-width:861px) and (max-width:1367px){footer.site-footer--home{--sf-fab:64px}}
 @media (min-width:861px) and (max-width:1695px){footer.site-footer--store{--sf-fab:48px}}
+
+/* ---------- CookieYes revisit button ----------
+   After a visitor has made a cookie choice, CookieYes keeps a 45px round button fixed 15px from the
+   left and bottom edges (measured on the live site, 13/12/2026). At the end of the page it sits over
+   the copyright line, so that line starts to the right of it wherever the footer's content edge is
+   closer than 68px to the window edge. Columns and links are above the button and are not affected. */
+@media (max-width:1167px){footer.site-footer{--sf-cky:44px}}
+@media (max-width:1327px){footer.site-footer--home{--sf-cky:44px}}
+@media (max-width:1655px){footer.site-footer--store{--sf-cky:28px}}
+@media (max-width:860px){footer.site-footer--store{--sf-cky:48px}}
+@media (max-width:719px){footer.site-footer{--sf-cky:48px}}
 
 @media (prefers-reduced-motion:reduce){
   footer.site-footer a,footer.site-footer .sf-langbtn{transition:none}

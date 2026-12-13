@@ -12,8 +12,8 @@ linked from inside the block, so <head> is never touched. Language follows <html
 
 Language switcher target, in this order (see other_lang_href):
   1. the page's own hreflang alternate for the other language (the declared translation);
-  2. LANG_FALLBACK below, for pages that have no translation and already linked somewhere specific;
-  3. the header's EN | VI toggle target;
+  2. LANG_FALLBACK below (empty by default), for a page without a translation that needs its own target;
+  3. the header's EN | VI toggle target, so header and footer agree on pages without a translation;
   4. the other language's homepage.
 
 Three variants, same template:
@@ -225,12 +225,11 @@ def render_store():
   {END}'''
 
 
-# Pages without a translation whose footer already pointed to a specific page in the other language.
-# Kept as on main until the owner decides (the header toggle of these two goes to /en/frames.html).
-LANG_FALLBACK = {
-    'gong-kinh-acetate.html': '/en/faq.html',
-    'gong-kinh-titanium.html': '/en/faq.html',
-}
+# Pages without a translation can be given a specific target here: {'page.html': '/en/target.html'}.
+# Empty on purpose: such pages follow the header's EN | VI toggle, so header and footer always agree
+# (owner decision 13/12/2026: gong-kinh-acetate.html and gong-kinh-titanium.html -> /en/frames.html,
+# which is what their header toggle already points to). No hreflang is added for them.
+LANG_FALLBACK = {}
 SITE = 'https://manhlongoptical.com'
 
 

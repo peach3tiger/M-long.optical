@@ -222,8 +222,10 @@ debounced by 60 ms.
 python3 tools/search/build_search_index.py --check          # committed indexes equal a fresh build
 python3 tools/search/validate_search_index.py               # stale, duplicates, coverage, canonicals, engine stamp
 python3 tools/search/tests/coverage_v3.py                    # V3.0 Core release gate
-node tools/search/tests/run-regression.js                    # report only: the V2-era 207-query bar (V3.0 Core misses 5 by design)
-node tools/search/tests/run-regression.js                   # 207-query suite (88 exact #1, 193 top-5, 8 negatives)
+node tools/search/tests/run-regression.js                   # report only, not a release gate: V2-era 207-query suite (88 exact #1, 193 top-5, 8 negatives)
+                                                            # V3.0 Core measured 87/88, 192/193, 6/8 and exits 1 on 3 known cases:
+                                                            # "Essilor" ranks 3rd (not 1st); "bảo hiểm xe máy" and "car insurance" return results
+                                                            # (off-topic limitation, owner-accepted). Recorded in the V3.0 Core release evidence.
 node tools/search/tests/run-regression.js --cases tools/search/tests/search-holdout.json
 node tools/search/tests/run-independent.js --data tools/search/tests/search-heldout3-s10.json   # S10 held-out, frozen; run once per release candidate
 ML_ENGINE=/path/to/other/site-search.js node tools/search/tests/run-independent.js   # compare engine versions

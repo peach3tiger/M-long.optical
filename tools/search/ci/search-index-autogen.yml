@@ -1,15 +1,18 @@
-# Search V3.0 Lite — PROPOSED automatic index GENERATION. NOT ACTIVE.
-# It only runs once copied to .github/workflows/search-index-autogen.yml, which needs the owner's
-# separate approval. Difference from ci/search-index.yml: that file only VALIDATES (fails a PR when the
-# committed index is stale). This file GENERATES: after a content change reaches main it rebuilds the
-# four search JSON files and opens a pull request with them. It never pushes to main, so nothing is
-# deployed until the owner merges that PR (GitHub Pages publishes main as it is, unchanged).
+# Search V3.0 Core — automatic search index generation, revision 2.
+# Runs only from .github/workflows/search-index-autogen.yml (activated with owner approval) and needs the repository
+# setting "Allow GitHub Actions to create and approve pull requests". tools/search/ci/ holds the reference copy.
 #
-# Loop safety: the trigger ignores the generated JSON files, the job is skipped for github-actions[bot],
-# the bot branch is not a trigger branch, and a run with no diff exits without a PR.
-# Known GitHub behaviour: a PR opened with GITHUB_TOKEN does not start other workflows, so this job runs the
-# validator itself before opening the PR. Merge only when that job is green.
-name: Search index autogen (PROPOSED)
+# After a content change reaches main it rebuilds the four search JSON files from the LATEST main, validates
+# them and opens a Draft PR. It never pushes to main and never merges: merging that PR is the deployment step
+# and stays with the owner.
+#
+# One open bot PR at a time: a newer run closes older open bot PRs as superseded (their branches are kept).
+# A rerun for the same main commit does nothing (its branch already exists).
+# Loop safety: GITHUB_TOKEN pushes do not start push workflows; the job is skipped for github-actions[bot];
+# bot branches are not trigger branches; a run with no index change exits without a PR; this workflow does not
+# trigger on the generated JSON files. No "[skip ci]" in the bot commit: it would leave a required check
+# "Pending" and block the owner's merge.
+name: Search index autogen
 on:
   push:
     branches: [main]
@@ -36,38 +39,52 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
       - run: pip install -r tools/search/requirements.txt
-      - name: Generate indexes and re-stamp the engine version
+      - name: Generate indexes from the latest main and re-stamp the engine version
         run: |
           python3 tools/search/build_search_index.py
-          python3 tools/search/validate_search_index.py --stamp || true
+          python3 tools/search/validate_search_index.py --stamp
       - name: Stop when nothing changed
         id: diff
         run: |
           if git diff --quiet -- search-index.json search-body.json en/search-index.json en/search-body.json index.html en/index.html; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
-      - name: Validate the generated files (stale, duplicates, broken URLs, coverage)
+            echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Index already current: no pull request."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate the generated files and run the full-text coverage test
         if: steps.diff.outputs.changed == 'true'
-        run: python3 tools/search/validate_search_index.py
-      - name: Deterministic full-text coverage of the generated files
-        if: steps.diff.outputs.changed == 'true'
-        run: python3 tools/search/tests/coverage_v3.py
-      - name: Open a pull request (never pushes to main)
+        run: |
+          python3 tools/search/validate_search_index.py
+          python3 tools/search/tests/coverage_v3.py
+      - name: Open one Draft PR (never pushes to main)
         if: steps.diff.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          branch="bot/search-index-${GITHUB_SHA::8}"
+          head_sha="$(git rev-parse HEAD)"
+          branch="bot/search-index-${head_sha::8}"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "Branch $branch already exists: a PR for main ${head_sha::8} was opened before. Nothing to do."
+            exit 0
+          fi
+          older="$(gh pr list --base main --state open --limit 50 --json number,headRefName \
+                    --jq '.[] | select(.headRefName | startswith("bot/search-index-")) | .number')"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add search-index.json search-body.json en/search-index.json en/search-body.json index.html en/index.html
-          git commit -m "chore(search): regenerate search indexes [skip ci]"
+          git commit -m "chore(search): regenerate search indexes for main ${head_sha::8}"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" --draft \
-            --title "chore(search): regenerate search indexes for ${GITHUB_SHA::8}" \
-            --body "Generated by tools/search/build_search_index.py after a content change. Validator and the full-text coverage test passed in the job. Review the diff, then merge. Merging is the deployment step."
+          url="$(gh pr create --base main --head "$branch" --draft \
+            --title "chore(search): regenerate search indexes for main ${head_sha::8}" \
+            --body "Generated by tools/search/build_search_index.py from main ${head_sha}. The validator and the full-text coverage test passed in this job. Owner steps: open Files changed, then mark Ready for review (or approve the workflow run) so the Search index check runs on this PR, then merge. Merging is the deployment step.")"
+          echo "Opened $url"
+          for n in $older; do
+            gh pr close "$n" --comment "Superseded by $url (regenerated from a newer main commit). Branch kept."
+          done

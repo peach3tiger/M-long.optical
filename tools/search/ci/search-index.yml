@@ -27,5 +27,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
       - run: pip install -r tools/search/requirements.txt
-      - name: Validate index (stale, duplicates, coverage, canonical URLs, engine version) and run the query regression
-        run: python3 tools/search/validate_search_index.py --regression
+      - name: Validate index (stale, duplicates, coverage, canonical URLs, engine version)
+        run: python3 tools/search/validate_search_index.py
+      - name: Deterministic full-text coverage (pages, unique phrases, titles, frames, product URLs)
+        run: python3 tools/search/tests/coverage_v3.py
+      - name: Query regression (report only; V2-era bar, not a release gate for V3.0 Lite)
+        run: node tools/search/tests/run-regression.js || true

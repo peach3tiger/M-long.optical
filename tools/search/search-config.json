@@ -1,0 +1,319 @@
+{
+ "_comment": "Search V2.0 configuration. Edited by hand; read by tools/search/build_search_index.py and copied into each index file. Synonym groups must only join terms that mean the same thing; never join distinct lens products, technologies or conditions.",
+ "exclude_files": [
+  "404.html",
+  "googlea08b0e6d179dfe6a.html"
+ ],
+ "exclude_selectors": [
+  "nav",
+  "header",
+  "footer",
+  "form",
+  "button",
+  "select",
+  "script",
+  "style",
+  "svg",
+  "noscript",
+  "template",
+  "iframe",
+  "[hidden]",
+  "[aria-hidden=true]",
+  ".floating-contact",
+  "[class*=cky]",
+  "#cookieyes",
+  "#langbar",
+  ".la-crumb",
+  ".la-toc",
+  ".la-related",
+  ".la-more",
+  ".la-sources",
+  ".la-authorbox",
+  ".la-cta",
+  ".la-back",
+  ".skip-link"
+ ],
+ "boilerplate": {
+  "min_chars": 20,
+  "min_pages": 5,
+  "share": 0.08
+ },
+ "categories": {
+  "vi": [
+   [
+    "^/$",
+    "Trang chủ"
+   ],
+   [
+    "^/cua-hang\\.html$",
+    "Cửa hàng"
+   ],
+   [
+    "^/(chinh-sach|dieu-khoan)",
+    "Chính sách"
+   ],
+   [
+    "^/(uu-dai|khuyen-mai)",
+    "Ưu đãi"
+   ],
+   [
+    "^/lookbook",
+    "Đánh giá"
+   ],
+   [
+    "^/(thong-ke|so-lieu|tu-lieu)",
+    "Tư liệu"
+   ],
+   [
+    "^/cau-hoi-thuong-gap",
+    "Hỏi đáp"
+   ],
+   [
+    "^/(trong-kinh|tron-kinh|essilor|zeiss|varilux|crizal|transitions|photochromic|lens-coatings|blue-light|chiet-suat|chat-lieu|so-sanh|why-phones|kinh-chong-anh-sang-xanh|chong-phan-quang)",
+    "Tròng kính"
+   ],
+   [
+    "^/(gong-kinh|choosing-frames|chon-kinh-mat)",
+    "Gọng kính"
+   ],
+   [
+    "^/(do-mat|cat-kinh|kinh-ram-can|kinh-mat-gan-day|kinh-da-trong-ha-noi|dai-ly)",
+    "Dịch vụ"
+   ],
+   [
+    ".",
+    "Tìm hiểu"
+   ]
+  ],
+  "en": [
+   [
+    "^/en/$",
+    "Home"
+   ],
+   [
+    "^/en/(delivery|payment|privacy|returns|terms|warranty)-",
+    "Policy"
+   ],
+   [
+    "^/en/offers",
+    "Offers"
+   ],
+   [
+    "^/en/lookbook",
+    "Reviews"
+   ],
+   [
+    "^/en/faq",
+    "FAQ"
+   ],
+   [
+    "^/en/frames",
+    "Frames"
+   ],
+   [
+    "^/en/(eye-test|same-day|prescription-glasses|glasses-in-hanoi|progressive-glasses|sunglasses-hanoi)",
+    "Service"
+   ],
+   [
+    "^/en/learn/myopia-statistics",
+    "Data"
+   ],
+   [
+    "^/en/(learn/)?(essilor|zeiss|varilux|crizal|transitions|photochromic|lens-|lenses|chemi|tokai|premium-lenses|blue-light|is-anti-reflective|why-phones)",
+    "Lenses"
+   ],
+   [
+    "^/en/learn/choosing-frames",
+    "Frames"
+   ],
+   [
+    ".",
+    "Guide"
+   ]
+  ]
+ },
+ "page_keywords": {
+  "vi": {
+   "essilor-eyezen.html": "eyezen start boost stock crizal sapphire hr blueuv capture dualoptim mo i mat may tinh man hinh 1780000 2980000",
+   "trong-kinh-essilor-stellest.html": "stellest kiem soat can thi tre em halt airwear crizal rock 7200000 7500000",
+   "essilor-transitions-gen-s.html": "transitions gen s doi mau photochromic xtractive",
+   "transitions-gen-s-advantages.html": "transitions gen s uu diem doi mau",
+   "kinh-da-trong-la-gi.html": "kinh da trong la gi 2 trong hai trong bifocal progressive luy tien lao thi kinh doc varilux zeiss",
+   "varilux-comfort-max.html": "varilux comfort max da trong progressive lao thi",
+   "varilux-physio-extensee-review.html": "varilux physio extensee da trong danh gia",
+   "zeiss-smartlife-individual.html": "zeiss smartlife individual may do da trong",
+   "zeiss-lenses.html": "zeiss da trong progressive",
+   "zeiss-uvprotect.html": "zeiss uvprotect uv tia cuc tim",
+   "trong-kinh-chemi.html": "chemi trong san trong danh han quoc",
+   "trong-kinh-tokai.html": "tokai nhat ban 1.76 chiet suat cao",
+   "crizal-natural-look.html": "crizal natural look vang phu chong choi",
+   "crizal-easy-pro.html": "crizal easy pro vang phu",
+   "lens-coatings-explained.html": "vang phu coating chong xuoc chong choi prevencia sapphire drive",
+   "chiet-suat-trong-kinh.html": "chiet suat 1.56 1.60 1.67 1.74 index trong mong",
+   "cua-hang.html": "gong kinh bo suu tap titanium acetate kim loai thu gong",
+   "lookbook.html": "danh gia khach hang nhan xet review google anh khach feedback lookbook",
+   "do-mat-mien-phi-tron-doi.html": "do mat do khuc xa mien phi kham mat pd",
+   "cat-kinh-can-lay-ngay.html": "cat kinh lay ngay trong ngay nhanh",
+   "kinh-ram-can.html": "kinh ram kinh mat co do polarized",
+   "cach-doc-don-kinh.html": "sph cyl axis add pd doc don kinh",
+   "uu-dai.html": "khuyen mai combo gia uu dai thang 9",
+   "thong-ke-can-thi-viet-nam-2026.html": "thong ke can thi ty le tat khuc xa hoc sinh viet nam who iapb so lieu nghien cuu 2050",
+   "index.html": "trang chu kinh mat manh long 147a le duan cua nam",
+   "cau-hoi-thuong-gap.html": "faq hoi dap bao hanh doi tra ship",
+   "ve-alvin.html": "alvin dao quan ly cua hang",
+   "kinh-mat-gan-day.html": "gan ga ha noi hoan kiem cua nam ban do duong di"
+  },
+  "en": {}
+ },
+ "synonyms": [
+  [
+   "da trong",
+   "kinh da trong",
+   "trong da trong",
+   "progressive",
+   "progressives",
+   "multifocal",
+   "luy tien",
+   "trong luy tien"
+  ],
+  [
+   "don trong",
+   "trong don",
+   "single vision"
+  ],
+  [
+   "doi mau",
+   "trong doi mau",
+   "kinh doi mau",
+   "photochromic"
+  ],
+  [
+   "loan thi",
+   "astigmatism"
+  ],
+  [
+   "can thi",
+   "myopia",
+   "nearsighted",
+   "short sighted",
+   "shortsighted"
+  ],
+  [
+   "lao thi",
+   "presbyopia"
+  ],
+  [
+   "chiet suat",
+   "refractive index",
+   "lens index"
+  ],
+  [
+   "kinh ram co do",
+   "kinh ram can",
+   "kinh mat co do",
+   "prescription sunglasses"
+  ],
+  [
+   "chong anh sang xanh",
+   "loc anh sang xanh",
+   "anh sang xanh",
+   "blue light",
+   "blue light filtering",
+   "blue light filter"
+  ],
+  [
+   "khoang cach dong tu",
+   "pupillary distance",
+   "pd"
+  ],
+  [
+   "do mat",
+   "kham mat",
+   "do khuc xa",
+   "eye test",
+   "eye exam",
+   "eye examination"
+  ],
+  [
+   "lay ngay",
+   "trong ngay",
+   "same day"
+  ],
+  [
+   "trong mong",
+   "sieu mong",
+   "thin lenses",
+   "thin lens"
+  ],
+  [
+   "phan cuc",
+   "polarized",
+   "polarised"
+  ],
+  [
+   "chong phan quang",
+   "anti reflective",
+   "anti glare",
+   "chong choi"
+  ],
+  [
+   "bao hanh",
+   "warranty"
+  ],
+  [
+   "uu dai",
+   "khuyen mai",
+   "offers",
+   "offer",
+   "promotion"
+  ],
+  [
+   "gong kinh",
+   "frames",
+   "eyeglass frames"
+  ],
+  [
+   "titan",
+   "titanium"
+  ],
+  [
+   "kinh ap trong",
+   "contact lenses",
+   "contacts"
+  ],
+  [
+   "cua hang kinh",
+   "optical shop",
+   "optician",
+   "eyewear shop"
+  ]
+ ],
+ "aliases": {
+  "blue guard": "blueguard",
+  "smart life": "smartlife",
+  "uv protect": "uvprotect",
+  "clear view": "clearview",
+  "myo care": "myocare",
+  "magicform": "magic form",
+  "comfortmax": "comfort max",
+  "gens": "gen s",
+  "crizalrock": "crizal rock",
+  "naturallook": "natural look",
+  "easypro": "easy pro",
+  "physio3": "physio 3.0",
+  "physio 3": "physio 3.0",
+  "individual3": "individual 3",
+  "ha noi": "hanoi",
+  "hanoi": "ha noi",
+  "eyeglasses": "glasses",
+  "spectacles": "glasses"
+ },
+ "drop_block_patterns": [
+  "^(Trang chủ|Home) ›",
+  "^(Viết bởi|Written by) Alvin ·",
+  "^Lưu ý y tế:",
+  "^Medical note:",
+  "^Swipe the table sideways",
+  "^Vuốt bảng sang ngang"
+ ]
+}

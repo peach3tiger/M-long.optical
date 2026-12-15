@@ -1,0 +1,204 @@
+# Search V2.0 (homepage search box)
+
+Full-text, bilingual search that runs in the visitor's browser. No external service, no
+cookies, no tracking, nothing sent anywhere.
+
+| File | Role |
+|---|---|
+| `assets/site-search.js` | Search engine + search box behaviour. Loaded only when a visitor touches the search box. |
+| `index.html`, `en/index.html` | Small loader (inline) + styles. Markup of the box is unchanged. |
+| `search-index.json`, `en/search-index.json` | Titles, H1, headings, descriptions, keywords, category of each page (loaded first). |
+| `search-body.json`, `en/search-body.json` | Full text: paragraphs, lists, tables, FAQ answers, image alt text, store catalogue (loaded next). |
+| `tools/search/build_search_index.py` | Generator (both languages). |
+| `tools/search/store-catalog.js` | Reads the published frames of `cua-hang.html` (rendered in the browser) for the index. |
+| `tools/search/search-config.json` | Category labels, excluded page parts, boilerplate rules, curated keywords, synonym groups, aliases. |
+| `tools/search/validate_search_index.py` | Pre-publish checks. |
+| `tools/search/tests/` | Query regression (207 labelled queries), hold-out set (40), S9 independent benchmark (152) and final held-out benchmark (130) with runners. |
+| `tools/search/ci/search-index.yml` | Proposed CI check, validation only (never generates). Not active. |
+| `tools/search/ci/search-index-autogen.yml` | Proposed automatic index generation (opens a PR, never pushes to main). Not active. |
+
+## After adding, editing, renaming or removing a page
+
+```bash
+pip install -r tools/search/requirements.txt      # once (BeautifulSoup + lxml); Node.js is also needed
+python3 tools/search/build_search_index.py         # rebuild both languages (≈3 s)
+python3 tools/search/validate_search_index.py --regression
+```
+
+Commit the four JSON files together with the page change. The old commands
+`python3 tools/build-search-index.py` and `python3 tools/build-search-index-en.py` still work
+(they call the new generator for one language).
+
+After changing `assets/site-search.js`, run `python3 tools/search/validate_search_index.py --stamp`
+so both homepages load the new version (`?v=` changes, browsers fetch the new file).
+
+## What gets indexed
+
+Every URL in `sitemap.xml` that is not `noindex`, not a meta-refresh redirect and whose canonical
+points to itself. Pages outside the sitemap (drafts, `/khuyen-mai.html`, `/trang-chu-moi.html`,
+the Google verification file) are never indexed. Inside a page, `nav`, `header`, `footer`, forms,
+scripts, styles, cookie banner, breadcrumbs, related-article lists, source lists, CTA and author
+boxes are dropped, and so is any text block repeated on 5+ pages of the same language.
+
+## Synonyms
+
+Edit `synonyms` in `search-config.json`. A group must only hold words that mean the same thing
+(đa tròng / progressive / multifocal / lũy tiến). Never group distinct lens products,
+technologies or eye conditions. Rebuild and run the regression after any change.
+
+## Rollback
+
+See the release notes of the Search V2.0 change: revert the commit (all files above are
+new or replaced together), or restore `index.html`, `en/index.html`, the two `search-index.json`
+files and the two old generator scripts from the previous commit.
+
+
+---
+
+# Engine reference
+
+Everything below describes the code as it is in this repository. Nothing here is a plan.
+
+## Architecture
+
+```
+sitemap.xml ──► build_search_index.py ──► search-index.json  (metadata, loaded first)
+ *.html            (BeautifulSoup+lxml)     search-body.json   (full text, loaded second)
+ cua-hang.html ──► store-catalog.js (Node)  en/ pair of both files
+                                                │
+visitor touches the search box ─► loader in index.html / en/index.html (inline, tiny)
+                                                │  fetches assets/site-search.js?v=<hash>
+                                                ▼
+                                   MLSearch.Engine (client side only, no network after the 2 JSON files)
+```
+
+The engine is one file (`assets/site-search.js`, 39 KB raw / 13 KB gzip) with three parts: text
+normalisation, `Engine` (index, scoring, query processing) and the search box UI. The generator,
+the validator and the tests live in `tools/search/` and are not shipped to visitors.
+
+Download size (gzip): VI index 23 KB + body 169 KB, EN index 20 KB + body 171 KB. A visitor loads
+the pair for the language of the homepage; the other language loads only for the cross-language
+fallback shown when a query has no result in the current language.
+
+## Index schema (format version `v` in both files)
+
+`search-index.json`: `{v, lang, src, n, conf, docs[]}`. Each doc: `u` URL, `t` title, `c` category label,
+`d` meta description, `h1`, `h` headings, `a` image alt text, `k` keywords (curated in
+`search-config.json` `page_keywords`, plus page keywords). `search-body.json`: `{v, lang, src, docs[]}`
+with `u` and `b` (full text: paragraphs, lists, tables, FAQ answers, store catalogue lines).
+`src` is a hash of the metadata file; the loader requests `search-body.json?v=<src>`, so a body file
+is never paired with a different generation of the metadata.
+
+## Extraction
+
+Pages come from `sitemap.xml` and must not be `noindex`, not a meta-refresh redirect and must
+have a canonical pointing to themselves; `exclude_files` and pages outside the sitemap are never
+indexed. `nav`, `header`, `footer`, forms, scripts, cookie banner, breadcrumbs, related lists,
+sources, CTA and author boxes (`exclude_selectors`) are dropped, as are `drop_block_patterns` and any text
+block repeated on 5 or more pages of one language (`boilerplate`). Output is deterministic: same
+pages, same bytes (`build_search_index.py --check` relies on it).
+
+## Unicode normalisation
+
+NFD, strip combining marks, `đ`→`d`, lower case, kept character-aligned with the original so
+highlighting maps back. Consequence: queries with and without Vietnamese accents are equal.
+
+## Query processing
+
+1. Normalise, split into tokens; decimals like `1.67` stay one token; thousands like `1.850.000` are indexed both with and without separators.
+2. Expand `aliases` (glued/split forms such as BlueGuard / Blue Guard, `magicform` → `magic form`)
+   and `synonyms` groups.
+3. Each token is a concept with alternatives (exact, prefix, English word forms such as lens/lenses,
+   synonym, fuzzy, glued/split). Words in the STOP lists (VI and EN) are optional: they never count as required when the
+   query has more than one concept.
+4. A page matches in mode `all` when every required concept is found. If nothing matches, mode
+   `partial` accepts pages that cover at least 0.6 of the query weight (idf weighted) with at
+   least 2 required matches. Results that cover most but not all words can be appended after
+   full matches as "near" items, flagged `near` and introduced by one note in the UI.
+5. Vietnamese adjacency rule for 3+ plain-word queries: at least half of the adjacent word pairs must
+   appear together inside one field of a page, unless a distinctive concept appears as a phrase in
+   its title, H1 or keywords. This stops scattered-word coincidences on long natural-language queries.
+6. Cross-language fallback: when the current language has no result, up to 5 results from the
+   other language's index are shown under a note.
+
+## Ranking
+
+BM25F with field weights title 10, H1 8, keywords 6, headings 4, description 3, body 1, image alt 0.5
+(`K1 = 1.2`), plus bonuses for: exact title or H1, phrase match, dedicated page (the topic is the
+page), slug focus and title bigram. Order: near items last; in `partial` mode more matched required concepts first; then score; then index order.
+
+## Typo tolerance
+
+Edit distance 1 for words of 5-7 letters, 2 for 8 or more, and only when the word has no exact, prefix or
+English word-form match. Words of 4 letters or fewer never go fuzzy, a 5-letter word never goes fuzzy
+toward a word found on more than 35% of pages, and tokens starting with a digit never go fuzzy
+(`xang` is not `xanh`, `1.67` is not `1.56`). When every shown result is fuzzy the UI adds a note.
+
+## Product (store catalogue) indexing
+
+`store-catalog.js` evaluates the same `CATALOG` object the store page renders and prints one line per
+published frame: `name · shape · material`. Placeholder products are skipped (4 of 181 records).
+Not indexed on purpose: prices (the page itself shows none since 11/09/2026: `price()` returns an empty
+string), colours (every record carries `waysSynthetic: true`, i.e. placeholder swatches), size, weight
+and fit. No attribute is ever invented; a field that is empty in `CATALOG` stays empty in the index.
+
+## Cache invalidation
+
+`assets/site-search.js?v=<hash>` in both homepages is stamped by `validate_search_index.py --stamp`;
+the validator fails when the stamp does not match the file. JSON files are fetched with
+`cache: "no-cache"` for the metadata and `?v=<src>` for the body.
+
+## Error handling
+
+If a JSON file fails to load or parse, the search box shows its normal "no result" state and the page
+keeps working; a corrupt body triggers one reload with `cache: "reload"`. The engine never throws into
+the page and never blocks the main thread on load (everything is lazy: nothing downloads until the
+visitor touches the search box).
+
+## Performance (measured on the local test machine, Node, not on a phone)
+
+Latency per query, 207-query regression: under 17 ms for every query. 152-query independent benchmark:
+p50 0.89 ms, p95 4.01 ms, max 6.95 ms. 130-query final held-out benchmark (fixed engine): p50 1.01 ms,
+p95 2.85 ms, max 9.49 ms. Result list is capped at 7 shown items per page of results (`MAX`); typing is
+debounced by 60 ms.
+
+## Regression and release commands
+
+```bash
+python3 tools/search/build_search_index.py --check          # committed indexes equal a fresh build
+python3 tools/search/validate_search_index.py --regression  # stale, duplicates, coverage, canonicals, engine stamp, 207 queries
+node tools/search/tests/run-regression.js                   # 207-query suite (88 exact #1, 193 top-5, 8 negatives)
+node tools/search/tests/run-regression.js --cases tools/search/tests/search-holdout.json
+node tools/search/tests/run-independent.js --data tools/search/tests/search-heldout-s9-final.json
+ML_ENGINE=/path/to/other/site-search.js node tools/search/tests/run-independent.js   # compare engine versions
+```
+
+Datasets are frozen by SHA-256 (recorded in the release notes). A dataset used to tune the engine is
+development data from then on: never report it as independent; write a new one.
+
+## How to add things
+
+- **A new article or page**: add the page and its `sitemap.xml` entry (and the `/en/` twin if it exists),
+  then run the three commands under "After adding, editing...". A page that is not in the sitemap is not
+  indexed and appears as `not_in_sitemap` in the generator report.
+- **A new brand or lens model**: no code change. Make sure the page title, H1 or a heading names it.
+  If people type it glued or split (`CrizalRock` / `Crizal Rock`), add one entry to `aliases` in
+  `search-config.json`. If a page should answer to a name it does not contain, add it to that page's
+  `page_keywords`.
+- **A new synonym**: add a group to `synonyms` (accent-free, lower case). Only words that mean the same
+  thing; never group distinct lens lines (Magic Form ST / Indoor / Outdoor are different products).
+- **A new store frame**: edit `CATALOG` on the store page as usual; the generator picks it up. Do not add
+  price or colour data to the index.
+- After any of these: rebuild, `--regression`, and add 2-3 labelled queries for the new item to
+  `tests/search-regression.json` so it stays covered.
+
+## Automatic indexing: three different things
+
+| Step | What it does | Who does it | File |
+|---|---|---|---|
+| Generation | rewrites the four JSON files from the pages | `build_search_index.py` (today: by hand) | `ci/search-index-autogen.yml` (proposed, opens a PR) |
+| Freshness validation | fails when committed JSON differs from a fresh build, has duplicates, missing pages, broken sitemap URLs or a wrong engine stamp | `validate_search_index.py` | `ci/search-index.yml` (proposed, validation only) |
+| Deployment | GitHub Pages publishes `main` as it is | unchanged | none (nothing new is deployed by these files) |
+
+Validation alone does not generate anything. Neither file is active; both need the owner's separate
+approval to be copied into `.github/workflows/`.

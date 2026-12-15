@@ -332,4 +332,4 @@ Owner rule: a newly published article goes to the **top** of the Learn index and
 - EN `/en/learn/`: first block of `.listing` is `<h3 class="grouphead" id="new">New</h3>`, one `<article>` per new post, category line `NEW · <CLUSTER> · <time datetime="YYYY-MM-DD">Published D Mon YYYY</time>`. Add the article at position 1 of the ItemList JSON-LD.
 - VI `/tim-hieu.html`: first `<article>` in `.listing`, category line `BÀI MỚI · <CỤM> · <time datetime="YYYY-MM-DD">Đăng DD/MM/YYYY</time>`.
 - Newest first. The date shown must equal `datePublished` in the article's JSON-LD and the visible "Published / Đăng" date in the article meta.
-- Also on publish: sitemap `<url>` with hreflang pair, `tools/build-search-index.py` and `tools/build-search-index-en.py`, then request indexing in Search Console.
+- Also on publish: sitemap `<url>` with hreflang pair, `python3 tools/search/build_search_index.py` then `python3 tools/search/validate_search_index.py --regression` (Search V2.0, both languages; see `tools/search/README.md`), then request indexing in Search Console.

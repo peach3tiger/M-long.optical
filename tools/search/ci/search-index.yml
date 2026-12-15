@@ -1,0 +1,31 @@
+# Search V2.0 — PROPOSED GitHub Actions check (VALIDATION ONLY, it never generates). NOT ACTIVE.
+# Generation is a separate proposal: ci/search-index-autogen.yml.
+# It only runs once copied to .github/workflows/search-index.yml, which needs the owner's
+# separate approval. It never commits or pushes (no commit loops): it fails the pull request
+# when the committed search index is stale, invalid or incomplete, so a broken index cannot
+# reach main (GitHub Pages publishes main as is). To make it blocking, add it as a required
+# status check in the branch protection rule for main.
+name: Search index check
+on:
+  pull_request:
+    branches: [main]
+    paths: ["**.html", "sitemap.xml", "assets/site-search.js", "tools/search/**", "search-*.json", "en/search-*.json"]
+  push:
+    branches: [main]
+    paths: ["**.html", "sitemap.xml", "assets/site-search.js", "tools/search/**", "search-*.json", "en/search-*.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: pip install -r tools/search/requirements.txt
+      - name: Validate index (stale, duplicates, coverage, canonical URLs, engine version) and run the query regression
+        run: python3 tools/search/validate_search_index.py --regression

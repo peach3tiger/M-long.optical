@@ -1,0 +1,2254 @@
+{
+ "_comment": "Search V2.0 regression set. type: exact = expect[0] (or any listed) must be result #1; intent = any expect URL in the top 5; gap = no published page contains the term (CONTENT GAP); negative = no results expected. Labels checked against published page text on 15/12/2026.",
+ "cases": [
+  {
+   "id": "vi-001",
+   "lang": "vi",
+   "q": "Essilor",
+   "type": "exact",
+   "expect": [
+    "/essilor-lenses.html",
+    "/dai-ly-chinh-hang-zeiss-essilor.html",
+    "/essilor-authentic-check.html",
+    "/so-sanh-essilor-vs-zeiss.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "en-002",
+   "lang": "en",
+   "q": "Essilor",
+   "type": "exact",
+   "expect": [
+    "/en/learn/essilor-lenses.html",
+    "/en/essilor-vs-zeiss.html",
+    "/en/learn/essilor-authentic-check.html",
+    "/en/learn/authorized-zeiss-essilor-dealer-hanoi.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "vi-003",
+   "lang": "vi",
+   "q": "Varilux",
+   "type": "intent",
+   "expect": [
+    "/varilux-comfort-max.html",
+    "/varilux-physio-extensee-review.html",
+    "/kinh-da-trong-la-gi.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "en-004",
+   "lang": "en",
+   "q": "Varilux",
+   "type": "intent",
+   "expect": [
+    "/en/learn/varilux-comfort-max.html",
+    "/en/learn/varilux-physio-extensee.html",
+    "/en/learn/multifocal-lenses-explained.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "vi-005",
+   "lang": "vi",
+   "q": "Comfort Max",
+   "type": "exact",
+   "expect": [
+    "/varilux-comfort-max.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "en-006",
+   "lang": "en",
+   "q": "Comfort Max",
+   "type": "exact",
+   "expect": [
+    "/en/learn/varilux-comfort-max.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "vi-007",
+   "lang": "vi",
+   "q": "Varilux Comfort Max",
+   "type": "exact",
+   "expect": [
+    "/varilux-comfort-max.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "en-008",
+   "lang": "en",
+   "q": "Varilux Comfort Max",
+   "type": "exact",
+   "expect": [
+    "/en/learn/varilux-comfort-max.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "vi-009",
+   "lang": "vi",
+   "q": "Physio 3.0",
+   "type": "exact",
+   "expect": [
+    "/varilux-physio-extensee-review.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "en-010",
+   "lang": "en",
+   "q": "Physio 3.0",
+   "type": "exact",
+   "expect": [
+    "/en/learn/varilux-physio-extensee.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "vi-011",
+   "lang": "vi",
+   "q": "Physio extensee",
+   "type": "exact",
+   "expect": [
+    "/varilux-physio-extensee-review.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "en-012",
+   "lang": "en",
+   "q": "Physio extensee",
+   "type": "exact",
+   "expect": [
+    "/en/learn/varilux-physio-extensee.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "vi-013",
+   "lang": "vi",
+   "q": "Eyezen",
+   "type": "exact",
+   "expect": [
+    "/essilor-eyezen.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "en-014",
+   "lang": "en",
+   "q": "Eyezen",
+   "type": "exact",
+   "expect": [
+    "/en/learn/essilor-eyezen-computer-lenses.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "vi-015",
+   "lang": "vi",
+   "q": "Crizal Rock",
+   "type": "exact",
+   "expect": [
+    "/essilor-crizal-rock-single-vision.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "en-016",
+   "lang": "en",
+   "q": "Crizal Rock",
+   "type": "exact",
+   "expect": [
+    "/en/learn/essilor-crizal-rock-digital-surfacing-lenses.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "vi-017",
+   "lang": "vi",
+   "q": "Crizal Natural Look",
+   "type": "exact",
+   "expect": [
+    "/crizal-natural-look.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "en-018",
+   "lang": "en",
+   "q": "Crizal Natural Look",
+   "type": "exact",
+   "expect": [
+    "/en/learn/crizal-natural-look.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "vi-019",
+   "lang": "vi",
+   "q": "Stellest",
+   "type": "exact",
+   "expect": [
+    "/trong-kinh-essilor-stellest.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "en-020",
+   "lang": "en",
+   "q": "Stellest",
+   "type": "exact",
+   "expect": [
+    "/en/learn/essilor-stellest-myopia-control.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "en-021",
+   "lang": "en",
+   "q": "227 viewing postures",
+   "type": "intent",
+   "expect": [
+    "/en/learn/varilux-comfort-max.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "vi-022",
+   "lang": "vi",
+   "q": "227 tư thế",
+   "type": "intent",
+   "expect": [
+    "/varilux-comfort-max.html"
+   ],
+   "group": "Essilor & Varilux"
+  },
+  {
+   "id": "vi-023",
+   "lang": "vi",
+   "q": "ZEISS",
+   "type": "intent",
+   "expect": [
+    "/zeiss-lenses.html",
+    "/so-sanh-essilor-vs-zeiss.html",
+    "/dai-ly-chinh-hang-zeiss-essilor.html",
+    "/zeiss-smartlife-individual.html",
+    "/zeiss-uvprotect.html",
+    "/trong-kinh-zeiss-office.html",
+    "/why-phones-use-zeiss-lenses.html"
+   ],
+   "group": "ZEISS"
+  },
+  {
+   "id": "en-024",
+   "lang": "en",
+   "q": "ZEISS",
+   "type": "intent",
+   "expect": [
+    "/en/learn/zeiss-lenses.html",
+    "/en/essilor-vs-zeiss.html",
+    "/en/learn/authorized-zeiss-essilor-dealer-hanoi.html",
+    "/en/learn/zeiss-smartlife-individual.html",
+    "/en/learn/zeiss-uvprotect.html",
+    "/en/learn/zeiss-office-lenses.html",
+    "/en/learn/why-phones-use-zeiss-lenses.html"
+   ],
+   "group": "ZEISS"
+  },
+  {
+   "id": "vi-025",
+   "lang": "vi",
+   "q": "Zeiss SmartLife",
+   "type": "exact",
+   "expect": [
+    "/zeiss-smartlife-individual.html"
+   ],
+   "group": "ZEISS"
+  },
+  {
+   "id": "en-026",
+   "lang": "en",
+   "q": "Zeiss SmartLife",
+   "type": "exact",
+   "expect": [
+    "/en/learn/zeiss-smartlife-individual.html"
+   ],
+   "group": "ZEISS"
+  },
+  {
+   "id": "vi-027",
+   "lang": "vi",
+   "q": "SmartLife Individual",
+   "type": "exact",
+   "expect": [
+    "/zeiss-smartlife-individual.html"
+   ],
+   "group": "ZEISS"
+  },
+  {
+   "id": "en-028",
+   "lang": "en",
+   "q": "SmartLife Individual",
+   "type": "exact",
+   "expect": [
+    "/en/learn/zeiss-smartlife-individual.html"
+   ],
+   "group": "ZEISS"
+  },
+  {
+   "id": "vi-029",
+   "lang": "vi",
+   "q": "Individual 3",
+   "type": "exact",
+   "expect": [
+    "/zeiss-smartlife-individual.html"
+   ],
+   "group": "ZEISS"
+  },
+  {
+   "id": "en-030",
+   "lang": "en",
+   "q": "Individual 3",
+   "type": "exact",
+   "expect": [
+    "/en/learn/zeiss-smartlife-individual.html"
+   ],
+   "group": "ZEISS"
+  },
+  {
+   "id": "vi-031",
+   "lang": "vi",
+   "q": "BlueGuard",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-zeiss-office.html",
+    "/zeiss-smartlife-individual.html",
+    "/zeiss-lenses.html"
+   ],
+   "group": "ZEISS"
+  },
+  {
+   "id": "en-032",
+   "lang": "en",
+   "q": "BlueGuard",
+   "type": "intent",
+   "expect": [
+    "/en/learn/zeiss-office-lenses.html",
+    "/en/learn/zeiss-smartlife-individual.html",
+    "/en/learn/zeiss-lenses.html"
+   ],
+   "group": "ZEISS"
+  },
+  {
+   "id": "vi-033",
+   "lang": "vi",
+   "q": "Blue Guard",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-zeiss-office.html",
+    "/zeiss-smartlife-individual.html",
+    "/zeiss-lenses.html"
+   ],
+   "group": "ZEISS",
+   "note": "spelling variant of BlueGuard"
+  },
+  {
+   "id": "en-034",
+   "lang": "en",
+   "q": "Blue Guard",
+   "type": "intent",
+   "expect": [
+    "/en/learn/zeiss-office-lenses.html",
+    "/en/learn/zeiss-smartlife-individual.html",
+    "/en/learn/zeiss-lenses.html"
+   ],
+   "group": "ZEISS",
+   "note": "spelling variant of BlueGuard"
+  },
+  {
+   "id": "vi-035",
+   "lang": "vi",
+   "q": "ClearView",
+   "type": "intent",
+   "expect": [
+    "/so-sanh-essilor-vs-zeiss.html",
+    "/so-sanh-trong-kinh-theo-hang.html",
+    "/trong-kinh-tokai.html",
+    "/chiet-suat-trong-kinh.html",
+    "/kinh-chong-anh-sang-xanh-co-can-thiet.html"
+   ],
+   "group": "ZEISS",
+   "note": "mentioned only inside comparisons; no dedicated article"
+  },
+  {
+   "id": "en-036",
+   "lang": "en",
+   "q": "ClearView",
+   "type": "intent",
+   "expect": [
+    "/en/essilor-vs-zeiss.html",
+    "/en/learn/blue-light-glasses-do-you-need-them.html",
+    "/en/lens-brands-compared.html",
+    "/en/learn/tokai-lenses.html",
+    "/en/lens-index-guide.html"
+   ],
+   "group": "ZEISS",
+   "note": "mentioned only inside comparisons; no dedicated article"
+  },
+  {
+   "id": "vi-037",
+   "lang": "vi",
+   "q": "UVProtect",
+   "type": "exact",
+   "expect": [
+    "/zeiss-uvprotect.html"
+   ],
+   "group": "ZEISS"
+  },
+  {
+   "id": "en-038",
+   "lang": "en",
+   "q": "UVProtect",
+   "type": "exact",
+   "expect": [
+    "/en/learn/zeiss-uvprotect.html"
+   ],
+   "group": "ZEISS"
+  },
+  {
+   "id": "vi-039",
+   "lang": "vi",
+   "q": "MyoCare",
+   "type": "gap",
+   "expect": [],
+   "group": "ZEISS",
+   "note": "not in any published page"
+  },
+  {
+   "id": "en-040",
+   "lang": "en",
+   "q": "MyoCare",
+   "type": "gap",
+   "expect": [],
+   "group": "ZEISS",
+   "note": "not in any published page"
+  },
+  {
+   "id": "vi-041",
+   "lang": "vi",
+   "q": "Chemi",
+   "type": "exact",
+   "expect": [
+    "/trong-kinh-chemi.html"
+   ],
+   "group": "Chemi & Tokai"
+  },
+  {
+   "id": "en-042",
+   "lang": "en",
+   "q": "Chemi",
+   "type": "exact",
+   "expect": [
+    "/en/learn/chemi-lenses.html"
+   ],
+   "group": "Chemi & Tokai"
+  },
+  {
+   "id": "vi-043",
+   "lang": "vi",
+   "q": "Magic Form",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-chemi.html",
+    "/trong-kinh.html",
+    "/kinh-da-trong-ha-noi.html",
+    "/kinh-da-trong-la-gi.html"
+   ],
+   "group": "Chemi & Tokai"
+  },
+  {
+   "id": "en-044",
+   "lang": "en",
+   "q": "Magic Form",
+   "type": "intent",
+   "expect": [
+    "/en/learn/chemi-lenses.html",
+    "/en/lenses.html",
+    "/en/progressive-glasses-hanoi.html",
+    "/en/learn/multifocal-lenses-explained.html"
+   ],
+   "group": "Chemi & Tokai"
+  },
+  {
+   "id": "vi-045",
+   "lang": "vi",
+   "q": "Magic Form ST",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh.html",
+    "/kinh-da-trong-la-gi.html"
+   ],
+   "group": "Chemi & Tokai"
+  },
+  {
+   "id": "en-046",
+   "lang": "en",
+   "q": "Magic Form ST",
+   "type": "intent",
+   "expect": [
+    "/en/lenses.html",
+    "/en/learn/multifocal-lenses-explained.html"
+   ],
+   "group": "Chemi & Tokai"
+  },
+  {
+   "id": "vi-047",
+   "lang": "vi",
+   "q": "Magic Form Indoor",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh.html",
+    "/trong-kinh-chemi.html"
+   ],
+   "group": "Chemi & Tokai"
+  },
+  {
+   "id": "en-048",
+   "lang": "en",
+   "q": "Magic Form Indoor",
+   "type": "intent",
+   "expect": [
+    "/en/lenses.html",
+    "/en/progressive-glasses-hanoi.html"
+   ],
+   "group": "Chemi & Tokai"
+  },
+  {
+   "id": "vi-049",
+   "lang": "vi",
+   "q": "Magic Form Outdoor",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh.html"
+   ],
+   "group": "Chemi & Tokai"
+  },
+  {
+   "id": "en-050",
+   "lang": "en",
+   "q": "Magic Form Outdoor",
+   "type": "intent",
+   "expect": [
+    "/en/lenses.html"
+   ],
+   "group": "Chemi & Tokai"
+  },
+  {
+   "id": "vi-051",
+   "lang": "vi",
+   "q": "Magic Form Digital Soft",
+   "type": "gap",
+   "expect": [],
+   "group": "Chemi & Tokai",
+   "note": "'Digital Soft' not in any published page"
+  },
+  {
+   "id": "en-052",
+   "lang": "en",
+   "q": "Magic Form Digital Soft",
+   "type": "gap",
+   "expect": [],
+   "group": "Chemi & Tokai",
+   "note": "'Digital Soft' not in any published page"
+  },
+  {
+   "id": "vi-053",
+   "lang": "vi",
+   "q": "Tokai",
+   "type": "exact",
+   "expect": [
+    "/trong-kinh-tokai.html"
+   ],
+   "group": "Chemi & Tokai"
+  },
+  {
+   "id": "en-054",
+   "lang": "en",
+   "q": "Tokai",
+   "type": "exact",
+   "expect": [
+    "/en/learn/tokai-lenses.html"
+   ],
+   "group": "Chemi & Tokai"
+  },
+  {
+   "id": "vi-055",
+   "lang": "vi",
+   "q": "Tokai Comfort Pro",
+   "type": "gap",
+   "expect": [],
+   "group": "Chemi & Tokai",
+   "note": "'Comfort Pro' not in any published page"
+  },
+  {
+   "id": "en-056",
+   "lang": "en",
+   "q": "Tokai Comfort Pro",
+   "type": "gap",
+   "expect": [],
+   "group": "Chemi & Tokai",
+   "note": "'Comfort Pro' not in any published page"
+  },
+  {
+   "id": "vi-057",
+   "lang": "vi",
+   "q": "1.56",
+   "type": "intent",
+   "expect": [
+    "/chiet-suat-trong-kinh.html",
+    "/so-sanh-trong-kinh-theo-hang.html",
+    "/so-sanh-essilor-vs-zeiss.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-058",
+   "lang": "en",
+   "q": "1.56",
+   "type": "intent",
+   "expect": [
+    "/en/lens-index-guide.html",
+    "/en/lens-brands-compared.html",
+    "/en/essilor-vs-zeiss.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-059",
+   "lang": "vi",
+   "q": "1.60",
+   "type": "intent",
+   "expect": [
+    "/chiet-suat-trong-kinh.html",
+    "/so-sanh-trong-kinh-theo-hang.html",
+    "/so-sanh-essilor-vs-zeiss.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-060",
+   "lang": "en",
+   "q": "1.60",
+   "type": "intent",
+   "expect": [
+    "/en/lens-index-guide.html",
+    "/en/lens-brands-compared.html",
+    "/en/essilor-vs-zeiss.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-061",
+   "lang": "vi",
+   "q": "1.67",
+   "type": "intent",
+   "expect": [
+    "/chiet-suat-trong-kinh.html",
+    "/so-sanh-trong-kinh-theo-hang.html",
+    "/so-sanh-essilor-vs-zeiss.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-062",
+   "lang": "en",
+   "q": "1.67",
+   "type": "intent",
+   "expect": [
+    "/en/lens-index-guide.html",
+    "/en/lens-brands-compared.html",
+    "/en/essilor-vs-zeiss.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-063",
+   "lang": "vi",
+   "q": "1.74",
+   "type": "intent",
+   "expect": [
+    "/chiet-suat-trong-kinh.html",
+    "/so-sanh-trong-kinh-theo-hang.html",
+    "/so-sanh-essilor-vs-zeiss.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-064",
+   "lang": "en",
+   "q": "1.74",
+   "type": "intent",
+   "expect": [
+    "/en/lens-index-guide.html",
+    "/en/lens-brands-compared.html",
+    "/en/essilor-vs-zeiss.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-065",
+   "lang": "vi",
+   "q": "Titanium",
+   "type": "exact",
+   "expect": [
+    "/gong-kinh-titanium.html",
+    "/cua-hang.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-066",
+   "lang": "en",
+   "q": "Titanium",
+   "type": "exact",
+   "expect": [
+    "/en/frames.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-067",
+   "lang": "vi",
+   "q": "Acetate",
+   "type": "exact",
+   "expect": [
+    "/gong-kinh-acetate.html",
+    "/cua-hang.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-068",
+   "lang": "en",
+   "q": "Acetate",
+   "type": "exact",
+   "expect": [
+    "/en/frames.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-069",
+   "lang": "vi",
+   "q": "PD",
+   "type": "intent",
+   "expect": [
+    "/cach-doc-don-kinh.html",
+    "/do-mat-mien-phi-tron-doi.html",
+    "/zeiss-smartlife-individual.html",
+    "/kinh-da-trong-ha-noi.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-070",
+   "lang": "en",
+   "q": "PD",
+   "type": "intent",
+   "expect": [
+    "/en/learn/how-to-read-your-prescription.html",
+    "/en/learn/zeiss-smartlife-individual.html",
+    "/en/prescription-glasses-hanoi.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-071",
+   "lang": "vi",
+   "q": "SPH",
+   "type": "exact",
+   "expect": [
+    "/cach-doc-don-kinh.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-072",
+   "lang": "en",
+   "q": "SPH",
+   "type": "exact",
+   "expect": [
+    "/en/learn/how-to-read-your-prescription.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-073",
+   "lang": "vi",
+   "q": "CYL",
+   "type": "exact",
+   "expect": [
+    "/cach-doc-don-kinh.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-074",
+   "lang": "en",
+   "q": "CYL",
+   "type": "exact",
+   "expect": [
+    "/en/learn/how-to-read-your-prescription.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-075",
+   "lang": "vi",
+   "q": "AXIS",
+   "type": "exact",
+   "expect": [
+    "/cach-doc-don-kinh.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-076",
+   "lang": "en",
+   "q": "AXIS",
+   "type": "exact",
+   "expect": [
+    "/en/learn/how-to-read-your-prescription.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-077",
+   "lang": "vi",
+   "q": "ADD",
+   "type": "exact",
+   "expect": [
+    "/cach-doc-don-kinh.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-078",
+   "lang": "en",
+   "q": "ADD",
+   "type": "exact",
+   "expect": [
+    "/en/learn/how-to-read-your-prescription.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-079",
+   "lang": "vi",
+   "q": "Prism",
+   "type": "intent",
+   "expect": [
+    "/chat-lieu-trong-kinh.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-080",
+   "lang": "en",
+   "q": "Prism",
+   "type": "intent",
+   "expect": [
+    "/en/learn/lens-materials-explained.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-081",
+   "lang": "vi",
+   "q": "Fitting height",
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-la-gi.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-082",
+   "lang": "en",
+   "q": "Fitting height",
+   "type": "intent",
+   "expect": [
+    "/en/learn/multifocal-lenses-explained.html",
+    "/en/learn/zeiss-smartlife-individual.html",
+    "/en/learn/essilor-lenses.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-083",
+   "lang": "vi",
+   "q": "Polarized",
+   "type": "intent",
+   "expect": [
+    "/so-sanh-doi-mau-polarized.html",
+    "/kinh-ram-can.html",
+    "/cach-chon-kinh-ram-co-do.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-084",
+   "lang": "en",
+   "q": "Polarized",
+   "type": "intent",
+   "expect": [
+    "/en/learn/photochromic-vs-polarized-sunglasses.html",
+    "/en/sunglasses-hanoi.html",
+    "/en/learn/how-to-choose-prescription-sunglasses.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-085",
+   "lang": "vi",
+   "q": "Photochromic",
+   "type": "intent",
+   "expect": [
+    "/photochromic-progressive-lenses.html",
+    "/essilor-transitions-gen-s.html",
+    "/so-sanh-doi-mau-polarized.html",
+    "/transitions-gen-s-advantages.html",
+    "/trong-kinh-transitions-color-touch.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "en-086",
+   "lang": "en",
+   "q": "Photochromic",
+   "type": "intent",
+   "expect": [
+    "/en/learn/photochromic-vs-polarized-sunglasses.html",
+    "/en/learn/photochromic-progressive-lenses.html",
+    "/en/learn/essilor-transitions-price.html",
+    "/en/learn/transitions-gen-s-advantages.html",
+    "/en/learn/transitions-color-touch.html"
+   ],
+   "group": "Optical specifications"
+  },
+  {
+   "id": "vi-087",
+   "lang": "vi",
+   "q": "Kính đa tròng",
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-la-gi.html",
+    "/kinh-da-trong-ha-noi.html",
+    "/photochromic-progressive-lenses.html",
+    "/varilux-comfort-max.html"
+   ],
+   "group": "Vietnamese customer intents"
+  },
+  {
+   "id": "vi-088",
+   "lang": "vi",
+   "q": "kinh da trong",
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-la-gi.html",
+    "/kinh-da-trong-ha-noi.html",
+    "/photochromic-progressive-lenses.html",
+    "/varilux-comfort-max.html"
+   ],
+   "group": "Vietnamese customer intents",
+   "note": "no accents"
+  },
+  {
+   "id": "vi-089",
+   "lang": "vi",
+   "q": "Giá kính đa tròng",
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-ha-noi.html",
+    "/kinh-da-trong-la-gi.html",
+    "/photochromic-progressive-lenses.html",
+    "/trong-kinh.html"
+   ],
+   "group": "Vietnamese customer intents"
+  },
+  {
+   "id": "vi-090",
+   "lang": "vi",
+   "q": "Cắt kính cận lấy ngay",
+   "type": "exact",
+   "expect": [
+    "/cat-kinh-can-lay-ngay.html"
+   ],
+   "group": "Vietnamese customer intents"
+  },
+  {
+   "id": "vi-091",
+   "lang": "vi",
+   "q": "Đo mắt miễn phí",
+   "type": "exact",
+   "expect": [
+    "/do-mat-mien-phi-tron-doi.html"
+   ],
+   "group": "Vietnamese customer intents"
+  },
+  {
+   "id": "vi-092",
+   "lang": "vi",
+   "q": "Tròng kính đổi màu",
+   "type": "intent",
+   "expect": [
+    "/essilor-transitions-gen-s.html",
+    "/photochromic-progressive-lenses.html",
+    "/trong-kinh-transitions-color-touch.html",
+    "/so-sanh-doi-mau-polarized.html",
+    "/transitions-gen-s-advantages.html"
+   ],
+   "group": "Vietnamese customer intents"
+  },
+  {
+   "id": "vi-093",
+   "lang": "vi",
+   "q": "Kính râm có độ",
+   "type": "intent",
+   "expect": [
+    "/cach-chon-kinh-ram-co-do.html",
+    "/kinh-ram-can.html"
+   ],
+   "group": "Vietnamese customer intents"
+  },
+  {
+   "id": "vi-094",
+   "lang": "vi",
+   "q": "Tròng kính siêu mỏng",
+   "type": "intent",
+   "expect": [
+    "/chiet-suat-trong-kinh.html",
+    "/chat-lieu-trong-kinh.html",
+    "/trong-kinh.html",
+    "/trong-kinh-tokai.html",
+    "/why-phones-use-zeiss-lenses.html"
+   ],
+   "group": "Vietnamese customer intents"
+  },
+  {
+   "id": "vi-095",
+   "lang": "vi",
+   "q": "Bảo hành kính",
+   "type": "exact",
+   "expect": [
+    "/chinh-sach-bao-hanh.html"
+   ],
+   "group": "Vietnamese customer intents"
+  },
+  {
+   "id": "vi-096",
+   "lang": "vi",
+   "q": "So sánh Essilor và ZEISS",
+   "type": "exact",
+   "expect": [
+    "/so-sanh-essilor-vs-zeiss.html",
+    "/so-sanh-trong-kinh-theo-hang.html"
+   ],
+   "group": "Vietnamese customer intents"
+  },
+  {
+   "id": "en-097",
+   "lang": "en",
+   "q": "Progressive glasses Hanoi",
+   "type": "exact",
+   "expect": [
+    "/en/progressive-glasses-hanoi.html"
+   ],
+   "group": "English customer intents"
+  },
+  {
+   "id": "en-098",
+   "lang": "en",
+   "q": "Multifocal lenses",
+   "type": "exact",
+   "expect": [
+    "/en/learn/multifocal-lenses-explained.html"
+   ],
+   "group": "English customer intents"
+  },
+  {
+   "id": "en-099",
+   "lang": "en",
+   "q": "Prescription sunglasses",
+   "type": "intent",
+   "expect": [
+    "/en/sunglasses-hanoi.html",
+    "/en/learn/how-to-choose-prescription-sunglasses.html"
+   ],
+   "group": "English customer intents"
+  },
+  {
+   "id": "en-100",
+   "lang": "en",
+   "q": "Same day glasses",
+   "type": "exact",
+   "expect": [
+    "/en/same-day-glasses-hanoi.html"
+   ],
+   "group": "English customer intents"
+  },
+  {
+   "id": "en-101",
+   "lang": "en",
+   "q": "Eye test Hanoi",
+   "type": "exact",
+   "expect": [
+    "/en/eye-test-hanoi.html"
+   ],
+   "group": "English customer intents"
+  },
+  {
+   "id": "en-102",
+   "lang": "en",
+   "q": "Optical shop Hanoi",
+   "type": "intent",
+   "expect": [
+    "/en/",
+    "/en/learn/why-choose-manh-long-optical.html",
+    "/en/eye-test-hanoi.html",
+    "/en/prescription-glasses-hanoi.html",
+    "/en/learn/authorized-zeiss-essilor-dealer-hanoi.html",
+    "/en/frames.html"
+   ],
+   "group": "English customer intents"
+  },
+  {
+   "id": "en-103",
+   "lang": "en",
+   "q": "High prescription lenses",
+   "type": "intent",
+   "expect": [
+    "/en/lens-index-guide.html",
+    "/en/learn/lens-materials-explained.html",
+    "/en/learn/how-to-choose-glasses-that-fit.html",
+    "/en/lenses.html"
+   ],
+   "group": "English customer intents"
+  },
+  {
+   "id": "en-104",
+   "lang": "en",
+   "q": "Thin lenses",
+   "type": "intent",
+   "expect": [
+    "/en/lens-index-guide.html",
+    "/en/learn/lens-materials-explained.html",
+    "/en/learn/how-to-choose-glasses-that-fit.html",
+    "/en/lenses.html",
+    "/en/learn/essilor-crizal-rock-digital-surfacing-lenses.html"
+   ],
+   "group": "English customer intents"
+  },
+  {
+   "id": "en-105",
+   "lang": "en",
+   "q": "Photochromic glasses",
+   "type": "intent",
+   "expect": [
+    "/en/learn/photochromic-vs-polarized-sunglasses.html",
+    "/en/learn/essilor-transitions-price.html",
+    "/en/learn/photochromic-progressive-lenses.html",
+    "/en/learn/transitions-gen-s-advantages.html",
+    "/en/learn/transitions-color-touch.html"
+   ],
+   "group": "English customer intents"
+  },
+  {
+   "id": "vi-106",
+   "lang": "vi",
+   "q": "giá tròng zeiss smartlife individual 3",
+   "type": "intent",
+   "expect": [
+    "/zeiss-smartlife-individual.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-107",
+   "lang": "vi",
+   "q": "kính cho trẻ em cận thị",
+   "type": "intent",
+   "expect": [
+    "/chon-kinh-cho-tre-em-can-thi.html",
+    "/trong-kinh-essilor-stellest.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-108",
+   "lang": "vi",
+   "q": "cận bao nhiêu độ thì phải đeo kính",
+   "type": "intent",
+   "expect": [
+    "/khi-nao-can-deo-kinh-can.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-109",
+   "lang": "vi",
+   "q": "thống kê cận thị Việt Nam",
+   "type": "exact",
+   "expect": [
+    "/thong-ke-can-thi-viet-nam-2026.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-110",
+   "lang": "vi",
+   "q": "loạn thị nhìn đèn ban đêm",
+   "type": "exact",
+   "expect": [
+    "/astigmatism-night-vision.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-111",
+   "lang": "vi",
+   "q": "chống phản quang có đáng không",
+   "type": "intent",
+   "expect": [
+    "/chong-phan-quang-khi-nao-dang.html",
+    "/lens-coatings-explained.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-112",
+   "lang": "vi",
+   "q": "các lớp phủ tròng kính",
+   "type": "exact",
+   "expect": [
+    "/lens-coatings-explained.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-113",
+   "lang": "vi",
+   "q": "kính áp tròng hay kính gọng",
+   "type": "exact",
+   "expect": [
+    "/contacts-vs-glasses.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-114",
+   "lang": "vi",
+   "q": "vệ sinh và bảo quản kính",
+   "type": "exact",
+   "expect": [
+    "/caring-for-your-glasses.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-115",
+   "lang": "vi",
+   "q": "gọng kính cho mặt tròn",
+   "type": "exact",
+   "expect": [
+    "/gong-kinh-phu-hop-mat-tron.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-116",
+   "lang": "vi",
+   "q": "chọn gọng theo khuôn mặt",
+   "type": "intent",
+   "expect": [
+    "/choosing-frames-face-shape.html",
+    "/gong-kinh-phu-hop-mat-tron.html",
+    "/chon-kinh-mat-phu-hop.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-117",
+   "lang": "vi",
+   "q": "đại lý chính hãng zeiss",
+   "type": "exact",
+   "expect": [
+    "/dai-ly-chinh-hang-zeiss-essilor.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-118",
+   "lang": "vi",
+   "q": "nhận biết tròng essilor chính hãng",
+   "type": "exact",
+   "expect": [
+    "/essilor-authentic-check.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-119",
+   "lang": "vi",
+   "q": "transitions gen s",
+   "type": "intent",
+   "expect": [
+    "/essilor-transitions-gen-s.html",
+    "/transitions-gen-s-advantages.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-120",
+   "lang": "vi",
+   "q": "transitions color touch",
+   "type": "exact",
+   "expect": [
+    "/trong-kinh-transitions-color-touch.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-121",
+   "lang": "vi",
+   "q": "zeiss office",
+   "type": "exact",
+   "expect": [
+    "/trong-kinh-zeiss-office.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-122",
+   "lang": "vi",
+   "q": "crizal easy pro",
+   "type": "exact",
+   "expect": [
+    "/crizal-easy-pro.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-123",
+   "lang": "vi",
+   "q": "kính chống ánh sáng xanh",
+   "type": "intent",
+   "expect": [
+    "/kinh-chong-anh-sang-xanh-co-can-thiet.html",
+    "/blue-light-vs-uv.html",
+    "/essilor-eyezen.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-124",
+   "lang": "vi",
+   "q": "ưu đãi",
+   "type": "exact",
+   "expect": [
+    "/uu-dai.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-125",
+   "lang": "vi",
+   "q": "chính sách đổi trả",
+   "type": "exact",
+   "expect": [
+    "/chinh-sach-doi-tra.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-126",
+   "lang": "vi",
+   "q": "giao hàng",
+   "type": "intent",
+   "expect": [
+    "/chinh-sach-giao-hang.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-127",
+   "lang": "vi",
+   "q": "147A Lê Duẩn",
+   "type": "intent",
+   "expect": [
+    "/kinh-mat-gan-day.html",
+    "/",
+    "/cua-hang.html",
+    "/vi-sao-chon-manh-long-optical.html",
+    "/cat-kinh-can-lay-ngay.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-128",
+   "lang": "vi",
+   "q": "kính mắt gần ga Hà Nội",
+   "type": "intent",
+   "expect": [
+    "/kinh-mat-gan-day.html",
+    "/"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-129",
+   "lang": "vi",
+   "q": "Alvin",
+   "type": "exact",
+   "expect": [
+    "/ve-alvin.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-130",
+   "lang": "vi",
+   "q": "đánh giá khách hàng",
+   "type": "exact",
+   "expect": [
+    "/lookbook.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-131",
+   "lang": "vi",
+   "q": "beethoven 1077",
+   "type": "exact",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-132",
+   "lang": "vi",
+   "q": "gọng không viền",
+   "type": "intent",
+   "expect": [
+    "/cua-hang.html",
+    "/gong-kinh-titanium.html",
+    "/chon-kinh-mat-phu-hop.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-133",
+   "lang": "vi",
+   "q": "Jean Philippe Joly",
+   "type": "exact",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-134",
+   "lang": "vi",
+   "q": "kính 2 tròng",
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-la-gi.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-135",
+   "lang": "vi",
+   "q": "lão thị",
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-la-gi.html",
+    "/zeiss-smartlife-individual.html",
+    "/trong-kinh-zeiss-office.html",
+    "/varilux-comfort-max.html",
+    "/essilor-lenses.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-136",
+   "lang": "vi",
+   "q": "chiều cao lắp kính đa tròng",
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-la-gi.html",
+    "/kinh-da-trong-ha-noi.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-137",
+   "lang": "vi",
+   "q": "chiết suất tròng kính",
+   "type": "exact",
+   "expect": [
+    "/chiet-suat-trong-kinh.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-138",
+   "lang": "vi",
+   "q": "chất liệu tròng polycarbonate",
+   "type": "intent",
+   "expect": [
+    "/chat-lieu-trong-kinh.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-139",
+   "lang": "vi",
+   "q": "cách đọc đơn kính",
+   "type": "exact",
+   "expect": [
+    "/cach-doc-don-kinh.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-140",
+   "lang": "en",
+   "q": "varilux comfort max price",
+   "type": "exact",
+   "expect": [
+    "/en/learn/varilux-comfort-max.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-141",
+   "lang": "en",
+   "q": "how to read a glasses prescription",
+   "type": "exact",
+   "expect": [
+    "/en/learn/how-to-read-your-prescription.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-142",
+   "lang": "en",
+   "q": "glasses for nearsighted children",
+   "type": "exact",
+   "expect": [
+    "/en/learn/choosing-glasses-for-nearsighted-children.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-143",
+   "lang": "en",
+   "q": "myopia statistics vietnam",
+   "type": "exact",
+   "expect": [
+    "/en/learn/myopia-statistics-vietnam-2026.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-144",
+   "lang": "en",
+   "q": "is anti reflective coating worth it",
+   "type": "exact",
+   "expect": [
+    "/en/learn/is-anti-reflective-coating-worth-it.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-145",
+   "lang": "en",
+   "q": "blue light glasses",
+   "type": "intent",
+   "expect": [
+    "/en/learn/blue-light-glasses-do-you-need-them.html",
+    "/en/learn/blue-light-vs-uv-protection.html",
+    "/en/learn/essilor-eyezen-computer-lenses.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-146",
+   "lang": "en",
+   "q": "polycarbonate lens",
+   "type": "intent",
+   "expect": [
+    "/en/learn/lens-materials-explained.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-147",
+   "lang": "en",
+   "q": "returns policy",
+   "type": "exact",
+   "expect": [
+    "/en/returns-policy.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-148",
+   "lang": "en",
+   "q": "warranty",
+   "type": "intent",
+   "expect": [
+    "/en/warranty-policy.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-149",
+   "lang": "en",
+   "q": "delivery",
+   "type": "intent",
+   "expect": [
+    "/en/delivery-policy.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-150",
+   "lang": "en",
+   "q": "authorized zeiss dealer",
+   "type": "exact",
+   "expect": [
+    "/en/learn/authorized-zeiss-essilor-dealer-hanoi.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-151",
+   "lang": "en",
+   "q": "genuine essilor lens",
+   "type": "exact",
+   "expect": [
+    "/en/learn/essilor-authentic-check.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-152",
+   "lang": "en",
+   "q": "how much do transitions lenses cost",
+   "type": "intent",
+   "expect": [
+    "/en/learn/essilor-transitions-price.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-153",
+   "lang": "en",
+   "q": "zeiss office book near room",
+   "type": "exact",
+   "expect": [
+    "/en/learn/zeiss-office-lenses.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-154",
+   "lang": "en",
+   "q": "contact lenses or glasses",
+   "type": "exact",
+   "expect": [
+    "/en/learn/contacts-vs-glasses.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-155",
+   "lang": "en",
+   "q": "frames for face shape",
+   "type": "exact",
+   "expect": [
+    "/en/learn/choosing-frames-face-shape.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-156",
+   "lang": "en",
+   "q": "buying glasses in hanoi vs at home",
+   "type": "exact",
+   "expect": [
+    "/en/glasses-in-hanoi-vs-at-home.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-157",
+   "lang": "en",
+   "q": "current offers",
+   "type": "exact",
+   "expect": [
+    "/en/offers.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-158",
+   "lang": "en",
+   "q": "customer feedback",
+   "type": "exact",
+   "expect": [
+    "/en/lookbook.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-159",
+   "lang": "en",
+   "q": "astigmatism night glare",
+   "type": "exact",
+   "expect": [
+    "/en/learn/astigmatism-night-vision.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-160",
+   "lang": "en",
+   "q": "lens index guide",
+   "type": "exact",
+   "expect": [
+    "/en/lens-index-guide.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-161",
+   "lang": "en",
+   "q": "transitions color touch",
+   "type": "exact",
+   "expect": [
+    "/en/learn/transitions-color-touch.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-162",
+   "lang": "en",
+   "q": "photochromic vs polarized",
+   "type": "exact",
+   "expect": [
+    "/en/learn/photochromic-vs-polarized-sunglasses.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-163",
+   "lang": "en",
+   "q": "pupillary distance",
+   "type": "intent",
+   "expect": [
+    "/en/learn/how-to-read-your-prescription.html",
+    "/en/prescription-glasses-hanoi.html",
+    "/en/learn/multifocal-lenses-explained.html",
+    "/en/learn/varilux-comfort-max.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-164",
+   "lang": "en",
+   "q": "high index lenses",
+   "type": "intent",
+   "expect": [
+    "/en/lens-index-guide.html",
+    "/en/lenses.html",
+    "/en/learn/lens-materials-explained.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "en-165",
+   "lang": "en",
+   "q": "alvin store manager",
+   "type": "exact",
+   "expect": [
+    "/en/about-alvin.html"
+   ],
+   "group": "Long-tail"
+  },
+  {
+   "id": "vi-166",
+   "lang": "vi",
+   "q": "varilux confort max",
+   "type": "intent",
+   "expect": [
+    "/varilux-comfort-max.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "vi-167",
+   "lang": "vi",
+   "q": "essillor eyezen",
+   "type": "intent",
+   "expect": [
+    "/essilor-eyezen.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "vi-168",
+   "lang": "vi",
+   "q": "zeis uvprotect",
+   "type": "intent",
+   "expect": [
+    "/zeiss-uvprotect.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "vi-169",
+   "lang": "vi",
+   "q": "stelest",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-essilor-stellest.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "vi-170",
+   "lang": "vi",
+   "q": "kinh doi mau",
+   "type": "intent",
+   "expect": [
+    "/essilor-transitions-gen-s.html",
+    "/photochromic-progressive-lenses.html",
+    "/trong-kinh-transitions-color-touch.html",
+    "/so-sanh-doi-mau-polarized.html",
+    "/transitions-gen-s-advantages.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "vi-171",
+   "lang": "vi",
+   "q": "da trong",
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-la-gi.html",
+    "/kinh-da-trong-ha-noi.html",
+    "/photochromic-progressive-lenses.html",
+    "/varilux-comfort-max.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "vi-172",
+   "lang": "vi",
+   "q": "zeiss smart life",
+   "type": "intent",
+   "expect": [
+    "/zeiss-smartlife-individual.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "vi-173",
+   "lang": "vi",
+   "q": "uv protect",
+   "type": "intent",
+   "expect": [
+    "/zeiss-uvprotect.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "vi-174",
+   "lang": "vi",
+   "q": "chiet suat 1,67",
+   "type": "intent",
+   "expect": [
+    "/chiet-suat-trong-kinh.html",
+    "/so-sanh-trong-kinh-theo-hang.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "vi-175",
+   "lang": "vi",
+   "q": "TITAN",
+   "type": "intent",
+   "expect": [
+    "/gong-kinh-titanium.html",
+    "/cua-hang.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "en-176",
+   "lang": "en",
+   "q": "progresive lenses",
+   "type": "intent",
+   "expect": [
+    "/en/progressive-glasses-hanoi.html",
+    "/en/learn/multifocal-lenses-explained.html",
+    "/en/learn/photochromic-progressive-lenses.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "en-177",
+   "lang": "en",
+   "q": "varilux comfrt max",
+   "type": "intent",
+   "expect": [
+    "/en/learn/varilux-comfort-max.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "en-178",
+   "lang": "en",
+   "q": "zeiss smartlfe",
+   "type": "intent",
+   "expect": [
+    "/en/learn/zeiss-smartlife-individual.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "en-179",
+   "lang": "en",
+   "q": "eyzen",
+   "type": "intent",
+   "expect": [
+    "/en/learn/essilor-eyezen-computer-lenses.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "en-180",
+   "lang": "en",
+   "q": "photocromic",
+   "type": "intent",
+   "expect": [
+    "/en/learn/photochromic-vs-polarized-sunglasses.html",
+    "/en/learn/photochromic-progressive-lenses.html",
+    "/en/learn/essilor-transitions-price.html",
+    "/en/learn/transitions-gen-s-advantages.html",
+    "/en/learn/transitions-color-touch.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "en-181",
+   "lang": "en",
+   "q": "EYE-TEST",
+   "type": "intent",
+   "expect": [
+    "/en/eye-test-hanoi.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "en-182",
+   "lang": "en",
+   "q": "same-day glasses",
+   "type": "intent",
+   "expect": [
+    "/en/same-day-glasses-hanoi.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "en-183",
+   "lang": "en",
+   "q": "smart life individual",
+   "type": "intent",
+   "expect": [
+    "/en/learn/zeiss-smartlife-individual.html"
+   ],
+   "group": "Spelling variants"
+  },
+  {
+   "id": "vi-184",
+   "lang": "vi",
+   "q": "progressive",
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-la-gi.html",
+    "/kinh-da-trong-ha-noi.html",
+    "/photochromic-progressive-lenses.html",
+    "/varilux-comfort-max.html",
+    "/kinh-da-trong-la-gi.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "vi-185",
+   "lang": "vi",
+   "q": "multifocal",
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-la-gi.html",
+    "/kinh-da-trong-ha-noi.html",
+    "/photochromic-progressive-lenses.html",
+    "/varilux-comfort-max.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "vi-186",
+   "lang": "vi",
+   "q": "tròng progressive giá",
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-ha-noi.html",
+    "/kinh-da-trong-la-gi.html",
+    "/photochromic-progressive-lenses.html",
+    "/trong-kinh.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "vi-187",
+   "lang": "vi",
+   "q": "presbyopia",
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-la-gi.html",
+    "/zeiss-smartlife-individual.html",
+    "/trong-kinh-zeiss-office.html",
+    "/varilux-comfort-max.html",
+    "/essilor-lenses.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "vi-188",
+   "lang": "vi",
+   "q": "astigmatism",
+   "type": "intent",
+   "expect": [
+    "/astigmatism-night-vision.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "vi-189",
+   "lang": "vi",
+   "q": "myopia",
+   "type": "intent",
+   "expect": [
+    "/thong-ke-can-thi-viet-nam-2026.html",
+    "/trong-kinh-essilor-stellest.html",
+    "/chon-kinh-cho-tre-em-can-thi.html",
+    "/khi-nao-can-deo-kinh-can.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "vi-190",
+   "lang": "vi",
+   "q": "prescription sunglasses",
+   "type": "intent",
+   "expect": [
+    "/cach-chon-kinh-ram-co-do.html",
+    "/kinh-ram-can.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "vi-191",
+   "lang": "vi",
+   "q": "blue light",
+   "type": "intent",
+   "expect": [
+    "/kinh-chong-anh-sang-xanh-co-can-thiet.html",
+    "/blue-light-vs-uv.html",
+    "/essilor-eyezen.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "vi-192",
+   "lang": "vi",
+   "q": "pupillary distance",
+   "type": "intent",
+   "expect": [
+    "/cach-doc-don-kinh.html",
+    "/do-mat-mien-phi-tron-doi.html",
+    "/kinh-da-trong-ha-noi.html",
+    "/varilux-comfort-max.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "vi-193",
+   "lang": "vi",
+   "q": "refractive index",
+   "type": "intent",
+   "expect": [
+    "/chiet-suat-trong-kinh.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "en-194",
+   "lang": "en",
+   "q": "kính đa tròng",
+   "type": "intent",
+   "expect": [
+    "/en/learn/multifocal-lenses-explained.html",
+    "/en/progressive-glasses-hanoi.html",
+    "/en/learn/photochromic-progressive-lenses.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "en-195",
+   "lang": "en",
+   "q": "đo mắt",
+   "type": "intent",
+   "expect": [
+    "/en/eye-test-hanoi.html",
+    "/en/"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "en-196",
+   "lang": "en",
+   "q": "đổi màu",
+   "type": "intent",
+   "expect": [
+    "/en/learn/photochromic-vs-polarized-sunglasses.html",
+    "/en/learn/photochromic-progressive-lenses.html",
+    "/en/learn/essilor-transitions-price.html",
+    "/en/learn/transitions-gen-s-advantages.html",
+    "/en/learn/transitions-color-touch.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "en-197",
+   "lang": "en",
+   "q": "loạn thị",
+   "type": "intent",
+   "expect": [
+    "/en/learn/astigmatism-night-vision.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "en-198",
+   "lang": "en",
+   "q": "kính râm có độ",
+   "type": "intent",
+   "expect": [
+    "/en/sunglasses-hanoi.html",
+    "/en/learn/how-to-choose-prescription-sunglasses.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "en-199",
+   "lang": "en",
+   "q": "myopia",
+   "type": "intent",
+   "expect": [
+    "/en/learn/myopia-statistics-vietnam-2026.html",
+    "/en/learn/essilor-stellest-myopia-control.html",
+    "/en/learn/choosing-glasses-for-nearsighted-children.html",
+    "/en/learn/when-do-you-need-glasses.html"
+   ],
+   "group": "Mixed-language and synonyms"
+  },
+  {
+   "id": "vi-200",
+   "lang": "vi",
+   "q": "pizza",
+   "type": "negative",
+   "expect": [],
+   "group": "Negative"
+  },
+  {
+   "id": "vi-201",
+   "lang": "vi",
+   "q": "vé máy bay giá rẻ",
+   "type": "negative",
+   "expect": [],
+   "group": "Negative"
+  },
+  {
+   "id": "vi-202",
+   "lang": "vi",
+   "q": "xyzzqw",
+   "type": "negative",
+   "expect": [],
+   "group": "Negative"
+  },
+  {
+   "id": "vi-203",
+   "lang": "vi",
+   "q": "bảo hiểm xe máy",
+   "type": "negative",
+   "expect": [],
+   "group": "Negative"
+  },
+  {
+   "id": "en-204",
+   "lang": "en",
+   "q": "pizza delivery",
+   "type": "negative",
+   "expect": [],
+   "group": "Negative"
+  },
+  {
+   "id": "en-205",
+   "lang": "en",
+   "q": "car insurance",
+   "type": "negative",
+   "expect": [],
+   "group": "Negative"
+  },
+  {
+   "id": "en-206",
+   "lang": "en",
+   "q": "qwertyuiop",
+   "type": "negative",
+   "expect": [],
+   "group": "Negative"
+  },
+  {
+   "id": "en-207",
+   "lang": "en",
+   "q": "bitcoin price",
+   "type": "negative",
+   "expect": [],
+   "group": "Negative"
+  }
+ ]
+}

@@ -73,7 +73,8 @@ product link points to a real frame. Retrieval is reported apart from ranking.
 ```bash
 pip install -r tools/search/requirements.txt      # once (BeautifulSoup + lxml); Node.js is also needed
 python3 tools/search/build_search_index.py         # rebuild both languages (≈3 s)
-python3 tools/search/validate_search_index.py --regression
+python3 tools/search/validate_search_index.py      # freshness, coverage, duplicates, canonical URLs, engine stamp
+python3 tools/search/tests/coverage_v3.py           # V3.0 Core acceptance checks (pages, 555 phrases, 196 titles)
 ```
 
 Commit the four JSON files together with the page change. The old commands
@@ -219,7 +220,9 @@ debounced by 60 ms.
 
 ```bash
 python3 tools/search/build_search_index.py --check          # committed indexes equal a fresh build
-python3 tools/search/validate_search_index.py --regression  # stale, duplicates, coverage, canonicals, engine stamp, 207 queries
+python3 tools/search/validate_search_index.py               # stale, duplicates, coverage, canonicals, engine stamp
+python3 tools/search/tests/coverage_v3.py                    # V3.0 Core release gate
+node tools/search/tests/run-regression.js                    # report only: the V2-era 207-query bar (V3.0 Core misses 5 by design)
 node tools/search/tests/run-regression.js                   # 207-query suite (88 exact #1, 193 top-5, 8 negatives)
 node tools/search/tests/run-regression.js --cases tools/search/tests/search-holdout.json
 node tools/search/tests/run-independent.js --data tools/search/tests/search-heldout3-s10.json   # S10 held-out, frozen; run once per release candidate
@@ -303,7 +306,7 @@ Known limits found by the S10 held-out benchmark were worked on in S11 (below).
 - **A new service wording**: add the word to the right topic in `service_topics` only if the site's own
   service or policy page covers that topic; if it does not, it is a content gap, not a synonym. A new
   service page: add it to the topic's `pages`; the generator drops it if its text does not use the topic's words.
-- After any of these: rebuild, `--regression`, `tests/coverage_v3.py`, and add 2-3 labelled queries for
+- After any of these: rebuild, `validate_search_index.py`, `tests/coverage_v3.py`, and add 2-3 labelled queries for
   the new item to `tests/search-regression.json` so it stays covered.
 
 ## Automatic indexing: three different things

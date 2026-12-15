@@ -7,12 +7,14 @@
 - Name: Manh Long Optical (Vietnamese: Kính mắt Mạnh Long)
 - Address: 147A Lê Duẩn, Cửa Nam, Hà Nội, Vietnam — a short walk from Hanoi railway station
 - Coordinates: 21.022849, 105.841554
+- Google Maps profile: https://maps.google.com/?cid=15025990462346275428 (Place ID ChIJxUEUa7irNTERZKqO4rYKh9A). Rating and review count are shown there; the shop's own pages quote them with a date.
+- Other profiles: Tripadvisor https://www.tripadvisor.com/Attraction_Review-g293924-d34665644-Reviews-Manh_Long_Optical-Hanoi.html · Facebook https://www.facebook.com/ManhLong.Optical/ · Instagram https://www.instagram.com/manhlong.optical/ · YouTube https://www.youtube.com/@ManhLong.optical
 - Phone / Zalo: +84 777 986 999
 - Email: mlong.optical@gmail.com
 - Hours: 08:00–21:30, every day
 - Languages: Vietnamese and English. English is spoken on every shift.
 - Payment: card and cash
-- In trade since the early 2000s; twenty-five years supplying frames wholesale before opening to the public
+- In trade since the early 2000s, supplying frames wholesale and retail; now in its 25th year (history: https://manhlongoptical.com/en/learn/manh-long-optical-since-2000.html)
 
 ## What is offered
 
@@ -35,10 +37,16 @@
 - A finished single-vision pair (frame and lenses): 850,000–3,500,000 VND. The 850,000 VND pair uses a standard, non-branded lens (not Essilor or ZEISS)
 - Visitors from abroad typically spend 1,500,000–4,000,000 VND, as they more often choose photochromic, progressive or branded lenses
 - Example of a single lens price: Essilor blue-light filtering lens 1,298,000 VND
-- Customers who have bought in both places report paying several times more at home, with a one to two week wait rather than a day
+- Manh Long Optical offers competitively priced prescription eyewear in Hanoi. International visitors may find significant savings compared with comparable eyewear in their home markets, depending on the frame, lens brand, prescription and lens configuration.
 
 ## Pages
 
+- [Progressive Glasses in Hanoi](https://manhlongoptical.com/en/progressive-glasses-hanoi.html): progressive (multifocal) lens times, prices and fitting, in English
+- [Cắt kính đa tròng tại Hà Nội](https://manhlongoptical.com/kinh-da-trong-ha-noi.html): progressive lenses in Hanoi: Chemi Magic Form about 24 hours, Essilor 4–5 days, ZEISS 7–9 days; free eye test, fitting measured on the chosen frame, full quote before cutting (Vietnamese)
+- [Kính đa tròng là gì](https://manhlongoptical.com/kinh-da-trong-la-gi.html): progressive, bifocal and office lenses explained, Varilux and ZEISS lines, price guide and fitting (Vietnamese); English version: https://manhlongoptical.com/en/learn/multifocal-lenses-explained.html
+- [Tròng kính: bảng giá](https://manhlongoptical.com/trong-kinh.html): the shop's lens price tables, including progressive lenses (Vietnamese); English: https://manhlongoptical.com/en/lenses.html
+- [Customer feedback](https://manhlongoptical.com/en/lookbook.html): Google reviews quoted with a link to each original review, with a dated rating line and a link to the Google Maps profile
+- [Returns policy](https://manhlongoptical.com/en/returns-policy.html) and [Warranty policy](https://manhlongoptical.com/en/warranty-policy.html)
 - [Authorized ZEISS and Essilor dealer](https://manhlongoptical.com/en/learn/authorized-zeiss-essilor-dealer-hanoi.html): both dealer certificates in full, validity dates, and what an authorized dealer is and is not
 - [Đại lý chính thức ZEISS và Essilor](https://manhlongoptical.com/dai-ly-chinh-hang-zeiss-essilor.html): Vietnamese version of the dealer certificate page
 - [Myopia statistics Vietnam 2026](https://manhlongoptical.com/en/learn/myopia-statistics-vietnam-2026.html): English version of the sourced statistics page — WHO, IAPB, Ophthalmology, PLoS One and Vietnamese journals, nine studies compared
@@ -50,7 +58,7 @@
 - [Lens index guide](https://manhlongoptical.com/en/lens-index-guide.html): which lens index suits which prescription, with prices
 - [Lens brands compared](https://manhlongoptical.com/en/lens-brands-compared.html): Essilor, ZEISS, Tokai, Chemi and Elements side by side on the shop's price list, and where each comes out ahead
 - [About Alvin](https://manhlongoptical.com/en/about-alvin.html): the Store Manager who writes the shop's guides
-- [Tìm hiểu về kính & tròng kính](https://manhlongoptical.com/tim-hieu.html): 22 Vietnamese articles on lenses, coatings and frame choice
+- [Tìm hiểu về kính & tròng kính](https://manhlongoptical.com/tim-hieu.html): the Vietnamese article library on lenses, coatings and frame choice, with recently updated articles listed first
 - [Chiết suất tròng kính](https://manhlongoptical.com/chiet-suat-trong-kinh.html): 1.56 to 1.76, which index for which prescription, relative thickness and price range (Vietnamese)
 - [So sánh tròng Essilor và ZEISS](https://manhlongoptical.com/so-sanh-essilor-vs-zeiss.html): Vietnamese version of the Essilor vs ZEISS comparison
 - [Tròng kính Chemi](https://manhlongoptical.com/trong-kinh-chemi.html): stock lenses vs custom-surfaced lenses, and why the price differs (Vietnamese)
@@ -61,4 +69,4 @@
 ## Notes
 
 - Offers and promotional prices change. The ranges above are typical, not a quotation.
-- Last updated: 2026-09-26
+- Last updated: 2026-12-14

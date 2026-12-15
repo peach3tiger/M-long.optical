@@ -1,5 +1,5 @@
 {
- "_comment": "Search V3.0 Lite configuration. Edited by hand; read by tools/search/build_search_index.py, which copies what the browser needs into each index file. stopwords: words ignored in queries. synonyms: groups of terms that mean the same thing (never join distinct products or conditions). aliases: spellings. identity_families / identity_coatings: lens names, kept only if the site publishes them. frame_attributes: published frame wording. product_generic: words ignored when matching store frames. lens_generic: words that are not part of a lens name. service_topics: bilingual service vocabulary, each topic mapped to existing pages; a page is kept only if its text uses one of the topic's words.",
+ "_comment": "Search V3.0 Lite configuration. Edited by hand; read by tools/search/build_search_index.py, which copies what the browser needs into each index file. stopwords: words ignored in queries. synonyms: groups of terms that mean the same thing (never join distinct products or conditions). aliases: spellings. identity_families / identity_coatings: lens names, kept only if the site publishes them. frame_attributes: published frame wording. product_generic: words ignored when matching store frames. lens_generic: words that are not part of a lens name. service_topics: bilingual service vocabulary, each topic mapped to existing pages; a page is kept only if its text uses one of the topic's words. features (V3.0 Core release scope): products = store-frame cards, model matching, attribute notes and brand lists (module B frames); lens_checks = lens name + specification verification and its notes (module B lenses); spec_notices = 'no exact product match' note when a number in the query is nowhere on the site. Missing or true = on (V3.0 Lite behaviour); false = off. The code of disabled modules stays in place for future use.",
  "exclude_files": [
   "404.html",
   "googlea08b0e6d179dfe6a.html"
@@ -990,5 +990,10 @@
     ]
    }
   }
- ]
+ ],
+ "features": {
+  "products": false,
+  "lens_checks": false,
+  "spec_notices": false
+ }
 }

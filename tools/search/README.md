@@ -49,6 +49,17 @@ Three modules; none can remove another module's results. They are merged at the 
 - **Integration**: groups in this order: frames (when the product module matched), then services or
   articles. Group headings appear only when more than one group is shown. Up to 7 results, then "show all".
 
+## Release switches (V3.0 Core)
+
+`features` in `search-config.json` turns parts of module B off without touching the engine code:
+`products` (frame cards, model matching, attribute notes, brand lists; the generator then leaves the
+frame records out of the index), `lens_checks` (lens name + specification verification and its notes)
+and `spec_notices` ("no exact product match" when a number is nowhere on the site). Missing or `true` =
+on (V3.0 Lite); `false` = off. **V3.0 Core ships with all three off**: articles (module A) and services
+(module C) only. Frames stay findable through the store page and the frame collection pages, which the
+full-text index covers; on the English box, a frame query with no English result falls back to the
+Vietnamese store page, like any other query.
+
 ## Deterministic coverage test
 
 `python3 tools/search/tests/coverage_v3.py` checks: every eligible page indexed; up to two phrases per

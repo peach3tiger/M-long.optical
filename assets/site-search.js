@@ -124,7 +124,10 @@
       self.addField(i, "a", (d.a || []).join("\n"));
     });
     this.N = this.docs.length;
-    this.products = new Products(meta.p || [], c, meta.lang);
+    /* Release switches (config "features"); missing or true = on. V3.0 Core turns the product
+       module off: no frame cards, no lens verification, no "no exact product match" notes. */
+    this.feat = c.features || {};
+    this.products = this.feat.products === false ? null : new Products(meta.p || [], c, meta.lang);
     /* synonym groups, then spellings (aliases) as two-member groups that count in full */
     this.synonyms = (c.synonyms || []).map(function (g) { return { m: g.map(function (x) { return tokens(fold(x)); }), alt: 0.8 }; });
     for (var a in (c.aliases || {})) this.synonyms.push({ m: [tokens(fold(a)), tokens(fold(c.aliases[a]))], alt: 1 });
@@ -594,8 +597,8 @@
     if (!P.toks.length || P.raw.trim().length < 2) return { items: [], total: 0, mode: "none", groups: [] };
     var svc = this.services(P.toks);
     var A = this.articles(P, svc.vocab);
-    var prod = this.products.match(P.toks);
-    var lens = prod && prod.state !== "brand" ? null : this.lens(P.toks);
+    var prod = this.products ? this.products.match(P.toks) : null;
+    var lens = prod && prod.state !== "brand" || this.feat.lens_checks === false ? null : this.lens(P.toks);
     /* an off-topic query ("pizza delivery") gets no service pages either */
     if (A.off) svc = { pages: [], words: 0 };
     this.lastTerms = A.terms;
@@ -622,7 +625,7 @@
     var state = prod ? prod.state : null;
     /* a number or code that appears nowhere on the site (an index of 1.80, a model 4.0 the site
        does not list): whatever else matches, it is not that product */
-    var unknownSpec = P.toks.some(function (t) { return hasDigit(t) && !/^\d{5,}$/.test(t) && !self.post[t]; });
+    var unknownSpec = this.feat.spec_notices !== false && P.toks.some(function (t) { return hasDigit(t) && !/^\d{5,}$/.test(t) && !self.post[t]; });
     if (prod && prod.state === "noexact") mode = "noexact";
     else if (unknownSpec && items.length && !(prod && prod.state === "exact")) { mode = "noexact"; state = "noexact"; }
     else if (!prod || prod.state === "brand") {

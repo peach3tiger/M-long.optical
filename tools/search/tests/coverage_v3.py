@@ -126,9 +126,26 @@ def main():
     cases = [[l, m, sorted(v)] for m, v in sorted(models.items()) for l in ("vi", "en")]
     out = run([[c[0], c[1]] for c in cases])
     bad_urls = set()
-    for c, r in zip(cases, out):
+    products_on = cfg.get("features", {}).get("products", True) is not False
+    if not products_on:
+        res["disabled"] = ["6 frame cards (product module off by configuration): not tested, not a PASS"]
+    # the search box offers the other language's pages when a language has no result (or only a
+    # partial one); the frame check follows the box: English frame queries may land on the
+    # Vietnamese store page through that fallback
+    other = run([["vi" if c[0] == "en" else "en", c[1]] for c in cases])
+    for c, r, r2 in zip(cases, out, other):
         top = r["items"][0] if r["items"] else {}
-        check("6 frame model -> that frame at rank 1", 1 if top.get("kind") == "product" and top.get("pid") in c[2] else 0, 1, ["%s %r -> %s" % (c[0], c[1], top.get("pid") or top.get("u"))])
+        if not products_on and (not r["items"] or r["mode"] == "partial") and r2["items"] and r2["mode"] == "all":
+            r = {"items": r["items"][:0] + r2["items"], "mode": "fallback"}
+        if products_on:
+            check("6 frame model -> that frame at rank 1", 1 if top.get("kind") == "product" and top.get("pid") in c[2] else 0, 1, ["%s %r -> %s" % (c[0], c[1], top.get("pid") or top.get("u"))])
+        else:
+            # with frame cards off, the frame must still be reachable: the store page (which lists it) in the top 5
+            urls = [base(x["u"]) for x in r["items"]][:5]
+            fm = " " + " ".join(toks(c[1])) + " "
+            publishing = {u for u in P if fm in whole[u]} | {"/cua-hang.html"}
+            check("6 frame model -> store page or a page publishing the model in top 5 (frame cards off)", 1 if publishing & set(urls) else 0, 1, ["%s %r -> %s" % (c[0], c[1], urls[:3])])
+            if any(x.get("kind") == "product" for x in r["items"]): bad_urls.add("product result while the product module is off: " + c[1])
         for x in r["items"]:
             if x.get("kind") == "product":
                 hx = x["u"].split("#/product/")
@@ -138,6 +155,7 @@ def main():
     allpages = set(P)
     res["summary"] = {k: "%d/%d" % tuple(v) for k, v in res["checks"].items()}
     for k, v in res["summary"].items(): print("%-58s %s" % (k, v))
+    for d in res.get("disabled", []): print("DISABLED", d)
     print("unique-phrase ranking (rank 1 / top 5 / n):", {p: "%d / %d / %d" % (x["rank1"], x["top5"], x["n"]) for p, x in res["unique_phrase_ranking"].items()})
     for f in res["failures"][:40]: print("  FAIL", f)
     if a.json: pathlib.Path(a.json).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")

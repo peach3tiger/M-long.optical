@@ -431,7 +431,11 @@ def build(lang, pages, cfg):
             "identity": {"families": verified_families(docs, cfg, stats), "brands": brands,
                          "coatings": verified_families(docs, {"identity_families": cfg.get("identity_coatings", [])}, {})}}
     src = hashlib.sha256(json.dumps([meta_docs, body_docs, conf, products], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
-    meta = {"v": FORMAT, "lang": lang, "src": src, "n": len(docs), "conf": conf, "docs": meta_docs, "p": products}
+    # store frames for the product module; left out when the release turns that module off
+    feats = cfg.get("features", {})
+    conf["features"] = feats
+    meta = {"v": FORMAT, "lang": lang, "src": src, "n": len(docs), "conf": conf, "docs": meta_docs,
+            "p": products if feats.get("products", True) else []}
     body = {"v": FORMAT, "lang": lang, "src": src, "docs": body_docs}
     stats.update({"docs": len(docs), "boilerplate_blocks": len(common), "boilerplate_removed": removed,
                   "body_chars": sum(len(b["b"]) for b in body_docs)})

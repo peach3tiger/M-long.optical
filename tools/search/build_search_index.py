@@ -186,6 +186,9 @@ def alts_of(root):
     return out
 
 
+STORE_ITEMS = {}
+
+
 def store_lines(path, lang):
     try:
         raw = subprocess.run(["node", str(ROOT / "tools" / "search" / "store-catalog.js"), str(path), lang],
@@ -193,12 +196,59 @@ def store_lines(path, lang):
     except (OSError, subprocess.SubprocessError) as e:
         raise SystemExit("store-catalog.js failed (Node.js is required for the store page): %s" % e)
     items = json.loads(raw)
+    STORE_ITEMS[lang] = items
     lines = []
     for it in items:
         bits = [it["name"], it["shape"], it["material"], "kính mát" if (it["sun"] and lang == "vi") else ("sunglasses" if it["sun"] else "")]
         lines.append(clean(" · ".join(b for b in bits if b)))
     # Same model in several colours appears once.
     return list(dict.fromkeys(lines)), len(items)
+
+
+def _fold(s):
+    s = unicodedata.normalize("NFD", str(s).lower().replace("đ", "d"))
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return " " + " ".join(re.findall(r"[a-z0-9]+(?:\.[0-9]+)?", s)) + " "
+
+
+def verified_families(docs, cfg, stats):
+    """Product family names (Varilux, Magic Form...) kept only if the published text of this
+    language uses them; a name that is not on the site never becomes a known product."""
+    text = "".join(_fold(" ".join([d["t"], d["d"], d["h1"], " ".join(d["h"]), " ".join(d["b"]), d["k"]])) for d in docs)
+    keep, drop = [], []
+    for f in cfg.get("identity_families", []):
+        (keep if _fold(f) in text else drop).append(_fold(f).strip())
+    stats["identity_families"] = len(keep)
+    stats["identity_families_not_published"] = drop
+    return keep
+
+
+def store_products(lang):
+    """Published store frames: [id, name, shape, material, sunglasses]. Brand = the leading words
+    every frame of that brand shares (JEAN PHILIPPE JOLY), never a guess."""
+    if lang not in STORE_ITEMS:
+        # The English index has no store page of its own; the frames are read from the same page
+        # in English (cua-hang.html?lang=en uses the page's own English names).
+        store_lines(ROOT / "cua-hang.html", lang)
+    items = STORE_ITEMS.get(lang, [])
+    products = [[it["id"], it["name"], it["shape"], it["material"], 1 if it["sun"] else 0] for it in items]
+    by_first = {}
+    for it in items:
+        w = it["name"].split()
+        by_first.setdefault(w[0], []).append(w)
+    brands = []
+    for first, names in sorted(by_first.items()):
+        pref = []
+        for i in range(min(len(n) for n in names)):
+            col = {n[i] for n in names}
+            if len(col) != 1:
+                break
+            tok = col.pop()
+            if re.search(r"\d", tok) or tok in ("·",):
+                break
+            pref.append(tok)
+        brands.append(_fold(" ".join(pref)).strip())
+    return products, sorted(set(b for b in brands if b))
 
 
 def category(url, lang, cfg):
@@ -268,9 +318,13 @@ def build(lang, pages, cfg):
     docs.sort(key=lambda d: d["u"])
     meta_docs = [{k: d[k] for k in ("u", "t", "c", "d", "h1", "h", "a", "k") if d[k]} for d in docs]
     body_docs = [{"u": d["u"], "b": "\n".join(d["b"])} for d in docs]
-    conf = {"synonyms": cfg["synonyms"], "aliases": cfg["aliases"]}
-    src = hashlib.sha256(json.dumps([meta_docs, body_docs, conf], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
-    meta = {"v": FORMAT, "lang": lang, "src": src, "n": len(docs), "conf": conf, "docs": meta_docs}
+    products, brands = store_products(lang)
+    conf = {"synonyms": cfg["synonyms"], "aliases": cfg["aliases"],
+            "cues": cfg.get("intent_cues", {}).get(lang, {}), "pgeneric": cfg.get("product_generic", []),
+            "service": cfg.get("service_categories", []), "store": cfg.get("store", {}),
+            "identity": {"families": verified_families(docs, cfg, stats), "brands": brands}}
+    src = hashlib.sha256(json.dumps([meta_docs, body_docs, conf, products], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+    meta = {"v": FORMAT, "lang": lang, "src": src, "n": len(docs), "conf": conf, "docs": meta_docs, "p": products}
     body = {"v": FORMAT, "lang": lang, "src": src, "docs": body_docs}
     stats.update({"docs": len(docs), "boilerplate_blocks": len(common), "boilerplate_removed": removed,
                   "body_chars": sum(len(b["b"]) for b in body_docs)})

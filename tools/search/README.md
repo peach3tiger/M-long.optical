@@ -13,7 +13,7 @@ cookies, no tracking, nothing sent anywhere.
 | `tools/search/store-catalog.js` | Reads the published frames of `cua-hang.html` (rendered in the browser) for the index. |
 | `tools/search/search-config.json` | Category labels, excluded page parts, boilerplate rules, curated keywords, synonym groups, aliases. |
 | `tools/search/validate_search_index.py` | Pre-publish checks. |
-| `tools/search/tests/` | Query regression (207 labelled queries), hold-out set (40), S9 independent benchmark (152) and final held-out benchmark (130) with runners. |
+| `tools/search/tests/` | Query regression (207), hold-out (40), S9 benchmarks (152, 130) and the S10 third held-out set (242, written by a separate reviewer session), with runners. All but the S10 set are development data now. |
 | `tools/search/ci/search-index.yml` | Proposed CI check, validation only (never generates). Not active. |
 | `tools/search/ci/search-index-autogen.yml` | Proposed automatic index generation (opens a PR, never pushes to main). Not active. |
 
@@ -72,11 +72,11 @@ visitor touches the search box ─► loader in index.html / en/index.html (inli
                                    MLSearch.Engine (client side only, no network after the 2 JSON files)
 ```
 
-The engine is one file (`assets/site-search.js`, 39 KB raw / 13 KB gzip) with three parts: text
+The engine is one file (`assets/site-search.js`, 63 KB raw / 20 KB gzip in V2.1) with three parts: text
 normalisation, `Engine` (index, scoring, query processing) and the search box UI. The generator,
 the validator and the tests live in `tools/search/` and are not shipped to visitors.
 
-Download size (gzip): VI index 23 KB + body 169 KB, EN index 20 KB + body 171 KB. A visitor loads
+Download size (gzip, V2.1): VI index 27 KB + body 169 KB, EN index 24 KB + body 171 KB (the index now also carries the 177 store frames, about 3 KB gzip). A visitor loads
 the pair for the language of the homepage; the other language loads only for the cross-language
 fallback shown when a query has no result in the current language.
 
@@ -123,13 +123,13 @@ highlighting maps back. Consequence: queries with and without Vietnamese accents
 
 ## Ranking
 
-BM25F with field weights title 10, H1 8, keywords 6, headings 4, description 3, body 1, image alt 0.5
+BM25F with field weights title 10, H1 8, keywords 6, headings 4, description 3, address words 2 (V2.1), body 1, image alt 0.5
 (`K1 = 1.2`), plus bonuses for: exact title or H1, phrase match, dedicated page (the topic is the
 page), slug focus and title bigram. Order: near items last; in `partial` mode more matched required concepts first; then score; then index order.
 
 ## Typo tolerance
 
-Edit distance 1 for words of 5-7 letters, 2 for 8 or more, and only when the word has no exact, prefix or
+The first letter must match (V2.1), and no token with a digit is ever corrected (V2.1). Edit distance 1 for words of 5-7 letters, 2 for 8 or more, and only when the word has no exact, prefix or
 English word-form match. Words of 4 letters or fewer never go fuzzy, a 5-letter word never goes fuzzy
 toward a word found on more than 35% of pages, and tokens starting with a digit never go fuzzy
 (`xang` is not `xanh`, `1.67` is not `1.56`). When every shown result is fuzzy the UI adds a note.
@@ -152,14 +152,14 @@ the validator fails when the stamp does not match the file. JSON files are fetch
 
 If a JSON file fails to load or parse, the search box shows its normal "no result" state and the page
 keeps working; a corrupt body triggers one reload with `cache: "reload"`. The engine never throws into
-the page and never blocks the main thread on load (everything is lazy: nothing downloads until the
+the page and never blocks the main thread on load (everything is lazy: V2.1 starts the engine and the small index when the pointer enters the search box or it is touched; the full text waits for focus or typing; nothing downloads before that, until the
 visitor touches the search box).
 
 ## Performance (measured on the local test machine, Node, not on a phone)
 
 Latency per query, 207-query regression: under 17 ms for every query. 152-query independent benchmark:
 p50 0.89 ms, p95 4.01 ms, max 6.95 ms. 130-query final held-out benchmark (fixed engine): p50 1.01 ms,
-p95 2.85 ms, max 9.49 ms. Result list is capped at 7 shown items per page of results (`MAX`); typing is
+p95 2.85 ms, max 9.49 ms. V2.1 (S10 release candidate): 207-query regression p95 7.5 ms, max 12.9 ms; S10 held-out (242) p50 2.1 ms, p95 13.8 ms, max 21.3 ms (Node; product identity and accent checks add work). Result list is capped at 7 shown items per page of results (`MAX`); typing is
 debounced by 60 ms.
 
 ## Regression and release commands
@@ -169,18 +169,46 @@ python3 tools/search/build_search_index.py --check          # committed indexes 
 python3 tools/search/validate_search_index.py --regression  # stale, duplicates, coverage, canonicals, engine stamp, 207 queries
 node tools/search/tests/run-regression.js                   # 207-query suite (88 exact #1, 193 top-5, 8 negatives)
 node tools/search/tests/run-regression.js --cases tools/search/tests/search-holdout.json
-node tools/search/tests/run-independent.js --data tools/search/tests/search-heldout-s9-final.json
+node tools/search/tests/run-independent.js --data tools/search/tests/search-heldout3-s10.json   # S10 held-out, frozen; run once per release candidate
 ML_ENGINE=/path/to/other/site-search.js node tools/search/tests/run-independent.js   # compare engine versions
 ```
 
 Datasets are frozen by SHA-256 (recorded in the release notes). A dataset used to tune the engine is
 development data from then on: never report it as independent; write a new one.
 
+## Search V2.1 (S10) additions
+
+- **Question words** (`intent_cues` in `search-config.json`, per language: comparison, price, time,
+  info, stock, filler) are optional and steer the ranking: comparison pages (`vs`, `so sánh`), pages
+  about price or free services, service and policy pages for time and stock questions.
+- **Vietnamese accents**: when the visitor types accents, the vowel itself must match the page
+  (tones ignored): "vé" does not match "về", "mắt" does not match "mất". Unaccented typing works as before.
+- **Vietnamese spelling swaps** (s/x, ch/tr, d/gi/r, l/n) for a word pair that appears nowhere on the
+  site but does in a title or heading with one initial consonant swapped ("chiet xuat" -> "chiết suất").
+- **Product identity**: `identity_families` (checked against the published text at build time; a name
+  not on the site is dropped) and the store's frame brands. A family or brand followed by a model,
+  generation, number or variant ("ZEISS Individual 4", "Transitions Gen 9", "BEETHOVEN 9999") must be
+  published as such; otherwise the result is the **no-exact-match** state: a message, related results
+  in a separate labelled section, and a contact link (internal page, not a tracked button). Numbers are
+  bound to the word before them (Gen 8, Individual 3); refractive indexes only to the same page.
+- **Store frames** (`p` in the index): an exact frame model returns the frame itself first, linking to
+  the store page's own route `/cua-hang.html#/product/<id>` (`?lang=en` for English). A brand returns
+  the store page then a few of its frames. Generic searches (titanium frames) keep guides first.
+- **Confidence**: when no top result has two neighbouring query words close together (and none is
+  named after the query), the list is labelled as related pages, not as a match. Partial matches must
+  carry a matched word in their title, headings or keywords.
+
+Known limits found by the S10 held-out benchmark (not fixed, see the S10 evidence package): frame
+matching reads only the frame name (not shape, material or colour); no-exact detection misses some
+model words that are common on the site ("Pro"); refractive indexes are bound to a page, not to a model;
+customer-service wording and mixed-language queries; "580k"-style prices.
+
 ## How to add things
 
 - **A new article or page**: add the page and its `sitemap.xml` entry (and the `/en/` twin if it exists),
   then run the three commands under "After adding, editing...". A page that is not in the sitemap is not
   indexed and appears as `not_in_sitemap` in the generator report.
+- **A new lens family** (V2.1): add it to `identity_families`; the generator keeps it only if the site publishes it.
 - **A new brand or lens model**: no code change. Make sure the page title, H1 or a heading names it.
   If people type it glued or split (`CrizalRock` / `Crizal Rock`), add one entry to `aliases` in
   `search-config.json`. If a page should answer to a name it does not contain, add it to that page's

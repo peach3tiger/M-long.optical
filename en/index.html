@@ -837,7 +837,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (asked) return;
     asked = true;
     var s = document.createElement("script");
-    s.src = "/assets/site-search.js?v=ab61d920ae";
+    s.src = "/assets/site-search.js?v=3042984fa7";
     s.async = true;
     s.onerror = function () { asked = false; };
     document.head.appendChild(s);
@@ -859,6 +859,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       load();
     }
   };
+  /* A visitor pointing at or touching the search box is about to use it: fetch the engine and the
+     small index now (about 45 KB gzip); the full text still waits for focus or typing. */
+  var srch0 = inp.closest(".srch") || inp;
+  function warm() { window.__mlsWarm = 1; load(); }
+  srch0.addEventListener("pointerenter", warm, { once: true });
+  srch0.addEventListener("touchstart", warm, { once: true, passive: true });
   inp.addEventListener("focus", H.focus);
   inp.addEventListener("input", H.input);
   if (btn) btn.addEventListener("click", H.btn);

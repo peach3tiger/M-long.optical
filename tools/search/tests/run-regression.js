@@ -7,6 +7,8 @@
    Exit code 1 if an exact case misses #1, the top-5 rate is under 95%, or a negative case
    returns results. */
 "use strict";
+/* S10: a store frame result (/cua-hang.html#/product/<id>) lands on the store page; URLs are compared without ?query and #hash. */
+const base = u => String(u).split(/[?#]/)[0];
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "../../..");
 const S = require(process.env.ML_ENGINE || path.join(ROOT, "assets/site-search.js"));
@@ -77,7 +79,7 @@ for (const c of cases) {
   const t0 = process.hrtime.bigint();
   const r = e.search(c.q);
   const ms = Number(process.hrtime.bigint() - t0) / 1e6;
-  const urls = r.items.map(x => x.u);
+  const urls = r.items.map(x => base(x.u));
   const a = judge(c, urls.slice(0, 7), r.total);
   const row = { id: c.id, lang: c.lang, q: c.q, type: c.type, group: c.group, expect: c.expect, after: { top: urls.slice(0, 5), total: r.total, mode: r.mode, rank: a.rank, pass: a.pass, ms: +ms.toFixed(2) }, inContent: present(e, c.q) };
   if (before) {

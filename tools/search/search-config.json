@@ -1,5 +1,5 @@
 {
- "_comment": "Search V2.0 configuration. Edited by hand; read by tools/search/build_search_index.py and copied into each index file. Synonym groups must only join terms that mean the same thing; never join distinct lens products, technologies or conditions.",
+ "_comment": "Search V2.0 configuration. Edited by hand; read by tools/search/build_search_index.py and copied into each index file. Synonym groups must only join terms that mean the same thing; never join distinct lens products, technologies or conditions. S10: identity_families = product family names checked against the published text at build time (a name not on the site is dropped); intent_cues = question words that are optional and steer ranking; product_generic = words ignored when matching store frames.",
  "exclude_files": [
   "404.html",
   "googlea08b0e6d179dfe6a.html"
@@ -286,6 +286,33 @@
    "optical shop",
    "optician",
    "eyewear shop"
+  ],
+  [
+   "kinh can",
+   "prescription glasses",
+   "glasses for myopia"
+  ],
+  [
+   "kinh mat",
+   "sunglasses"
+  ],
+  [
+   "bang gia",
+   "price list"
+  ],
+  [
+   "doi tra",
+   "returns",
+   "return policy"
+  ],
+  [
+   "giao hang",
+   "delivery",
+   "shipping"
+  ],
+  [
+   "thanh toan",
+   "payment"
   ]
  ],
  "aliases": {
@@ -315,5 +342,211 @@
   "^Medical note:",
   "^Swipe the table sideways",
   "^Vuốt bảng sang ngang"
- ]
+ ],
+ "identity_families": [
+  "essilor",
+  "zeiss",
+  "varilux",
+  "crizal",
+  "eyezen",
+  "stellest",
+  "transitions",
+  "smartlife",
+  "individual",
+  "magic form",
+  "chemi",
+  "tokai",
+  "nikki",
+  "element",
+  "duravision",
+  "drivesafe",
+  "clearview",
+  "blueguard",
+  "uvprotect",
+  "office",
+  "myocare"
+ ],
+ "intent_cues": {
+  "vi": {
+   "comparison": [
+    "so sanh",
+    "khac nhau",
+    "khac gi",
+    "khac",
+    "giua",
+    "hay la",
+    "vs",
+    "versus",
+    "nhau",
+    "hon"
+   ],
+   "price": [
+    "gia",
+    "gia ca",
+    "bao nhieu",
+    "bao nhieu tien",
+    "chi phi",
+    "mat tien",
+    "mat phi",
+    "ton tien",
+    "re",
+    "mien phi",
+    "tra phi"
+   ],
+   "time": [
+    "bao lau",
+    "may ngay",
+    "bao gio",
+    "khi nao",
+    "nhanh",
+    "lay lien",
+    "bao nhieu ngay"
+   ],
+   "info": [
+    "la gi",
+    "nhu the nao",
+    "the nao",
+    "tai sao",
+    "vi sao",
+    "co nen",
+    "co tot",
+    "tot khong",
+    "loai nao",
+    "nao tot",
+    "tot nhat",
+    "cach"
+   ],
+   "stock": [
+    "con hang",
+    "het hang",
+    "co san",
+    "san hang"
+   ],
+   "filler": [
+    "su",
+    "dung",
+    "deo",
+    "mua",
+    "bi",
+    "nguoi",
+    "toi",
+    "vay",
+    "nua",
+    "giup",
+    "xin",
+    "hoi"
+   ]
+  },
+  "en": {
+   "comparison": [
+    "vs",
+    "versus",
+    "difference",
+    "differences",
+    "different",
+    "differ",
+    "compare",
+    "compared",
+    "comparison",
+    "between",
+    "better",
+    "which"
+   ],
+   "price": [
+    "price",
+    "prices",
+    "pricing",
+    "cost",
+    "costs",
+    "how much",
+    "cheap",
+    "cheapest",
+    "expensive",
+    "affordable",
+    "free"
+   ],
+   "time": [
+    "how long",
+    "how fast",
+    "how soon",
+    "how quickly",
+    "fast",
+    "quick",
+    "quickly",
+    "ready",
+    "wait",
+    "waiting",
+    "turnaround",
+    "soon"
+   ],
+   "info": [
+    "what is",
+    "what are",
+    "how to",
+    "why",
+    "should",
+    "worth",
+    "worth it",
+    "need",
+    "best",
+    "good",
+    "benefits",
+    "explained",
+    "explain"
+   ],
+   "stock": [
+    "in stock",
+    "stock",
+    "available",
+    "availability"
+   ],
+   "filler": [
+    "use",
+    "using",
+    "get",
+    "buy",
+    "want",
+    "looking",
+    "please",
+    "me",
+    "really",
+    "just"
+   ]
+  }
+ },
+ "product_generic": [
+  "gong",
+  "kinh",
+  "mat",
+  "mau",
+  "cap",
+  "frame",
+  "frames",
+  "glasses",
+  "eyeglasses",
+  "eyeglass",
+  "sunglasses",
+  "model",
+  "eyewear",
+  "pair",
+  "sunglass"
+ ],
+ "service_categories": [
+  "Dịch vụ",
+  "Chính sách",
+  "Hỏi đáp",
+  "Cửa hàng",
+  "Service",
+  "Policy",
+  "FAQ"
+ ],
+ "store": {
+  "url": "/cua-hang.html",
+  "en_query": "?lang=en",
+  "product_hash": "#/product/",
+  "contact": {
+   "vi": "/kinh-mat-gan-day.html",
+   "en": "#visit"
+  }
+ }
 }

@@ -3,7 +3,7 @@
    The store page renders its collection in the browser from the CATALOG object inside
    its <script data-dc-script>. This reads that same object, so the index only lists what
    the page itself shows. Nothing is invented: name, shape and material come straight from
-   CATALOG and are translated with the page's own PD helper. Prices are not exported.
+   CATALOG and are translated with the page's own PD helper. Prices are not exported. The id is the store page's own product route (#/product/<id>).
    Usage: node tools/search/store-catalog.js cua-hang.html [vi|en] */
 "use strict";
 const fs = require("fs"), vm = require("vm");
@@ -24,6 +24,7 @@ for (const key of Object.keys(o.CATALOG)) {
   for (const p of c.items || []) {
     if (o.isPlaceholderProduct(p)) continue;
     out.push({
+      id: p.id,
       season: c.label || key,
       name: o.PD.name(p, lang),
       shape: o.PD.shape(p, lang),

@@ -1,0 +1,3956 @@
+{
+ "_comment": "S11 independent held-out search benchmark (reviewer 4). Expected destinations were decided from the published page text (pagetext.json, 130 pages) and the store frame list (frames.json, 177 frames) only; the search engine, its tests and its results were never opened or run. Frozen after check_dataset.py reported PROBLEMS 0.",
+ "created_by": "independent reviewer session (S11), no access to the engine",
+ "rules": {
+  "exact": "unambiguous query for one dedicated page: rank 1 must be the expected URL (compared without ?query and #hash)",
+  "product": "exact frame model query (extra descriptive words allowed): rank 1 must be a product result whose id is in expect_product",
+  "intent": "an expected URL within the top 5",
+  "ambiguous": "several acceptable destinations defined in advance: any of them within the top 5",
+  "negative": "off-topic query: zero results",
+  "nonexistent": "a product/model/generation/index not published on the site: no result may be presented as an exact match (zero results, or results labelled as not an exact match / partial / related)",
+  "gap": "in-scope topic the site does not cover: same handling as nonexistent; reported as a content gap",
+  "top5_relevance": "exact + product + intent + ambiguous cases with a correct destination in the top 5, over all such cases",
+  "exact_top1": "exact + product cases with the correct destination at rank 1, over all such cases"
+ },
+ "cases": [
+  {
+   "id": "s11-001",
+   "lang": "vi",
+   "q": "crizal easy pro hơn lớp phủ thường ở điểm nào",
+   "domain": "lens",
+   "cats": [
+    "brand",
+    "comparison"
+   ],
+   "type": "exact",
+   "expect": [
+    "/crizal-easy-pro.html"
+   ],
+   "must": [
+    "Easy Pro"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-002",
+   "lang": "vi",
+   "q": "trong stellest cho tre bi can tang do nhanh",
+   "domain": "lens",
+   "cats": [
+    "brand",
+    "no-accent"
+   ],
+   "type": "exact",
+   "expect": [
+    "/trong-kinh-essilor-stellest.html"
+   ],
+   "must": [
+    "Stellest"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-003",
+   "lang": "vi",
+   "q": "zeiss uvprotect có chặn hết tia uv 400nm không",
+   "domain": "lens",
+   "cats": [
+    "brand"
+   ],
+   "type": "exact",
+   "expect": [
+    "/zeiss-uvprotect.html"
+   ],
+   "must": [
+    "UVProtect"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-004",
+   "lang": "vi",
+   "q": "tròng eyzen cho người cắm mặt vào máy tính cả ngày",
+   "domain": "lens",
+   "cats": [
+    "brand",
+    "long-tail",
+    "typo"
+   ],
+   "type": "exact",
+   "expect": [
+    "/essilor-eyezen.html"
+   ],
+   "must": [
+    "Eyezen"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-005",
+   "lang": "vi",
+   "q": "hãng tokai có tròng lutina cắt ánh sáng tím",
+   "domain": "lens",
+   "cats": [
+    "brand"
+   ],
+   "type": "exact",
+   "expect": [
+    "/trong-kinh-tokai.html"
+   ],
+   "must": [
+    "Tokai",
+    "Lutina"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-006",
+   "lang": "vi",
+   "q": "chemi a-one với a-plus nên lấy loại nào",
+   "domain": "lens",
+   "cats": [
+    "brand",
+    "comparison"
+   ],
+   "type": "exact",
+   "expect": [
+    "/trong-kinh-chemi.html"
+   ],
+   "must": [
+    "Chemi",
+    "A-PLUS"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-007",
+   "lang": "vi",
+   "q": "transitons color touch hiệu ứng gradient với washed",
+   "domain": "lens",
+   "cats": [
+    "brand",
+    "mixed-language",
+    "typo"
+   ],
+   "type": "exact",
+   "expect": [
+    "/trong-kinh-transitions-color-touch.html"
+   ],
+   "must": [
+    "Color Touch"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-008",
+   "lang": "vi",
+   "q": "physio extensee co phai ban nang cap cua physio 3.0",
+   "domain": "lens",
+   "cats": [
+    "brand",
+    "no-accent"
+   ],
+   "type": "exact",
+   "expect": [
+    "/varilux-physio-extensee-review.html"
+   ],
+   "must": [
+    "Physio extensee"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-009",
+   "lang": "vi",
+   "q": "varilux comfort maxx flex optim là gì",
+   "domain": "lens",
+   "cats": [
+    "brand",
+    "typo",
+    "optical-term"
+   ],
+   "type": "exact",
+   "expect": [
+    "/varilux-comfort-max.html"
+   ],
+   "must": [
+    "Comfort Max"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-010",
+   "lang": "vi",
+   "q": "mạnh long có phải đại lý ủy quyền của zeiss và essilor",
+   "domain": "lens",
+   "cats": [
+    "brand"
+   ],
+   "type": "exact",
+   "expect": [
+    "/dai-ly-chinh-hang-zeiss-essilor.html"
+   ],
+   "must": [
+    "Đại lý"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-011",
+   "lang": "vi",
+   "q": "làm sao biết tròng essilor là hàng thật hay hàng nhái",
+   "domain": "lens",
+   "cats": [
+    "brand",
+    "long-tail"
+   ],
+   "type": "exact",
+   "expect": [
+    "/essilor-authentic-check.html"
+   ],
+   "must": [
+    "nhận biết",
+    "Essilor"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-012",
+   "lang": "vi",
+   "q": "kính đa trong tự đổi mầu khi ra ngoài nắng",
+   "domain": "lens",
+   "cats": [
+    "typo"
+   ],
+   "type": "exact",
+   "expect": [
+    "/photochromic-progressive-lenses.html"
+   ],
+   "must": [
+    "đa tròng",
+    "đổi màu"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-013",
+   "lang": "vi",
+   "q": "độ cận của mình nên chọn chiết suất mấy",
+   "domain": "lens",
+   "cats": [
+    "optical-term"
+   ],
+   "type": "exact",
+   "expect": [
+    "/chiet-suat-trong-kinh.html"
+   ],
+   "must": [
+    "Chiết suất",
+    "độ cận"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-014",
+   "lang": "vi",
+   "q": "bị loạn thị nên ban đêm nhìn đèn xe bị nhoè",
+   "domain": "article",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/astigmatism-night-vision.html"
+   ],
+   "must": [
+    "Loạn thị",
+    "ban đêm"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-015",
+   "lang": "vi",
+   "q": "hướng dẫn đọc đơn kính sph cyl axis add",
+   "domain": "article",
+   "cats": [
+    "optical-term"
+   ],
+   "type": "exact",
+   "expect": [
+    "/cach-doc-don-kinh.html"
+   ],
+   "must": [
+    "đơn kính",
+    "AXIS"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-016",
+   "lang": "vi",
+   "q": "số liệu thống kê học sinh cận thị ở việt nam",
+   "domain": "article",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/thong-ke-can-thi-viet-nam-2026.html"
+   ],
+   "must": [
+    "Thống kê",
+    "cận thị"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-017",
+   "lang": "vi",
+   "q": "nên đeo kính áp tròng hay kính gọng",
+   "domain": "article",
+   "cats": [
+    "comparison"
+   ],
+   "type": "exact",
+   "expect": [
+    "/contacts-vs-glasses.html"
+   ],
+   "must": [
+    "áp tròng"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-018",
+   "lang": "vi",
+   "q": "cách bảo quản kính mắt để tròng lâu xước",
+   "domain": "article",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/caring-for-your-glasses.html"
+   ],
+   "must": [
+    "bảo quản"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-019",
+   "lang": "vi",
+   "q": "chọn kính cho bé bị cận thị",
+   "domain": "article",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/chon-kinh-cho-tre-em-can-thi.html"
+   ],
+   "must": [
+    "trẻ em"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-020",
+   "lang": "vi",
+   "q": "gọng acetate đẹp ở hà nội có mẫu nào",
+   "domain": "frame",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/gong-kinh-acetate.html"
+   ],
+   "must": [
+    "Acetate"
+   ],
+   "part": null,
+   "frame_kind": "browse"
+  },
+  {
+   "id": "s11-021",
+   "lang": "vi",
+   "q": "gong titanium ha noi mau nao nhe",
+   "domain": "frame",
+   "cats": [
+    "no-accent"
+   ],
+   "type": "exact",
+   "expect": [
+    "/gong-kinh-titanium.html"
+   ],
+   "must": [
+    "Titanium"
+   ],
+   "part": null,
+   "frame_kind": "browse"
+  },
+  {
+   "id": "s11-022",
+   "lang": "vi",
+   "q": "mặt tròn thì đeo gọng kiểu gì cho gọn mặt",
+   "domain": "frame",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/gong-kinh-phu-hop-mat-tron.html"
+   ],
+   "must": [
+    "mặt tròn"
+   ],
+   "part": null,
+   "frame_kind": "browse"
+  },
+  {
+   "id": "s11-023",
+   "lang": "vi",
+   "q": "chính sách bảo mật thông tin khách hàng",
+   "domain": "other",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/chinh-sach-bao-mat.html"
+   ],
+   "must": [
+    "bảo mật"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-024",
+   "lang": "vi",
+   "q": "điều khoản dịch vụ của manh long optical",
+   "domain": "other",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/dieu-khoan-dich-vu.html"
+   ],
+   "must": [
+    "Điều khoản"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-025",
+   "lang": "en",
+   "q": "zeiss smartlife indivdual 3 cost hanoi",
+   "domain": "lens",
+   "cats": [
+    "brand",
+    "typo"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/learn/zeiss-smartlife-individual.html"
+   ],
+   "must": [
+    "SmartLife Individual"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-026",
+   "lang": "en",
+   "q": "how can i tell my essilor lenses are not fake",
+   "domain": "lens",
+   "cats": [
+    "brand",
+    "long-tail"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/learn/essilor-authentic-check.html"
+   ],
+   "must": [
+    "Genuine Essilor"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-027",
+   "lang": "en",
+   "q": "tokai lutina lens blocks 400-420 nm",
+   "domain": "lens",
+   "cats": [
+    "brand"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/learn/tokai-lenses.html"
+   ],
+   "must": [
+    "Tokai",
+    "Lutina"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-028",
+   "lang": "en",
+   "q": "anti reflective coating is it worth paying extra",
+   "domain": "lens",
+   "cats": [
+    "optical-term"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/learn/is-anti-reflective-coating-worth-it.html"
+   ],
+   "must": [
+    "Anti-Reflective",
+    "Worth"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-029",
+   "lang": "en",
+   "q": "zeiss office lenses for a desk job",
+   "domain": "lens",
+   "cats": [
+    "brand"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/learn/zeiss-office-lenses.html"
+   ],
+   "must": [
+    "ZEISS Office"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-030",
+   "lang": "en",
+   "q": "what is better about transitions gen s",
+   "domain": "lens",
+   "cats": [
+    "brand"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/learn/transitions-gen-s-advantages.html"
+   ],
+   "must": [
+    "Gen S",
+    "Better"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-031",
+   "lang": "en",
+   "q": "stelest myopia control lens for my 9 year old",
+   "domain": "lens",
+   "cats": [
+    "brand",
+    "long-tail",
+    "typo"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/learn/essilor-stellest-myopia-control.html"
+   ],
+   "must": [
+    "Stellest"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-032",
+   "lang": "en",
+   "q": "lens materials compared polycarbonate glass plastic",
+   "domain": "lens",
+   "cats": [
+    "comparison"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/learn/lens-materials-explained.html"
+   ],
+   "must": [
+    "Lens Materials"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-033",
+   "lang": "en",
+   "q": "lens index guide what index for minus 4",
+   "domain": "lens",
+   "cats": [
+    "optical-term"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/lens-index-guide.html"
+   ],
+   "must": [
+    "Lens Index"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-034",
+   "lang": "en",
+   "q": "prescription sunglasses in hanoi tints and price",
+   "domain": "lens",
+   "cats": [
+    "price"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/sunglasses-hanoi.html"
+   ],
+   "must": [
+    "Prescription Sunglasses",
+    "Hanoi"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-035",
+   "lang": "en",
+   "q": "myopia statistics vietnam schoolchildren figures",
+   "domain": "article",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/en/learn/myopia-statistics-vietnam-2026.html"
+   ],
+   "must": [
+    "Myopia Statistics"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-036",
+   "lang": "en",
+   "q": "buy glasses in hanoi or wait until i get home",
+   "domain": "article",
+   "cats": [
+    "comparison"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/glasses-in-hanoi-vs-at-home.html"
+   ],
+   "must": [
+    "at Home"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-037",
+   "lang": "en",
+   "q": "why do smartphone brands put zeiss on their cameras",
+   "domain": "article",
+   "cats": [
+    "long-tail"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/learn/why-phones-use-zeiss-lenses.html"
+   ],
+   "must": [
+    "Phone Makers"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-038",
+   "lang": "en",
+   "q": "astigmatsm headlights look streaky after dark",
+   "domain": "article",
+   "cats": [
+    "typo"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/learn/astigmatism-night-vision.html"
+   ],
+   "must": [
+    "Astigmatism"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-039",
+   "lang": "en",
+   "q": "how to read the numbers on my glasses prescription",
+   "domain": "article",
+   "cats": [
+    "optical-term"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/learn/how-to-read-your-prescription.html"
+   ],
+   "must": [
+    "Prescription",
+    "Read"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-040",
+   "lang": "en",
+   "q": "free eye test hanoi walk in",
+   "domain": "service",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/en/eye-test-hanoi.html"
+   ],
+   "must": [
+    "Free Eye Test"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-041",
+   "lang": "en",
+   "q": "same day glasses hanoi realistic before my flight",
+   "domain": "service",
+   "cats": [
+    "long-tail"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/same-day-glasses-hanoi.html"
+   ],
+   "must": [
+    "Same Day Glasses"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-042",
+   "lang": "en",
+   "q": "progressive glasses hanoi fitting and waiting time",
+   "domain": "service",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/en/progressive-glasses-hanoi.html"
+   ],
+   "must": [
+    "Progressive Glasses"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-043",
+   "lang": "en",
+   "q": "retuns policy can i send them back",
+   "domain": "service",
+   "cats": [
+    "typo"
+   ],
+   "type": "exact",
+   "expect": [
+    "/en/returns-policy.html"
+   ],
+   "must": [
+    "Returns Policy"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-044",
+   "lang": "en",
+   "q": "warranty policy what is covered",
+   "domain": "service",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/en/warranty-policy.html"
+   ],
+   "must": [
+    "Warranty Policy"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-045",
+   "lang": "en",
+   "q": "delivery policy inner hanoi hotel",
+   "domain": "service",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/en/delivery-policy.html"
+   ],
+   "must": [
+    "Delivery Policy"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-046",
+   "lang": "en",
+   "q": "payment policy do i pay online",
+   "domain": "service",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/en/payment-policy.html"
+   ],
+   "must": [
+    "Payment Policy"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-047",
+   "lang": "en",
+   "q": "who is alvin dao the store manager",
+   "domain": "other",
+   "cats": [],
+   "type": "exact",
+   "expect": [
+    "/en/about-alvin.html"
+   ],
+   "must": [
+    "Alvin"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-048",
+   "lang": "vi",
+   "q": "gọng beethoven 1138 chữ nhật hợp kim titan còn không",
+   "domain": "frame",
+   "cats": [
+    "brand",
+    "long-tail"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "BEETHOVEN 1138",
+   "expect_product": [
+    "beethoven-1138"
+   ]
+  },
+  {
+   "id": "s11-049",
+   "lang": "en",
+   "q": "BEETHOVEN 1079 round titanium alloy glasses frame",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "BEETHOVEN 1079",
+   "expect_product": [
+    "beethoven-1079"
+   ]
+  },
+  {
+   "id": "s11-050",
+   "lang": "vi",
+   "q": "beethoven 1111 mắt mèo càng titan dây chuỗi hạt",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "BEETHOVEN 1111",
+   "expect_product": [
+    "beethoven-1111"
+   ]
+  },
+  {
+   "id": "s11-051",
+   "lang": "vi",
+   "q": "jean philippe joly keep it secret màu xanh lá",
+   "domain": "frame",
+   "cats": [
+    "brand",
+    "mixed-language"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "JEAN PHILIPPE JOLY Keep It Secret",
+   "expect_product": [
+    "jean-philippe-joly-keep-it-secret-xanh-duong",
+    "jean-philippe-joly-keep-it-secret-xanh-la",
+    "jean-philippe-joly-keep-it-secret-nau",
+    "jean-philippe-joly-keep-it-secret-xam-khoi",
+    "jean-philippe-joly-keep-it-secret-den"
+   ]
+  },
+  {
+   "id": "s11-052",
+   "lang": "en",
+   "q": "jean philippe joly without limits tortoise and green",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "JEAN PHILIPPE JOLY Without Limits",
+   "expect_product": [
+    "jean-philippe-joly-without-limits-nau-xanh-duong",
+    "jean-philippe-joly-without-limits-xanh-la-bac-ha",
+    "jean-philippe-joly-without-limits-doi-moi-xanh-la"
+   ]
+  },
+  {
+   "id": "s11-053",
+   "lang": "vi",
+   "q": "kính jean philippe joly take a breath xám khói",
+   "domain": "frame",
+   "cats": [
+    "brand",
+    "mixed-language"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "JEAN PHILIPPE JOLY Take A Breath",
+   "expect_product": [
+    "jean-philippe-joly-take-a-breath-xam-khoi"
+   ]
+  },
+  {
+   "id": "s11-054",
+   "lang": "en",
+   "q": "JEAN PHILIPPE JOLY We Will Dance Again champagne colour",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "JEAN PHILIPPE JOLY We Will Dance Again",
+   "expect_product": [
+    "jean-philippe-joly-we-will-dance-again-champagne"
+   ]
+  },
+  {
+   "id": "s11-055",
+   "lang": "vi",
+   "q": "tomofin tenney mắt mèo acetate làm thủ công",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "TOMOFIN Tenney",
+   "expect_product": [
+    "tomofin-tenney"
+   ]
+  },
+  {
+   "id": "s11-056",
+   "lang": "en",
+   "q": "TOMOFIN CRD cat eye handmade acetate",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "TOMOFIN CRD",
+   "expect_product": [
+    "tomofin-crd-c4"
+   ]
+  },
+  {
+   "id": "s11-057",
+   "lang": "vi",
+   "q": "gọng tomofin 2a61 dáng tròn màu đồi mồi",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "TOMOFIN 2A61",
+   "expect_product": [
+    "tomofin-2a61",
+    "tomofin-2a61-col3"
+   ]
+  },
+  {
+   "id": "s11-058",
+   "lang": "en",
+   "q": "AIYC 230 rimless sunglasses with gradient lens",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "AIYC 230",
+   "expect_product": [
+    "aiyc-230",
+    "aiyc-230b"
+   ]
+  },
+  {
+   "id": "s11-059",
+   "lang": "vi",
+   "q": "kính râm aiyc 614 mắt mèo hồng pastel",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "AIYC 614",
+   "expect_product": [
+    "aiyc-614-doi-moi",
+    "aiyc-614-den",
+    "aiyc-614-hong"
+   ]
+  },
+  {
+   "id": "s11-060",
+   "lang": "en",
+   "q": "aiyc v3005t oval titanium clear lens",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "AIYC V3005T",
+   "expect_product": [
+    "aiyc-v3005t",
+    "aiyc-3005"
+   ]
+  },
+  {
+   "id": "s11-061",
+   "lang": "en",
+   "q": "CHNKELUOXIN 5814 rimless titanium ornate temple",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "CHNKELUOXIN 5814",
+   "expect_product": [
+    "chnk-5814"
+   ]
+  },
+  {
+   "id": "s11-062",
+   "lang": "vi",
+   "q": "chnkeluoxin 5225 vuông titan mạ ip",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "CHNKELUOXIN 5225",
+   "expect_product": [
+    "chnk-5225"
+   ]
+  },
+  {
+   "id": "s11-063",
+   "lang": "en",
+   "q": "do you still have the HUMARS 90163 rimless titanium",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "HUMARS 90163",
+   "expect_product": [
+    "humars-90163"
+   ]
+  },
+  {
+   "id": "s11-064",
+   "lang": "vi",
+   "q": "romeo 61026 gọng không viền titan",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "ROMEO 61026",
+   "expect_product": [
+    "romeo-61026"
+   ]
+  },
+  {
+   "id": "s11-065",
+   "lang": "vi",
+   "q": "bophili 66317 không viền có charm pha lê ở càng",
+   "domain": "frame",
+   "cats": [
+    "brand",
+    "long-tail"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "BOPHILI 66317",
+   "expect_product": [
+    "bophili-66317"
+   ]
+  },
+  {
+   "id": "s11-066",
+   "lang": "en",
+   "q": "JOVENDI V851 pure titanium cat-eye frame",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "JOVENDI V851",
+   "expect_product": [
+    "jovendi-851"
+   ]
+  },
+  {
+   "id": "s11-067",
+   "lang": "vi",
+   "q": "kính mát tomofin coca dáng oval",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "TOMOFIN COCA",
+   "expect_product": [
+    "tomofin-coca"
+   ]
+  },
+  {
+   "id": "s11-068",
+   "lang": "vi",
+   "q": "rmer 214 mắt mèo acetate",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "RMER 214",
+   "expect_product": [
+    "rmer-214"
+   ]
+  },
+  {
+   "id": "s11-069",
+   "lang": "en",
+   "q": "AIYC 228 oval metal sunglasses gradient lens",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "AIYC 228",
+   "expect_product": [
+    "aiyc-228"
+   ]
+  },
+  {
+   "id": "s11-070",
+   "lang": "vi",
+   "q": "bethoven 1067 vuông càng titan",
+   "domain": "frame",
+   "cats": [
+    "brand",
+    "typo"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "BEETHOVEN 1067",
+   "expect_product": [
+    "beethoven-1067"
+   ],
+   "typo": true
+  },
+  {
+   "id": "s11-071",
+   "lang": "en",
+   "q": "languren L2354 round titanium frame",
+   "domain": "frame",
+   "cats": [
+    "brand",
+    "typo"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "LANGUIREN L2354",
+   "expect_product": [
+    "languiren-l2354"
+   ],
+   "typo": true
+  },
+  {
+   "id": "s11-072",
+   "lang": "vi",
+   "q": "jovendy 18001 titan nguyên chất tròn",
+   "domain": "frame",
+   "cats": [
+    "brand",
+    "typo"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "JOVENDI 18001",
+   "expect_product": [
+    "jovendi-18001"
+   ],
+   "typo": true
+  },
+  {
+   "id": "s11-073",
+   "lang": "en",
+   "q": "tomofn evan square acetate",
+   "domain": "frame",
+   "cats": [
+    "brand",
+    "typo"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "TOMOFIN EVAN",
+   "expect_product": [
+    "tomofin-evan"
+   ],
+   "typo": true
+  },
+  {
+   "id": "s11-074",
+   "lang": "vi",
+   "q": "chnkeluxin 917 oval titan",
+   "domain": "frame",
+   "cats": [
+    "brand",
+    "typo"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "CHNKELUOXIN 917",
+   "expect_product": [
+    "chnk-917"
+   ],
+   "typo": true
+  },
+  {
+   "id": "s11-075",
+   "lang": "en",
+   "q": "humers 90352 round titanium glasses",
+   "domain": "frame",
+   "cats": [
+    "brand",
+    "typo"
+   ],
+   "type": "product",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [],
+   "part": null,
+   "frame_kind": "model",
+   "model": "HUMARS 90352",
+   "expect_product": [
+    "humars-90352"
+   ],
+   "typo": true
+  },
+  {
+   "id": "s11-076",
+   "lang": "vi",
+   "q": "gọng cat eye acetate nổi bật cho nữ",
+   "domain": "frame",
+   "cats": [
+    "mixed-language"
+   ],
+   "type": "intent",
+   "expect": [
+    "/gong-kinh-acetate.html"
+   ],
+   "must": [
+    "mắt mèo",
+    "Acetate"
+   ],
+   "part": null,
+   "frame_kind": "browse"
+  },
+  {
+   "id": "s11-077",
+   "lang": "en",
+   "q": "frames for a big wide face european size",
+   "domain": "frame",
+   "cats": [
+    "faq-only"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/frames.html",
+    "/en/faq.html"
+   ],
+   "must": [
+    "larger face"
+   ],
+   "part": "faq",
+   "frame_kind": "browse"
+  },
+  {
+   "id": "s11-078",
+   "lang": "vi",
+   "q": "xem bộ sưu tập gọng kính mới",
+   "domain": "frame",
+   "cats": [],
+   "type": "ambiguous",
+   "expect": [
+    "/cua-hang.html",
+    "/gong-kinh-acetate.html",
+    "/gong-kinh-titanium.html"
+   ],
+   "must": [
+    "Bộ sưu tập"
+   ],
+   "part": null,
+   "frame_kind": "browse"
+  },
+  {
+   "id": "s11-079",
+   "lang": "vi",
+   "q": "titan nguyên chất khác titan mạ ip ở đâu",
+   "domain": "frame",
+   "cats": [
+    "comparison"
+   ],
+   "type": "intent",
+   "expect": [
+    "/gong-kinh-titanium.html"
+   ],
+   "must": [
+    "titan nguyên chất",
+    "mạ IP"
+   ],
+   "part": null,
+   "frame_kind": "browse"
+  },
+  {
+   "id": "s11-080",
+   "lang": "en",
+   "q": "what does 53-18-148 mean on a glasses frame",
+   "domain": "frame",
+   "cats": [
+    "optical-term"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/frames.html"
+   ],
+   "must": [
+    "lens width",
+    "bridge"
+   ],
+   "part": null,
+   "frame_kind": "browse"
+  },
+  {
+   "id": "s11-081",
+   "lang": "vi",
+   "q": "gong titan tam gia bao nhieu tien",
+   "domain": "frame",
+   "cats": [
+    "no-accent",
+    "price",
+    "faq-only"
+   ],
+   "type": "intent",
+   "expect": [
+    "/cau-hoi-thuong-gap.html"
+   ],
+   "must": [
+    "titanium",
+    "550.000đ"
+   ],
+   "part": "faq",
+   "frame_kind": "browse"
+  },
+  {
+   "id": "s11-082",
+   "lang": "en",
+   "q": "should i get acetate or titanium for everyday wear",
+   "domain": "frame",
+   "cats": [
+    "comparison"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/frames.html"
+   ],
+   "must": [
+    "Acetate",
+    "titanium"
+   ],
+   "part": null,
+   "frame_kind": "browse"
+  },
+  {
+   "id": "s11-083",
+   "lang": "vi",
+   "q": "beethoven 1059 mắt mèo nửa viền",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "ambiguous",
+   "expect": [
+    "/cua-hang.html",
+    "/gong-kinh-titanium.html"
+   ],
+   "must": [
+    "BEETHOVEN 1059"
+   ],
+   "part": null,
+   "frame_kind": "model"
+  },
+  {
+   "id": "s11-084",
+   "lang": "en",
+   "q": "VOXY 908 cat eye frame size",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "ambiguous",
+   "expect": [
+    "/cua-hang.html",
+    "/en/frames.html"
+   ],
+   "must": [
+    "VOXY 908"
+   ],
+   "part": null,
+   "frame_kind": "model"
+  },
+  {
+   "id": "s11-085",
+   "lang": "vi",
+   "q": "humars 90296 gọng titan tròn size bao nhiêu",
+   "domain": "frame",
+   "cats": [
+    "brand"
+   ],
+   "type": "ambiguous",
+   "expect": [
+    "/cua-hang.html",
+    "/gong-kinh-titanium.html"
+   ],
+   "must": [
+    "HUMARS 90296"
+   ],
+   "part": null,
+   "frame_kind": "model"
+  },
+  {
+   "id": "s11-086",
+   "lang": "vi",
+   "q": "gọng beethoven 1200 titan",
+   "domain": "frame",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "BEETHOVEN 1200"
+   ],
+   "note": "Published BEETHOVEN models are 0011-0019 and 1018-1138 (e.g. 1077, 1138); no 1200."
+  },
+  {
+   "id": "s11-087",
+   "lang": "en",
+   "q": "ROMEO 700 square titanium frame",
+   "domain": "frame",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "ROMEO 700"
+   ],
+   "note": "Published ROMEO models: 61121, 641, 61119, 982, 61026, 678, 761, 679, 852, 668; no 700."
+  },
+  {
+   "id": "s11-088",
+   "lang": "en",
+   "q": "ray-ban wayfarer prescription frame hanoi",
+   "domain": "frame",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Ray-Ban"
+   ],
+   "note": "Ray-Ban is not a published brand; the site lists BEETHOVEN, TOMOFIN, AIYC, HUMARS, ROMEO, VOXY etc."
+  },
+  {
+   "id": "s11-089",
+   "lang": "vi",
+   "q": "gọng gucci chính hãng giá bao nhiêu",
+   "domain": "frame",
+   "cats": [
+    "nonexistent",
+    "brand",
+    "price"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Gucci"
+   ],
+   "note": "Gucci is not a published brand; store frames are BEETHOVEN, JEAN PHILIPPE JOLY, TOMOFIN, AIYC, etc."
+  },
+  {
+   "id": "s11-090",
+   "lang": "vi",
+   "q": "voxy 920 acetate vuông",
+   "domain": "frame",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "VOXY 920"
+   ],
+   "note": "Published VOXY models: 916, 908, 975, 998, 969, 913; no 920."
+  },
+  {
+   "id": "s11-091",
+   "lang": "en",
+   "q": "tomofin 2a99 round acetate",
+   "domain": "frame",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "2A99"
+   ],
+   "note": "Published TOMOFIN numbered models: 2A510, 2A513, 2A61, 2A93, 9153, YM9055; no 2A99."
+  },
+  {
+   "id": "s11-092",
+   "lang": "vi",
+   "q": "gen s đổi màu nhanh hơn gen 8 bao nhiêu",
+   "domain": "lens",
+   "cats": [
+    "comparison",
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/transitions-gen-s-advantages.html"
+   ],
+   "must": [
+    "Gen 8",
+    "Gen S"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-093",
+   "lang": "vi",
+   "q": "tròng photochromic loại rẻ nhất giá bao nhiêu",
+   "domain": "lens",
+   "cats": [
+    "price",
+    "mixed-language"
+   ],
+   "type": "intent",
+   "expect": [
+    "/so-sanh-doi-mau-polarized.html",
+    "/cau-hoi-thuong-gap.html",
+    "/trong-kinh.html"
+   ],
+   "must": [
+    "350.000đ"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-094",
+   "lang": "en",
+   "q": "cheapest photochromic lenses you sell",
+   "domain": "lens",
+   "cats": [
+    "price"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/lenses.html",
+    "/en/learn/photochromic-vs-polarized-sunglasses.html"
+   ],
+   "must": [
+    "Blick",
+    "photochromic"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-095",
+   "lang": "en",
+   "q": "varilux comfort max 1.67 price per pair",
+   "domain": "lens",
+   "cats": [
+    "price",
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/varilux-comfort-max.html",
+    "/en/lenses.html"
+   ],
+   "must": [
+    "Comfort Max",
+    "1.67"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-096",
+   "lang": "vi",
+   "q": "zeiss photofusion x đa tròng đổi màu",
+   "domain": "lens",
+   "cats": [
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/photochromic-progressive-lenses.html",
+    "/kinh-da-trong-la-gi.html"
+   ],
+   "must": [
+    "PhotoFusion X"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-097",
+   "lang": "en",
+   "q": "tokai 1.76 how much thinner and price",
+   "domain": "lens",
+   "cats": [
+    "price",
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/tokai-lenses.html"
+   ],
+   "must": [
+    "1.76",
+    "Tokai"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-098",
+   "lang": "en",
+   "q": "how does h.a.l.t. slow myopia in kids",
+   "domain": "lens",
+   "cats": [
+    "optical-term"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/essilor-stellest-myopia-control.html"
+   ],
+   "must": [
+    "H.A.L.T"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-099",
+   "lang": "en",
+   "q": "cochrane review blue light glasses eye strain evidence",
+   "domain": "lens",
+   "cats": [
+    "long-tail"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/blue-light-glasses-do-you-need-them.html",
+    "/en/faq.html"
+   ],
+   "must": [
+    "Cochrane"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-100",
+   "lang": "vi",
+   "q": "tròng chống ánh sáng xanh giá bao nhiêu ở mạnh long",
+   "domain": "lens",
+   "cats": [
+    "price"
+   ],
+   "type": "intent",
+   "expect": [
+    "/kinh-chong-anh-sang-xanh-co-can-thiet.html"
+   ],
+   "must": [
+    "ánh sáng xanh",
+    "580.000đ"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-101",
+   "lang": "en",
+   "q": "pupilizer and ai twinning in physio extensee",
+   "domain": "lens",
+   "cats": [
+    "optical-term",
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/varilux-physio-extensee.html"
+   ],
+   "must": [
+    "Pupilizer",
+    "AI twinning"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-102",
+   "lang": "en",
+   "q": "crizal sapphire hr or easy pro which coating should i pick",
+   "domain": "lens",
+   "cats": [
+    "comparison",
+    "brand"
+   ],
+   "type": "ambiguous",
+   "expect": [
+    "/en/learn/crizal-easy-pro.html",
+    "/en/learn/crizal-natural-look.html"
+   ],
+   "must": [
+    "Sapphire",
+    "Easy Pro",
+    "Natural Look"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-103",
+   "lang": "vi",
+   "q": "giá tròng nikki 1.61",
+   "domain": "lens",
+   "cats": [
+    "price",
+    "table-only",
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/trong-kinh.html"
+   ],
+   "must": [
+    "Nikki",
+    "1.61"
+   ],
+   "part": "tables"
+  },
+  {
+   "id": "s11-104",
+   "lang": "en",
+   "q": "magic form st 1.67 blue cut photochromic price",
+   "domain": "lens",
+   "cats": [
+    "price",
+    "table-only",
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/lenses.html"
+   ],
+   "must": [
+    "Magic Form ST",
+    "1.67"
+   ],
+   "part": "tables"
+  },
+  {
+   "id": "s11-105",
+   "lang": "en",
+   "q": "zeiss light 2 3d blueguard gold price list",
+   "domain": "lens",
+   "cats": [
+    "price",
+    "table-only",
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/lenses.html"
+   ],
+   "must": [
+    "Light 2 3D",
+    "BlueGuard"
+   ],
+   "part": "tables"
+  },
+  {
+   "id": "s11-106",
+   "lang": "vi",
+   "q": "chỉ số abbe ảnh hưởng gì tới tròng",
+   "domain": "lens",
+   "cats": [
+    "optical-term"
+   ],
+   "type": "intent",
+   "expect": [
+    "/chat-lieu-trong-kinh.html"
+   ],
+   "must": [
+    "Abbe"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-107",
+   "lang": "vi",
+   "q": "eyezen boost hay eyezen start hợp với mình hơn",
+   "domain": "lens",
+   "cats": [
+    "comparison",
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/essilor-eyezen.html"
+   ],
+   "must": [
+    "Eyezen Start",
+    "Eyezen Boost"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-108",
+   "lang": "en",
+   "q": "crizal rock sv vs sv360 difference",
+   "domain": "lens",
+   "cats": [
+    "comparison",
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/essilor-crizal-rock-digital-surfacing-lenses.html"
+   ],
+   "must": [
+    "SV360"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-109",
+   "lang": "en",
+   "q": "essilor vs zeiss which is cheaper for blue light filtering",
+   "domain": "lens",
+   "cats": [
+    "comparison",
+    "price"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/essilor-vs-zeiss.html"
+   ],
+   "must": [
+    "Essilor",
+    "ZEISS",
+    "blue-light"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-110",
+   "lang": "en",
+   "q": "chemi 1.67 asp u2 stock 1,186,000 vs custom 3,468,000",
+   "domain": "lens",
+   "cats": [
+    "price",
+    "comparison"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/faq.html",
+    "/en/learn/chemi-lenses.html",
+    "/en/lens-brands-compared.html"
+   ],
+   "must": [
+    "1,186,000",
+    "3,468,000"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-111",
+   "lang": "vi",
+   "q": "tròng polarized có độ làm được đa tròng không",
+   "domain": "lens",
+   "cats": [
+    "mixed-language"
+   ],
+   "type": "intent",
+   "expect": [
+    "/kinh-ram-can.html"
+   ],
+   "must": [
+    "polarized",
+    "đa tròng"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-112",
+   "lang": "vi",
+   "q": "color touch khác transitions gen s thế nào",
+   "domain": "lens",
+   "cats": [
+    "comparison",
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-transitions-color-touch.html"
+   ],
+   "must": [
+    "Color Touch",
+    "GEN S"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-113",
+   "lang": "en",
+   "q": "varilux liberty 3.0 price list 1.60",
+   "domain": "lens",
+   "cats": [
+    "price",
+    "table-only",
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/lenses.html"
+   ],
+   "must": [
+    "Liberty 3.0",
+    "1.6"
+   ],
+   "part": "tables"
+  },
+  {
+   "id": "s11-114",
+   "lang": "vi",
+   "q": "nen chon trong essilor hay zeiss",
+   "domain": "lens",
+   "cats": [
+    "no-accent",
+    "comparison",
+    "brand"
+   ],
+   "type": "ambiguous",
+   "expect": [
+    "/so-sanh-essilor-vs-zeiss.html",
+    "/cau-hoi-thuong-gap.html",
+    "/zeiss-lenses.html"
+   ],
+   "must": [
+    "Essilor",
+    "ZEISS"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-115",
+   "lang": "en",
+   "q": "which lens brand is cheapest at the same index",
+   "domain": "lens",
+   "cats": [
+    "comparison",
+    "price"
+   ],
+   "type": "ambiguous",
+   "expect": [
+    "/en/lens-brands-compared.html",
+    "/en/lens-index-guide.html"
+   ],
+   "must": [
+    "index"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-116",
+   "lang": "vi",
+   "q": "varilux x series 1.67 giá bao nhiêu",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand",
+    "price"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Varilux X"
+   ],
+   "note": "Varilux lines published: Liberty 3.0, Comfort Max, Physio 3.0, Physio extensee (Varilux XR is only named in passing as an Essilor line); no Varilux X series."
+  },
+  {
+   "id": "s11-117",
+   "lang": "en",
+   "q": "is transitions gen 9 available yet",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Gen 9"
+   ],
+   "note": "Published Transitions generations: Gen S and Gen 8 (plus XTRActive, Color Touch); no Gen 9."
+  },
+  {
+   "id": "s11-118",
+   "lang": "vi",
+   "q": "varilux physio 2.0 còn bán không",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Physio 2.0"
+   ],
+   "note": "Site has Varilux Physio 3.0 and Physio extensee; no Physio 2.0."
+  },
+  {
+   "id": "s11-119",
+   "lang": "en",
+   "q": "stellest 1.67 thinner lens for children",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Stellest 1.67"
+   ],
+   "note": "Stellest is published only in Airwear 1.59."
+  },
+  {
+   "id": "s11-120",
+   "lang": "vi",
+   "q": "tròng stellest chiết suất 1.60",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Stellest 1.60"
+   ],
+   "note": "Stellest is published only in Airwear 1.59."
+  },
+  {
+   "id": "s11-121",
+   "lang": "vi",
+   "q": "tokai lutina 1.60 giá",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand",
+    "price"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Lutina 1.60"
+   ],
+   "note": "Lutina is published only as Tokai Lutina 1.67 (other Tokai indexes 1.60/1.70/1.76 are not Lutina)."
+  },
+  {
+   "id": "s11-122",
+   "lang": "en",
+   "q": "smartlife individual 4 progressive price",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand",
+    "price"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "SmartLife Individual 4"
+   ],
+   "note": "Site publishes ZEISS SmartLife Individual 3; no Individual 4."
+  },
+  {
+   "id": "s11-123",
+   "lang": "vi",
+   "q": "zeiss light 3 đa tròng giá",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand",
+    "price"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Light 3"
+   ],
+   "note": "ZEISS progressive published as Light 2 (2D, 3D, 3DV); no Light 3."
+  },
+  {
+   "id": "s11-124",
+   "lang": "en",
+   "q": "hoya nulux lenses hanoi",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Hoya"
+   ],
+   "note": "Hoya is not a published brand; lens brands are Essilor, ZEISS, Tokai, Chemi, Elements, Nikki, Blick, ZINMY."
+  },
+  {
+   "id": "s11-125",
+   "lang": "vi",
+   "q": "có tròng rodenstock không",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Rodenstock"
+   ],
+   "note": "Rodenstock is not a published brand; lens brands are Essilor, ZEISS, Tokai, Chemi, Elements, Nikki."
+  },
+  {
+   "id": "s11-126",
+   "lang": "en",
+   "q": "varilux liberty 4.0 price",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand",
+    "price"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Liberty 4.0"
+   ],
+   "note": "Published Varilux Liberty generation is 3.0 (and Liberty 3.0 Fit); no 4.0."
+  },
+  {
+   "id": "s11-127",
+   "lang": "vi",
+   "q": "chemi magic form kids cho trẻ em",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Magic Form Kids"
+   ],
+   "note": "Chemi Magic Form variants published: Indoor, Outdoor, ST; no Kids variant."
+  },
+  {
+   "id": "s11-128",
+   "lang": "en",
+   "q": "tokai 1.80 ultra thin lens",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "1.80"
+   ],
+   "note": "Highest published index is 1.76 (Tokai); no 1.80 lens."
+  },
+  {
+   "id": "s11-129",
+   "lang": "en",
+   "q": "is there a 1.74 version of tokai lutina",
+   "domain": "lens",
+   "cats": [
+    "nonexistent",
+    "brand"
+   ],
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Lutina 1.74"
+   ],
+   "note": "Lutina is published only at index 1.67."
+  },
+  {
+   "id": "s11-130",
+   "lang": "vi",
+   "q": "trẻ con bao nhiêu tuổi đo mắt được ở tiệm kính",
+   "domain": "article",
+   "cats": [
+    "faq-only"
+   ],
+   "type": "intent",
+   "expect": [
+    "/chon-kinh-cho-tre-em-can-thi.html"
+   ],
+   "must": [
+    "tuổi",
+    "đo mắt"
+   ],
+   "part": "faq"
+  },
+  {
+   "id": "s11-131",
+   "lang": "vi",
+   "q": "pd khoảng cách đồng tử để làm gì khi cắt kính",
+   "domain": "article",
+   "cats": [
+    "optical-term"
+   ],
+   "type": "intent",
+   "expect": [
+    "/cach-doc-don-kinh.html"
+   ],
+   "must": [
+    "PD",
+    "đồng tử"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-132",
+   "lang": "en",
+   "q": "what does add mean on an eyeglass prescription",
+   "domain": "article",
+   "cats": [
+    "optical-term"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/how-to-read-your-prescription.html"
+   ],
+   "must": [
+    "ADD"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-133",
+   "lang": "vi",
+   "q": "đơn kính ghi -2.00 dấu trừ là cận hay viễn",
+   "domain": "article",
+   "cats": [
+    "optical-term"
+   ],
+   "type": "intent",
+   "expect": [
+    "/cach-doc-don-kinh.html"
+   ],
+   "must": [
+    "dấu trừ"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-134",
+   "lang": "en",
+   "q": "left my glasses on the car dashboard in the sun",
+   "domain": "article",
+   "cats": [
+    "long-tail"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/caring-for-your-glasses.html",
+    "/en/warranty-policy.html"
+   ],
+   "must": [
+    "dashboard"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-135",
+   "lang": "en",
+   "q": "do blue light glasses really reduce eye strain",
+   "domain": "article",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/learn/blue-light-glasses-do-you-need-them.html"
+   ],
+   "must": [
+    "eye strain"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-136",
+   "lang": "vi",
+   "q": "mặt vuông nên chọn gọng dáng gì",
+   "domain": "article",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/chon-kinh-mat-phu-hop.html",
+    "/choosing-frames-face-shape.html"
+   ],
+   "must": [
+    "mặt vuông"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-137",
+   "lang": "en",
+   "q": "oval face which frame shapes suit",
+   "domain": "article",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/learn/choosing-frames-face-shape.html",
+    "/en/learn/how-to-choose-glasses-that-fit.html"
+   ],
+   "must": [
+    "oval"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-138",
+   "lang": "en",
+   "q": "contact lens hygiene rules that matter",
+   "domain": "article",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/learn/contacts-vs-glasses.html"
+   ],
+   "must": [
+    "hygiene"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-139",
+   "lang": "vi",
+   "q": "tỷ lệ cận thị toàn cầu năm 2050",
+   "domain": "article",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/thong-ke-can-thi-viet-nam-2026.html"
+   ],
+   "must": [
+    "2050"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-140",
+   "lang": "en",
+   "q": "how many vietnamese students with myopia have no glasses",
+   "domain": "article",
+   "cats": [
+    "long-tail"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/myopia-statistics-vietnam-2026.html"
+   ],
+   "must": [
+    "myopia"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-141",
+   "lang": "vi",
+   "q": "kính 2 tròng với đa tròng lũy tiến khác gì nhau",
+   "domain": "article",
+   "cats": [
+    "comparison",
+    "optical-term"
+   ],
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-la-gi.html"
+   ],
+   "must": [
+    "2 tròng",
+    "lũy tiến"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-142",
+   "lang": "en",
+   "q": "bifocal vs progressive whats the difference",
+   "domain": "article",
+   "cats": [
+    "comparison",
+    "optical-term"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/multifocal-lenses-explained.html"
+   ],
+   "must": [
+    "Bifocal",
+    "Progressive"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-143",
+   "lang": "en",
+   "q": "careful on stairs with new varifocals",
+   "domain": "article",
+   "cats": [
+    "long-tail"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/multifocal-lenses-explained.html",
+    "/en/learn/varilux-comfort-max.html",
+    "/en/learn/zeiss-lenses.html"
+   ],
+   "must": [
+    "stairs"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-144",
+   "lang": "vi",
+   "q": "lớp phủ t-star của zeiss là gì",
+   "domain": "article",
+   "cats": [
+    "optical-term",
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/why-phones-use-zeiss-lenses.html"
+   ],
+   "must": [
+    "T-Star"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-145",
+   "lang": "en",
+   "q": "zeiss 175 years optics history",
+   "domain": "article",
+   "cats": [
+    "brand"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/why-phones-use-zeiss-lenses.html",
+    "/en/learn/zeiss-lenses.html"
+   ],
+   "must": [
+    "175"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-146",
+   "lang": "vi",
+   "q": "những sai lầm khi chọn kính mắt",
+   "domain": "article",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/chon-kinh-mat-phu-hop.html"
+   ],
+   "must": [
+    "Sai lầm"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-147",
+   "lang": "en",
+   "q": "night driving glare does anti-reflective help",
+   "domain": "article",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/learn/is-anti-reflective-coating-worth-it.html",
+    "/en/learn/lens-coatings-explained.html"
+   ],
+   "must": [
+    "Night driving",
+    "anti-reflective"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-148",
+   "lang": "vi",
+   "q": "tròng chính hãng với tròng trôi nổi khác nhau gì",
+   "domain": "article",
+   "cats": [
+    "comparison"
+   ],
+   "type": "intent",
+   "expect": [
+    "/tron-kinh-cao-cap-ban-dang-tra-tien-cho-dieu-gi.html"
+   ],
+   "must": [
+    "trôi nổi"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-149",
+   "lang": "en",
+   "q": "premium lens three cost layers explained",
+   "domain": "article",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/learn/premium-lenses-what-are-you-paying-for.html"
+   ],
+   "must": [
+    "cost layers"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-150",
+   "lang": "vi",
+   "q": "can 1 do co can deo kinh thuong xuyen khong",
+   "domain": "article",
+   "cats": [
+    "no-accent"
+   ],
+   "type": "intent",
+   "expect": [
+    "/khi-nao-can-deo-kinh-can.html"
+   ],
+   "must": [
+    "đeo kính"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-151",
+   "lang": "en",
+   "q": "does wearing glasses all the time make myopia worse",
+   "domain": "article",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/learn/when-do-you-need-glasses.html"
+   ],
+   "must": [
+    "nearsighted"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-152",
+   "lang": "en",
+   "q": "my child squints at the tv is that myopia",
+   "domain": "article",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/learn/choosing-glasses-for-nearsighted-children.html"
+   ],
+   "must": [
+    "squinting"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-153",
+   "lang": "vi",
+   "q": "trẻ em có nên đeo kính chống ánh sáng xanh không",
+   "domain": "article",
+   "cats": [
+    "faq-only"
+   ],
+   "type": "intent",
+   "expect": [
+    "/kinh-chong-anh-sang-xanh-co-can-thiet.html"
+   ],
+   "must": [
+    "Trẻ em",
+    "ánh sáng xanh"
+   ],
+   "part": "faq"
+  },
+  {
+   "id": "s11-154",
+   "lang": "en",
+   "q": "polycarbonate looks worse than normal plastic?",
+   "domain": "article",
+   "cats": [
+    "optical-term"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/lens-materials-explained.html"
+   ],
+   "must": [
+    "polycarbonate"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-155",
+   "lang": "vi",
+   "q": "đeo đa tròng lần đầu chóng mặt bao lâu thì quen",
+   "domain": "article",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/kinh-da-trong-ha-noi.html",
+    "/cau-hoi-thuong-gap.html"
+   ],
+   "must": [
+    "chóng mặt",
+    "đa tròng"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-156",
+   "lang": "vi",
+   "q": "tròng lọc ánh sáng xanh có làm giảm độ cận không",
+   "domain": "article",
+   "cats": [
+    "faq-only"
+   ],
+   "type": "intent",
+   "expect": [
+    "/kinh-chong-anh-sang-xanh-co-can-thiet.html"
+   ],
+   "must": [
+    "giảm độ cận"
+   ],
+   "part": "faq"
+  },
+  {
+   "id": "s11-157",
+   "lang": "en",
+   "q": "astigmatism signs halos around street lights",
+   "domain": "article",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/learn/astigmatism-night-vision.html"
+   ],
+   "must": [
+    "astigmatism"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-158",
+   "lang": "en",
+   "q": "which tint category for riding a motorbike in the city",
+   "domain": "article",
+   "cats": [
+    "long-tail"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/how-to-choose-prescription-sunglasses.html"
+   ],
+   "must": [
+    "motorbike"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-159",
+   "lang": "en",
+   "q": "should kids wear blue light glasses for screens",
+   "domain": "article",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/learn/blue-light-glasses-do-you-need-them.html"
+   ],
+   "must": [
+    "Children and screens"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-160",
+   "lang": "vi",
+   "q": "bao lâu nên đi đo mắt lại",
+   "domain": "article",
+   "cats": [],
+   "type": "ambiguous",
+   "expect": [
+    "/khi-nao-can-deo-kinh-can.html",
+    "/cau-hoi-thuong-gap.html",
+    "/do-mat-mien-phi-tron-doi.html",
+    "/cach-doc-don-kinh.html"
+   ],
+   "must": [
+    "đo mắt lại"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-161",
+   "lang": "en",
+   "q": "how often should adults have an eye exam",
+   "domain": "article",
+   "cats": [],
+   "type": "ambiguous",
+   "expect": [
+    "/en/eye-test-hanoi.html",
+    "/en/learn/when-do-you-need-glasses.html",
+    "/en/lenses.html"
+   ],
+   "must": [
+    "How often"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-162",
+   "lang": "vi",
+   "q": "anh sang xanh va tia uv cai nao hai mat hon",
+   "domain": "article",
+   "cats": [
+    "no-accent",
+    "comparison"
+   ],
+   "type": "ambiguous",
+   "expect": [
+    "/blue-light-vs-uv.html",
+    "/kinh-chong-anh-sang-xanh-co-can-thiet.html"
+   ],
+   "must": [
+    "ánh sáng xanh",
+    "UV"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-163",
+   "lang": "en",
+   "q": "thinking about glasses or contact lenses for daily use",
+   "domain": "article",
+   "cats": [
+    "comparison"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/learn/contacts-vs-glasses.html"
+   ],
+   "must": [
+    "Contact Lenses"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-164",
+   "lang": "vi",
+   "q": "mổ mắt lasik hết cận ở đâu tốt",
+   "domain": "article",
+   "cats": [
+    "gap"
+   ],
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "LASIK",
+    "phẫu thuật"
+   ],
+   "note": "Refractive surgery is not covered; site sells glasses/lenses and refers complex cases to eye hospitals."
+  },
+  {
+   "id": "s11-165",
+   "lang": "en",
+   "q": "orthokeratology overnight lenses to stop myopia",
+   "domain": "lens",
+   "cats": [
+    "gap"
+   ],
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "orthokeratology",
+    "ortho-k"
+   ],
+   "note": "Myopia control covered only via Essilor Stellest spectacle lenses; no ortho-k."
+  },
+  {
+   "id": "s11-166",
+   "lang": "vi",
+   "q": "tròng kính cho người bị mù màu",
+   "domain": "lens",
+   "cats": [
+    "gap"
+   ],
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "mù màu"
+   ],
+   "note": "No colour-blindness lenses on the site."
+  },
+  {
+   "id": "s11-167",
+   "lang": "en",
+   "q": "lenses for colour blind people",
+   "domain": "lens",
+   "cats": [
+    "gap"
+   ],
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "colour blind",
+    "color blind"
+   ],
+   "note": "No colour-blindness lenses on the site."
+  },
+  {
+   "id": "s11-168",
+   "lang": "vi",
+   "q": "mấy giờ cửa hàng đóng của buổi tối",
+   "domain": "service",
+   "cats": [
+    "typo"
+   ],
+   "type": "intent",
+   "expect": [
+    "/",
+    "/kinh-mat-gan-day.html"
+   ],
+   "must": [
+    "21:30"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-169",
+   "lang": "en",
+   "q": "open during public holidays like tet",
+   "domain": "service",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/faq.html",
+    "/en/eye-test-hanoi.html"
+   ],
+   "must": [
+    "holidays"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-170",
+   "lang": "vi",
+   "q": "nghỉ lễ cửa hàng có mở cửa không",
+   "domain": "service",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/",
+    "/kinh-mat-gan-day.html"
+   ],
+   "must": [
+    "ngày lễ"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-171",
+   "lang": "en",
+   "q": "can you drop the glasses at my hotel for free",
+   "domain": "service",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/delivery-policy.html",
+    "/en/faq.html"
+   ],
+   "must": [
+    "hotels included"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-172",
+   "lang": "en",
+   "q": "ship my glasses abroad if i fly out before they are done",
+   "domain": "service",
+   "cats": [
+    "long-tail"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/delivery-policy.html",
+    "/en/faq.html"
+   ],
+   "must": [
+    "International shipping"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-173",
+   "lang": "vi",
+   "q": "quẹt thẻ visa ở cửa hàng được không",
+   "domain": "service",
+   "cats": [
+    "mixed-language"
+   ],
+   "type": "intent",
+   "expect": [
+    "/chinh-sach-thanh-toan.html"
+   ],
+   "must": [
+    "thẻ"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-174",
+   "lang": "en",
+   "q": "do you take credit cards or cash only",
+   "domain": "service",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/payment-policy.html",
+    "/en/faq.html"
+   ],
+   "must": [
+    "card"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-175",
+   "lang": "vi",
+   "q": "trên web có trả tiền online được không",
+   "domain": "service",
+   "cats": [
+    "mixed-language"
+   ],
+   "type": "intent",
+   "expect": [
+    "/chinh-sach-thanh-toan.html"
+   ],
+   "must": [
+    "trực tuyến"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-176",
+   "lang": "en",
+   "q": "does the basket on your website place an order",
+   "domain": "service",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/payment-policy.html"
+   ],
+   "must": [
+    "basket"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-177",
+   "lang": "vi",
+   "q": "return kính sau mấy ngày vẫn được hoàn tiền",
+   "domain": "service",
+   "cats": [
+    "mixed-language"
+   ],
+   "type": "intent",
+   "expect": [
+    "/chinh-sach-doi-tra.html"
+   ],
+   "must": [
+    "14 ngày"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-178",
+   "lang": "en",
+   "q": "refund if you made the lenses wrong",
+   "domain": "service",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/returns-policy.html"
+   ],
+   "must": [
+    "refund"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-179",
+   "lang": "vi",
+   "q": "gọng bị lỗi đổi mới trong 6 tháng",
+   "domain": "service",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/chinh-sach-bao-hanh.html"
+   ],
+   "must": [
+    "6 tháng"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-180",
+   "lang": "en",
+   "q": "replace nose pads free of charge",
+   "domain": "service",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/warranty-policy.html",
+    "/en/faq.html"
+   ],
+   "must": [
+    "nose pads"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-181",
+   "lang": "vi",
+   "q": "kính mua chỗ khác có được chỉnh gọng miễn phí không",
+   "domain": "service",
+   "cats": [
+    "long-tail"
+   ],
+   "type": "intent",
+   "expect": [
+    "/cau-hoi-thuong-gap.html",
+    "/chinh-sach-bao-hanh.html"
+   ],
+   "must": [
+    "nơi khác"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-182",
+   "lang": "vi",
+   "q": "eye test ở tiệm hết bao nhiêu phút",
+   "domain": "service",
+   "cats": [
+    "mixed-language"
+   ],
+   "type": "intent",
+   "expect": [
+    "/do-mat-mien-phi-tron-doi.html",
+    "/cat-kinh-can-lay-ngay.html"
+   ],
+   "must": [
+    "20–30 phút"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-183",
+   "lang": "en",
+   "q": "flying out of hanoi tomorrow need kính cận",
+   "domain": "service",
+   "cats": [
+    "faq-only",
+    "mixed-language"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/faq.html"
+   ],
+   "must": [
+    "leaving Hanoi tomorrow"
+   ],
+   "part": "faq"
+  },
+  {
+   "id": "s11-184",
+   "lang": "vi",
+   "q": "đặt hẹn đo mắt qua zalo trước",
+   "domain": "service",
+   "cats": [
+    "mixed-language"
+   ],
+   "type": "intent",
+   "expect": [
+    "/do-mat-mien-phi-tron-doi.html",
+    "/cau-hoi-thuong-gap.html"
+   ],
+   "must": [
+    "Zalo"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-185",
+   "lang": "en",
+   "q": "english speaking optician on the evening shift",
+   "domain": "service",
+   "cats": [
+    "faq-only"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/faq.html"
+   ],
+   "must": [
+    "English"
+   ],
+   "part": "faq"
+  },
+  {
+   "id": "s11-186",
+   "lang": "vi",
+   "q": "optical shop gần ga hà nội",
+   "domain": "service",
+   "cats": [
+    "mixed-language"
+   ],
+   "type": "intent",
+   "expect": [
+    "/kinh-mat-gan-day.html",
+    "/cau-hoi-thuong-gap.html"
+   ],
+   "must": [
+    "Ga Hà Nội"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-187",
+   "lang": "en",
+   "q": "walking distance from old quarter to 147a le duan",
+   "domain": "service",
+   "cats": [
+    "faq-only"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/faq.html"
+   ],
+   "must": [
+    "Old Quarter"
+   ],
+   "part": "faq"
+  },
+  {
+   "id": "s11-188",
+   "lang": "vi",
+   "q": "mua varilux được tặng gọng 1tr85 phải không",
+   "domain": "service",
+   "cats": [
+    "price",
+    "mixed-language"
+   ],
+   "type": "intent",
+   "expect": [
+    "/uu-dai.html"
+   ],
+   "must": [
+    "1.850.000đ",
+    "Varilux"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-189",
+   "lang": "en",
+   "q": "bogo sunglasses deal 850k",
+   "domain": "service",
+   "cats": [
+    "price",
+    "mixed-language"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/offers.html"
+   ],
+   "must": [
+    "buy one get one"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-190",
+   "lang": "vi",
+   "q": "combo gọng với tròng 580k",
+   "domain": "service",
+   "cats": [
+    "price"
+   ],
+   "type": "intent",
+   "expect": [
+    "/uu-dai.html"
+   ],
+   "must": [
+    "580.000đ"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-191",
+   "lang": "en",
+   "q": "frame plus nikki lenses 798,000 package",
+   "domain": "service",
+   "cats": [
+    "price",
+    "table-only"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/offers.html"
+   ],
+   "must": [
+    "798,000"
+   ],
+   "part": "tables"
+  },
+  {
+   "id": "s11-192",
+   "lang": "vi",
+   "q": "chương trình ưu đãi chạy tới ngày nào",
+   "domain": "service",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/uu-dai.html"
+   ],
+   "must": [
+    "12/02/2027"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-193",
+   "lang": "en",
+   "q": "can i use two offers on the same bill",
+   "domain": "service",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/offers.html"
+   ],
+   "must": [
+    "One offer per bill"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-194",
+   "lang": "en",
+   "q": "what if nobody is in when the delivery comes",
+   "domain": "service",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/delivery-policy.html"
+   ],
+   "must": [
+    "does not go through"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-195",
+   "lang": "en",
+   "q": "custom surfaced lenses take 10 to 15 days?",
+   "domain": "service",
+   "cats": [
+    "faq-only"
+   ],
+   "type": "intent",
+   "expect": [
+    "/en/faq.html"
+   ],
+   "must": [
+    "10 to 15 days"
+   ],
+   "part": "faq"
+  },
+  {
+   "id": "s11-196",
+   "lang": "vi",
+   "q": "kinh bi long hay tuot phai lam sao",
+   "domain": "service",
+   "cats": [
+    "no-accent",
+    "faq-only"
+   ],
+   "type": "intent",
+   "expect": [
+    "/cau-hoi-thuong-gap.html"
+   ],
+   "must": [
+    "lỏng"
+   ],
+   "part": "faq"
+  },
+  {
+   "id": "s11-197",
+   "lang": "vi",
+   "q": "do mat cho tre em o ha noi mien phi khong",
+   "domain": "service",
+   "cats": [
+    "no-accent"
+   ],
+   "type": "intent",
+   "expect": [
+    "/cau-hoi-thuong-gap.html",
+    "/chon-kinh-cho-tre-em-can-thi.html"
+   ],
+   "must": [
+    "trẻ em",
+    "miễn phí"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-198",
+   "lang": "en",
+   "q": "new lenses into my old frame",
+   "domain": "service",
+   "cats": [],
+   "type": "intent",
+   "expect": [
+    "/en/faq.html",
+    "/en/frames.html",
+    "/en/"
+   ],
+   "must": [
+    "frame I already own"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-199",
+   "lang": "vi",
+   "q": "số zalo whatsapp của mạnh long",
+   "domain": "service",
+   "cats": [
+    "mixed-language"
+   ],
+   "type": "ambiguous",
+   "expect": [
+    "/chinh-sach-giao-hang.html",
+    "/chinh-sach-thanh-toan.html",
+    "/do-mat-mien-phi-tron-doi.html"
+   ],
+   "must": [
+    "0777 986 999"
+   ],
+   "part": null
+  },
+  {
+   "id": "s11-200",
+   "lang": "vi",
+   "q": "mua kính trả góp 0% lãi suất",
+   "domain": "service",
+   "cats": [
+    "gap"
+   ],
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "trả góp"
+   ],
+   "note": "Payment page: cash or card in store; no instalment plan published."
+  },
+  {
+   "id": "s11-201",
+   "lang": "en",
+   "q": "can i pay with apple pay",
+   "domain": "service",
+   "cats": [
+    "gap"
+   ],
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "Apple Pay"
+   ],
+   "note": "Payment page: cash or card in store only."
+  },
+  {
+   "id": "s11-202",
+   "lang": "vi",
+   "q": "thanh toán bằng ví momo được không",
+   "domain": "service",
+   "cats": [
+    "gap",
+    "mixed-language"
+   ],
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "MoMo"
+   ],
+   "note": "Payment page: cash or card in store only."
+  },
+  {
+   "id": "s11-203",
+   "lang": "en",
+   "q": "do you check for glaucoma during the eye exam",
+   "domain": "service",
+   "cats": [
+    "gap"
+   ],
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "glaucoma"
+   ],
+   "note": "Eye test page: measures vision only, does not diagnose eye disease."
+  },
+  {
+   "id": "s11-204",
+   "lang": "vi",
+   "q": "chuyển khoản ngân hàng trước để giữ gọng",
+   "domain": "service",
+   "cats": [
+    "gap"
+   ],
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "chuyển khoản"
+   ],
+   "note": "Payment page lists cash or card; bank transfer not published."
+  },
+  {
+   "id": "s11-205",
+   "lang": "vi",
+   "q": "mua kính lúp cho ông bà đọc báo",
+   "domain": "other",
+   "cats": [
+    "gap"
+   ],
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "kính lúp"
+   ],
+   "note": "No magnifiers published."
+  },
+  {
+   "id": "s11-206",
+   "lang": "vi",
+   "q": "giá vàng nhẫn sjc chiều nay",
+   "domain": "other",
+   "cats": [
+    "negative"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "SJC"
+   ]
+  },
+  {
+   "id": "s11-207",
+   "lang": "vi",
+   "q": "lịch thi đấu world cup 2026",
+   "domain": "other",
+   "cats": [
+    "negative"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "world cup"
+   ]
+  },
+  {
+   "id": "s11-208",
+   "lang": "vi",
+   "q": "thuê xe tay ga theo tháng ở hà nội",
+   "domain": "other",
+   "cats": [
+    "negative"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "thuê xe"
+   ]
+  },
+  {
+   "id": "s11-209",
+   "lang": "vi",
+   "q": "học tiếng hàn giao tiếp online",
+   "domain": "other",
+   "cats": [
+    "negative"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "tiếng Hàn"
+   ]
+  },
+  {
+   "id": "s11-210",
+   "lang": "vi",
+   "q": "cách gói bánh chưng ngày tết",
+   "domain": "other",
+   "cats": [
+    "negative"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "bánh chưng"
+   ]
+  },
+  {
+   "id": "s11-211",
+   "lang": "vi",
+   "q": "đặt vé máy bay đi đà nẵng giá rẻ",
+   "domain": "other",
+   "cats": [
+    "negative"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "vé máy bay"
+   ]
+  },
+  {
+   "id": "s11-212",
+   "lang": "vi",
+   "q": "giá bitcoin hôm nay bao nhiêu",
+   "domain": "other",
+   "cats": [
+    "negative"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "bitcoin"
+   ]
+  },
+  {
+   "id": "s11-213",
+   "lang": "vi",
+   "q": "mua bảo hiểm xe máy online",
+   "domain": "other",
+   "cats": [
+    "negative",
+    "mixed-language"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "bảo hiểm"
+   ]
+  },
+  {
+   "id": "s11-214",
+   "lang": "en",
+   "q": "vietnam visa extension office",
+   "domain": "other",
+   "cats": [
+    "negative"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "visa extension"
+   ]
+  },
+  {
+   "id": "s11-215",
+   "lang": "en",
+   "q": "best pho restaurant near hoan kiem",
+   "domain": "other",
+   "cats": [
+    "negative"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "restaurant"
+   ]
+  },
+  {
+   "id": "s11-216",
+   "lang": "en",
+   "q": "iphone screen repair hanoi",
+   "domain": "other",
+   "cats": [
+    "negative"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "screen repair"
+   ]
+  },
+  {
+   "id": "s11-217",
+   "lang": "en",
+   "q": "dentist teeth whitening price",
+   "domain": "other",
+   "cats": [
+    "negative",
+    "price"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "dentist",
+    "whitening"
+   ]
+  },
+  {
+   "id": "s11-218",
+   "lang": "en",
+   "q": "serviced apartment rent tay ho",
+   "domain": "other",
+   "cats": [
+    "negative"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "apartment"
+   ]
+  },
+  {
+   "id": "s11-219",
+   "lang": "en",
+   "q": "weather forecast hanoi this weekend",
+   "domain": "other",
+   "cats": [
+    "negative"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "weather forecast"
+   ]
+  },
+  {
+   "id": "s11-220",
+   "lang": "en",
+   "q": "learn guitar chords beginner",
+   "domain": "other",
+   "cats": [
+    "negative"
+   ],
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "part": null,
+   "absent": [
+    "guitar"
+   ]
+  }
+ ]
+}

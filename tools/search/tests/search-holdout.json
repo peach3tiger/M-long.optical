@@ -1,0 +1,441 @@
+{
+ "_comment": "Hold-out queries written after the ranking was tuned; reported separately and not used for tuning.",
+ "cases": [
+  {
+   "id": "h-01",
+   "lang": "vi",
+   "q": "kính cho trẻ em",
+   "type": "intent",
+   "expect": [
+    "/chon-kinh-cho-tre-em-can-thi.html",
+    "/trong-kinh-essilor-stellest.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-02",
+   "lang": "vi",
+   "q": "tròng cho người ngồi máy tính",
+   "type": "intent",
+   "expect": [
+    "/essilor-eyezen.html",
+    "/trong-kinh-zeiss-office.html",
+    "/kinh-chong-anh-sang-xanh-co-can-thiet.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-03",
+   "lang": "vi",
+   "q": "lái xe ban đêm bị chói",
+   "type": "intent",
+   "expect": [
+    "/astigmatism-night-vision.html",
+    "/chong-phan-quang-khi-nao-dang.html",
+    "/lens-coatings-explained.html",
+    "/crizal-natural-look.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-04",
+   "lang": "vi",
+   "q": "kính râm",
+   "type": "intent",
+   "expect": [
+    "/cach-chon-kinh-ram-co-do.html",
+    "/kinh-ram-can.html",
+    "/so-sanh-doi-mau-polarized.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-05",
+   "lang": "vi",
+   "q": "tròng tokai 1.76",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-tokai.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-06",
+   "lang": "vi",
+   "q": "lớp phủ chống xước",
+   "type": "intent",
+   "expect": [
+    "/lens-coatings-explained.html",
+    "/chong-phan-quang-khi-nao-dang.html",
+    "/essilor-lenses.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-07",
+   "lang": "vi",
+   "q": "chống tia uv",
+   "type": "intent",
+   "expect": [
+    "/zeiss-uvprotect.html",
+    "/blue-light-vs-uv.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-08",
+   "lang": "vi",
+   "q": "thanh toán",
+   "type": "intent",
+   "expect": [
+    "/chinh-sach-thanh-toan.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-09",
+   "lang": "vi",
+   "q": "đổi trả kính",
+   "type": "intent",
+   "expect": [
+    "/chinh-sach-doi-tra.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-10",
+   "lang": "vi",
+   "q": "gọng acetate",
+   "type": "intent",
+   "expect": [
+    "/gong-kinh-acetate.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-11",
+   "lang": "vi",
+   "q": "uv400",
+   "type": "intent",
+   "expect": [
+    "/blue-light-vs-uv.html",
+    "/cach-chon-kinh-ram-co-do.html",
+    "/trong-kinh-tokai.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-12",
+   "lang": "vi",
+   "q": "tròng essilor giá bao nhiêu",
+   "type": "intent",
+   "expect": [
+    "/essilor-lenses.html",
+    "/essilor-transitions-gen-s.html",
+    "/so-sanh-essilor-vs-zeiss.html",
+    "/trong-kinh.html",
+    "/so-sanh-trong-kinh-theo-hang.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-13",
+   "lang": "vi",
+   "q": "kính đổi màu đa tròng",
+   "type": "intent",
+   "expect": [
+    "/photochromic-progressive-lenses.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-14",
+   "lang": "vi",
+   "q": "tròng kính zeiss chính hãng",
+   "type": "intent",
+   "expect": [
+    "/dai-ly-chinh-hang-zeiss-essilor.html",
+    "/zeiss-lenses.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-15",
+   "lang": "vi",
+   "q": "ánh sáng xanh và tia uv khác gì",
+   "type": "intent",
+   "expect": [
+    "/blue-light-vs-uv.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-16",
+   "lang": "vi",
+   "q": "điện thoại dùng tròng zeiss",
+   "type": "intent",
+   "expect": [
+    "/why-phones-use-zeiss-lenses.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-17",
+   "lang": "vi",
+   "q": "kính văn phòng",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-zeiss-office.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-18",
+   "lang": "vi",
+   "q": "mạnh long 25 năm",
+   "type": "intent",
+   "expect": [
+    "/manh-long-optical-since-2000.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-19",
+   "lang": "vi",
+   "q": "vì sao chọn mạnh long",
+   "type": "intent",
+   "expect": [
+    "/vi-sao-chon-manh-long-optical.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-20",
+   "lang": "vi",
+   "q": "tròng kính cao cấp",
+   "type": "intent",
+   "expect": [
+    "/tron-kinh-cao-cap-ban-dang-tra-tien-cho-dieu-gi.html",
+    "/trong-kinh.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-21",
+   "lang": "en",
+   "q": "computer glasses",
+   "type": "intent",
+   "expect": [
+    "/en/learn/zeiss-office-lenses.html",
+    "/en/learn/essilor-eyezen-computer-lenses.html",
+    "/en/learn/blue-light-glasses-do-you-need-them.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-22",
+   "lang": "en",
+   "q": "glasses for kids",
+   "type": "intent",
+   "expect": [
+    "/en/learn/choosing-glasses-for-nearsighted-children.html",
+    "/en/learn/essilor-stellest-myopia-control.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-23",
+   "lang": "en",
+   "q": "night driving glare",
+   "type": "intent",
+   "expect": [
+    "/en/learn/astigmatism-night-vision.html",
+    "/en/learn/is-anti-reflective-coating-worth-it.html",
+    "/en/learn/transitions-color-touch.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-24",
+   "lang": "en",
+   "q": "scratch resistant coating",
+   "type": "intent",
+   "expect": [
+    "/en/learn/lens-coatings-explained.html",
+    "/en/learn/essilor-crizal-rock-digital-surfacing-lenses.html",
+    "/en/learn/crizal-easy-pro.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-25",
+   "lang": "en",
+   "q": "reading glasses",
+   "type": "intent",
+   "expect": [
+    "/en/learn/zeiss-office-lenses.html",
+    "/en/learn/multifocal-lenses-explained.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-26",
+   "lang": "en",
+   "q": "office lenses",
+   "type": "intent",
+   "expect": [
+    "/en/learn/zeiss-office-lenses.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-27",
+   "lang": "en",
+   "q": "fake essilor lenses",
+   "type": "intent",
+   "expect": [
+    "/en/learn/essilor-authentic-check.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-28",
+   "lang": "en",
+   "q": "payment methods",
+   "type": "intent",
+   "expect": [
+    "/en/payment-policy.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-29",
+   "lang": "en",
+   "q": "refund",
+   "type": "intent",
+   "expect": [
+    "/en/returns-policy.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-30",
+   "lang": "en",
+   "q": "english speaking optician",
+   "type": "intent",
+   "expect": [
+    "/en/",
+    "/en/prescription-glasses-hanoi.html",
+    "/en/faq.html",
+    "/en/eye-test-hanoi.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-31",
+   "lang": "en",
+   "q": "lens price list",
+   "type": "intent",
+   "expect": [
+    "/en/lenses.html",
+    "/en/lens-brands-compared.html",
+    "/en/essilor-vs-zeiss.html",
+    "/en/lens-index-guide.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-32",
+   "lang": "en",
+   "q": "how long do progressive lenses take",
+   "type": "intent",
+   "expect": [
+    "/en/progressive-glasses-hanoi.html",
+    "/en/learn/multifocal-lenses-explained.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-33",
+   "lang": "en",
+   "q": "uv protection clear lens",
+   "type": "intent",
+   "expect": [
+    "/en/learn/zeiss-uvprotect.html",
+    "/en/learn/blue-light-vs-uv-protection.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-34",
+   "lang": "en",
+   "q": "tokai 1.76",
+   "type": "intent",
+   "expect": [
+    "/en/learn/tokai-lenses.html",
+    "/en/lens-index-guide.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-35",
+   "lang": "en",
+   "q": "why phones use zeiss",
+   "type": "intent",
+   "expect": [
+    "/en/learn/why-phones-use-zeiss-lenses.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-36",
+   "lang": "en",
+   "q": "premium lenses worth it",
+   "type": "intent",
+   "expect": [
+    "/en/learn/premium-lenses-what-are-you-paying-for.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-37",
+   "lang": "en",
+   "q": "when do I need glasses",
+   "type": "intent",
+   "expect": [
+    "/en/learn/when-do-you-need-glasses.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-38",
+   "lang": "en",
+   "q": "cleaning glasses",
+   "type": "intent",
+   "expect": [
+    "/en/learn/caring-for-your-glasses.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-39",
+   "lang": "en",
+   "q": "25 years wholesale",
+   "type": "intent",
+   "expect": [
+    "/en/learn/manh-long-optical-since-2000.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  },
+  {
+   "id": "h-40",
+   "lang": "en",
+   "q": "acetate frames",
+   "type": "intent",
+   "expect": [
+    "/en/frames.html"
+   ],
+   "group": "Hold-out (written after tuning, never tuned on)"
+  }
+ ]
+}

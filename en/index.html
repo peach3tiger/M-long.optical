@@ -200,6 +200,14 @@ nav .langtog .sep{color:#B7AB92;font-weight:400}
 .qres .qd{display:block;font-size:12px;color:var(--muted);line-height:1.5}
 .qres .qnone{padding:12px;font-size:13px;color:var(--muted)}
 .qvh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.qres mark{background:var(--callout,#F0EBE0);color:inherit;font-weight:600;padding:0 1px}
+.qres .qnote{margin:0;padding:8px 12px;font-size:11.5px;color:var(--muted);background:var(--paper);border-bottom:1px solid var(--hair)}
+.qres .qnone p{margin:0 0 6px}.qres .qnone p:last-child{margin:0}
+.qres .qnone a{display:inline;padding:0;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.qres .qall{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--hair);background:#fff;padding:10px 12px;font:inherit;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--brass);cursor:pointer}
+.qres .qall:hover,.qres .qall.on{background:var(--paper)}
+.qres .qretry{border:1px solid var(--hair);background:#fff;font:inherit;font-size:12px;padding:3px 8px;margin-left:6px;cursor:pointer;color:var(--ink)}
+@media(max-width:860px){.qres a,.qres .qnote{padding-right:64px}} /* keep text clear of the floating WhatsApp / Zalo / call buttons */
 .srchbtn{display:none}
 @media(max-width:700px){
   .hdr{position:relative}
@@ -818,125 +826,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=147A+L%C3%AA+Du%E1%BA%A9n,+C%E1%BB%ADa+Nam,+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener">DIRECTIONS</a>
 </div>
 <script>
-/* Homepage search box. Runs entirely in the browser, no server calls besides
-   loading /en/search-index.json once when the visitor touches the field.
-   Regenerate the index: python3 tools/build-search-index-en.py */
+/* Tim kiem trang chu (Search V2.0). /assets/site-search.js va chi so tim kiem chi tai khi
+   khach cham vao o tim, nen khong lam cham trang chu. Sinh lai chi so:
+   python3 tools/search/build_search_index.py  (xem tools/search/README.md) */
 (function () {
-  var inp = document.getElementById("q"), box = document.getElementById("qres");
-  if (!inp || !box) return;
-  var data = null, dangTai = false, cur = [], sel = -1;
-
-  function boDau(s) {
-    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-            .replace(/\u0111/g, "d").replace(/\u0110/g, "D").toLowerCase();
-  }
-  function tai() {
-    if (data || dangTai) return;
-    dangTai = true;
-    fetch("/en/search-index.json", { cache: "no-cache" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { dangTai = false; if (j && j.muc) { data = j.muc; if (inp.value.trim()) chay(); } })
-      .catch(function () { dangTai = false; });
-  }
-  function thoat(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function tim(q) {
-    var tu = q.split(/\s+/).filter(Boolean), ra = [];
-    for (var i = 0; i < data.length; i++) {
-      var m = data[i], k = m.k, nt = boDau(m.t), d = 0, du = true;
-      for (var j = 0; j < tu.length; j++) {
-        if (k.indexOf(tu[j]) < 0) { du = false; break; }
-        d += 1;
-        var vt = nt.indexOf(tu[j]);
-        if (vt >= 0) {
-          d += 10;
-          if (vt === 0 || /[^a-z0-9]/.test(nt.charAt(vt - 1))) d += 4;
-          var sau = nt.charAt(vt + tu[j].length);
-          if (sau === "" || /[^a-z0-9]/.test(sau)) d += 4;
-        }
-      }
-      if (!du) continue;
-      if (nt.indexOf(q) >= 0) d += 12;
-      if (nt.indexOf(q) === 0) d += 20;
-      ra.push({ m: m, d: d });
-    }
-    ra.sort(function (a, b) { return b.d - a.d; });
-    return ra.slice(0, 7).map(function (x) { return x.m; });
-  }
-  function ve() {
-    if (!cur.length) {
-      box.innerHTML = '<p class="qnone">No results. Try a brand name (Essilor, ZEISS, Chemi) or see the <a href="/en/learn/">Learn</a> section.</p>';
-    } else {
-      box.innerHTML = cur.map(function (m, i) {
-        return '<a role="option" id="qo' + i + '" aria-selected="false" href="' + thoat(m.u) + '">' +
-               '<span class="qc">' + thoat(m.c) + '</span>' +
-               '<span class="qt">' + thoat(m.t) + '</span>' +
-               (m.d ? '<span class="qd">' + thoat(m.d) + '</span>' : '') + '</a>';
-      }).join("");
-    }
-    box.hidden = false;
-    inp.setAttribute("aria-expanded", "true");
-  }
-  function dong() {
-    box.hidden = true; box.innerHTML = ""; cur = []; sel = -1;
-    inp.setAttribute("aria-expanded", "false");
-    inp.removeAttribute("aria-activedescendant");
-  }
-  function danhDau() {
-    var a = box.querySelectorAll("a");
-    for (var i = 0; i < a.length; i++) {
-      var on = i === sel;
-      a[i].className = on ? "on" : "";
-      a[i].setAttribute("aria-selected", on ? "true" : "false");
-    }
-    if (sel >= 0 && a[sel]) {
-      inp.setAttribute("aria-activedescendant", "qo" + sel);
-      a[sel].scrollIntoView({ block: "nearest" });
+  var inp = document.getElementById("q"), btn = document.getElementById("qbtn");
+  if (!inp) return;
+  var asked = false;
+  function load() {
+    if (asked) return;
+    asked = true;
+    var s = document.createElement("script");
+    s.src = "/assets/site-search.js?v=d693b8df55";
+    s.async = true;
+    s.onerror = function () { asked = false; };
+    document.head.appendChild(s);
+    /* Fetch the small index at the same time instead of after the script. */
+    if (window.fetch && window.Promise) {
+      window.__mlsMeta = fetch("/en/search-index.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      window.__mlsMeta.catch(function () {});
     }
   }
-  function chay() {
-    var q = boDau(inp.value.trim());
-    if (q.length < 2) { dong(); return; }
-    if (!data) { tai(); return; }
-    cur = tim(q); sel = -1; ve();
-  }
-
-  /* Magnifier button, shown on phones only */
-  var nut = document.getElementById("qbtn");
-  function moO(mo) {
-    var srch = inp.closest(".srch");
-    if (mo) {
-      srch.classList.add("open");
-      nut.setAttribute("aria-expanded", "true");
-      tai();
-      inp.focus();
-    } else {
-      srch.classList.remove("open");
-      nut.setAttribute("aria-expanded", "false");
-      dong();
+  /* Until the file arrives the magnifier button on phones still opens the field at once. */
+  var H = window.__mlsBoot = {
+    focus: load,
+    input: load,
+    btn: function () {
+      var srch = inp.closest(".srch"), open = !srch.classList.contains("open");
+      srch.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) inp.focus();
+      load();
     }
-  }
-  if (nut) {
-    nut.addEventListener("click", function () {
-      moO(!inp.closest(".srch").classList.contains("open"));
-    });
-  }
-
-  inp.addEventListener("focus", tai);
-  inp.addEventListener("input", chay);
-  inp.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { moO(false); inp.blur(); return; }
-    if (box.hidden || !cur.length) return;
-    if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % cur.length; danhDau(); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + cur.length) % cur.length; danhDau(); }
-    else if (e.key === "Enter") { e.preventDefault(); location.href = cur[sel < 0 ? 0 : sel].u; }
-  });
-  document.addEventListener("click", function (e) {
-    if (e.target.closest(".srch")) return;
-    dong();
-    if (!inp.value.trim()) moO(false);
-  });
+  };
+  /* A visitor pointing at or touching the search box is about to use it: fetch the engine and the
+     small index now (about 45 KB gzip); the full text still waits for focus or typing. */
+  var srch0 = inp.closest(".srch") || inp;
+  function warm() { window.__mlsWarm = 1; load(); }
+  srch0.addEventListener("pointerenter", warm, { once: true });
+  srch0.addEventListener("touchstart", warm, { once: true, passive: true });
+  inp.addEventListener("focus", H.focus);
+  inp.addEventListener("input", H.input);
+  if (btn) btn.addEventListener("click", H.btn);
 })();
 </script>
 <!-- floating-contact:start (generated by tools/floating-contact.py; edit there, not here) -->

@@ -1,0 +1,1775 @@
+{
+ "_comment": "V3.0 Core acceptance dataset for the homepage search box of manhlongoptical.com (VI + EN). Ground truth is pagetext.json (130 published pages). For *-only metrics, 'must' terms appear only in that part of each expected page and 'expect' lists every page of the language that contains all must terms. 'absent' = phrase not on the site in that language; 'note' = what the site has instead. Built without any access to the search engine.",
+ "created_by": "independent reviewer session (V3.0 Core acceptance), no access to the engine",
+ "cases": [
+  {
+   "id": "core-001",
+   "lang": "vi",
+   "q": "Tròng Essilor: Tiền bạn bỏ ra nằm ở đâu",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/essilor-lenses.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "title"
+   ]
+  },
+  {
+   "id": "core-002",
+   "lang": "vi",
+   "q": "Câu hỏi thường gặp về kính mắt",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/cau-hoi-thuong-gap.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "h1"
+   ]
+  },
+  {
+   "id": "core-003",
+   "lang": "vi",
+   "q": "Chống phản quang: khi nào thực sự đáng, khi nào có thể bỏ qua",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/chong-phan-quang-khi-nao-dang.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "h1"
+   ]
+  },
+  {
+   "id": "core-004",
+   "lang": "vi",
+   "q": "Tròng kính: bắt đầu từ cách bạn muốn nhìn",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/trong-kinh.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "h1"
+   ]
+  },
+  {
+   "id": "core-005",
+   "lang": "vi",
+   "q": "Manh Long Optical: 25 năm kính mắt sỉ và lẻ tại Hà Nội",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/manh-long-optical-since-2000.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "title"
+   ]
+  },
+  {
+   "id": "core-006",
+   "lang": "vi",
+   "q": "Hướng Dẫn Chọn Kính Mắt Phù Hợp",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/chon-kinh-mat-phu-hop.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "title"
+   ]
+  },
+  {
+   "id": "core-007",
+   "lang": "vi",
+   "q": "Ưu điểm tròng đổi màu Essilor Transitions Gen S",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/transitions-gen-s-advantages.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "title"
+   ]
+  },
+  {
+   "id": "core-008",
+   "lang": "en",
+   "q": "Astigmatism and Night Glare: Why Lights Look Worse After Dark",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/en/learn/astigmatism-night-vision.html"
+   ],
+   "must": [],
+   "cats": [
+    "en",
+    "title"
+   ]
+  },
+  {
+   "id": "core-009",
+   "lang": "en",
+   "q": "Blue-Light Filtering vs UV Protection: What's the Difference?",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/en/learn/blue-light-vs-uv-protection.html"
+   ],
+   "must": [],
+   "cats": [
+    "en",
+    "title"
+   ]
+  },
+  {
+   "id": "core-010",
+   "lang": "en",
+   "q": "Anti-Reflective, Blue-Light, UV: What Each Coating Does",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/en/learn/lens-coatings-explained.html"
+   ],
+   "must": [],
+   "cats": [
+    "en",
+    "title"
+   ]
+  },
+  {
+   "id": "core-011",
+   "lang": "en",
+   "q": "Essilor Eyezen: Lenses for Heavy Screen Use",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/en/learn/essilor-eyezen-computer-lenses.html"
+   ],
+   "must": [],
+   "cats": [
+    "en",
+    "title"
+   ]
+  },
+  {
+   "id": "core-012",
+   "lang": "en",
+   "q": "Myopia and refractive error in Vietnam: what the studies actually say (2026)",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/en/learn/myopia-statistics-vietnam-2026.html"
+   ],
+   "must": [],
+   "cats": [
+    "en",
+    "h1"
+   ]
+  },
+  {
+   "id": "core-013",
+   "lang": "en",
+   "q": "Glasses in Hanoi: 23 Questions Answered",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/en/faq.html"
+   ],
+   "must": [],
+   "cats": [
+    "en",
+    "title"
+   ]
+  },
+  {
+   "id": "core-014",
+   "lang": "en",
+   "q": "Zeiss UVProtect: Blocking UV on a Clear Lens",
+   "metric": "verbatim-title",
+   "type": "exact",
+   "expect": [
+    "/en/learn/zeiss-uvprotect.html"
+   ],
+   "must": [],
+   "cats": [
+    "en",
+    "title"
+   ]
+  },
+  {
+   "id": "core-015",
+   "lang": "vi",
+   "q": "so sanh trong kinh cac hang tai ha noi",
+   "metric": "normalized-title",
+   "type": "exact",
+   "expect": [
+    "/so-sanh-trong-kinh-theo-hang.html"
+   ],
+   "must": [],
+   "cats": [
+    "no-accent",
+    "title"
+   ]
+  },
+  {
+   "id": "core-016",
+   "lang": "vi",
+   "q": "tim hieu ve kinh & trong kinh",
+   "metric": "normalized-title",
+   "type": "exact",
+   "expect": [
+    "/tim-hieu.html"
+   ],
+   "must": [],
+   "cats": [
+    "no-accent",
+    "title"
+   ]
+  },
+  {
+   "id": "core-017",
+   "lang": "vi",
+   "q": "chat lieu trong kinh: nhua, chong be, thuy tinh",
+   "metric": "normalized-title",
+   "type": "exact",
+   "expect": [
+    "/chat-lieu-trong-kinh.html"
+   ],
+   "must": [],
+   "cats": [
+    "no-accent",
+    "title"
+   ]
+  },
+  {
+   "id": "core-018",
+   "lang": "vi",
+   "q": "kinh mat gan day: cua hang tai 147a le duan, cua nam",
+   "metric": "normalized-title",
+   "type": "exact",
+   "expect": [
+    "/kinh-mat-gan-day.html"
+   ],
+   "must": [],
+   "cats": [
+    "no-accent",
+    "h1"
+   ]
+  },
+  {
+   "id": "core-019",
+   "lang": "vi",
+   "q": "do mat mien phi tron doi tai cua nam",
+   "metric": "normalized-title",
+   "type": "exact",
+   "expect": [
+    "/do-mat-mien-phi-tron-doi.html"
+   ],
+   "must": [],
+   "cats": [
+    "no-accent",
+    "title"
+   ]
+  },
+  {
+   "id": "core-020",
+   "lang": "vi",
+   "q": "uu dai kinh mat dang ap dung",
+   "metric": "normalized-title",
+   "type": "exact",
+   "expect": [
+    "/uu-dai.html"
+   ],
+   "must": [],
+   "cats": [
+    "no-accent",
+    "title"
+   ]
+  },
+  {
+   "id": "core-021",
+   "lang": "vi",
+   "q": "mỗi loại lớp phủ trên tròng kính có tác dụng gì",
+   "metric": "paraphrased-title",
+   "type": "exact",
+   "expect": [
+    "/lens-coatings-explained.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "paraphrase"
+   ]
+  },
+  {
+   "id": "core-022",
+   "lang": "vi",
+   "q": "Stellest giúp trẻ chậm tăng độ cận",
+   "metric": "paraphrased-title",
+   "type": "exact",
+   "expect": [
+    "/trong-kinh-essilor-stellest.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "paraphrase"
+   ]
+  },
+  {
+   "id": "core-023",
+   "lang": "vi",
+   "q": "khi nào nên đi đo lại mắt và từ độ nào cần kính",
+   "metric": "paraphrased-title",
+   "type": "exact",
+   "expect": [
+    "/khi-nao-can-deo-kinh-can.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "paraphrase"
+   ]
+  },
+  {
+   "id": "core-024",
+   "lang": "en",
+   "q": "what changed from Physio 3.0 to Physio extensee",
+   "metric": "paraphrased-title",
+   "type": "exact",
+   "expect": [
+    "/en/learn/varilux-physio-extensee.html"
+   ],
+   "must": [],
+   "cats": [
+    "en",
+    "paraphrase"
+   ]
+  },
+  {
+   "id": "core-025",
+   "lang": "en",
+   "q": "price of Essilor Transitions photochromic lenses",
+   "metric": "paraphrased-title",
+   "type": "exact",
+   "expect": [
+    "/en/learn/essilor-transitions-price.html"
+   ],
+   "must": [],
+   "cats": [
+    "en",
+    "paraphrase"
+   ]
+  },
+  {
+   "id": "core-026",
+   "lang": "en",
+   "q": "how to pick glasses that fit properly",
+   "metric": "paraphrased-title",
+   "type": "exact",
+   "expect": [
+    "/en/learn/how-to-choose-glasses-that-fit.html"
+   ],
+   "must": [],
+   "cats": [
+    "en",
+    "paraphrase"
+   ]
+  },
+  {
+   "id": "core-027",
+   "lang": "en",
+   "q": "microbial keratitis risk from contact lenses",
+   "metric": "paragraph-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/contacts-vs-glasses.html"
+   ],
+   "must": [
+    "keratitis"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-028",
+   "lang": "en",
+   "q": "starburst around car headlights at night",
+   "metric": "paragraph-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/astigmatism-night-vision.html"
+   ],
+   "must": [
+    "starburst"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-029",
+   "lang": "en",
+   "q": "what is photokeratitis",
+   "metric": "paragraph-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/zeiss-uvprotect.html"
+   ],
+   "must": [
+    "photokeratitis"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-030",
+   "lang": "en",
+   "q": "pick up glasses in the evening after sightseeing",
+   "metric": "paragraph-only",
+   "type": "intent",
+   "expect": [
+    "/en/delivery-policy.html"
+   ],
+   "must": [
+    "sightseeing"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-031",
+   "lang": "en",
+   "q": "send glasses back by courier for a refund",
+   "metric": "paragraph-only",
+   "type": "intent",
+   "expect": [
+    "/en/returns-policy.html"
+   ],
+   "must": [
+    "courier"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-032",
+   "lang": "en",
+   "q": "is a zeiss lens bought in hanoi the same as one from melbourne",
+   "metric": "paragraph-only",
+   "type": "intent",
+   "expect": [
+    "/en/glasses-in-hanoi-vs-at-home.html"
+   ],
+   "must": [
+    "melbourne"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-033",
+   "lang": "en",
+   "q": "slightly blurry at the cinema do I need glasses",
+   "metric": "paragraph-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/when-do-you-need-glasses.html"
+   ],
+   "must": [
+    "cinema"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-034",
+   "lang": "vi",
+   "q": "bôi kem chống nắng rồi có cần kính chống UV không",
+   "metric": "paragraph-only",
+   "type": "intent",
+   "expect": [
+    "/zeiss-uvprotect.html"
+   ],
+   "must": [
+    "bôi kem"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-035",
+   "lang": "vi",
+   "q": "ngồi phòng lạnh cả ngày đeo áp tròng bị khô mắt",
+   "metric": "paragraph-only",
+   "type": "intent",
+   "expect": [
+    "/contacts-vs-glasses.html"
+   ],
+   "must": [
+    "phòng lạnh"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-036",
+   "lang": "vi",
+   "q": "rửa tay trước khi đeo contact lens",
+   "metric": "paragraph-only",
+   "type": "intent",
+   "expect": [
+    "/contacts-vs-glasses.html"
+   ],
+   "must": [
+    "rửa tay"
+   ],
+   "cats": [
+    "vi-accent",
+    "mixed-language"
+   ]
+  },
+  {
+   "id": "core-037",
+   "lang": "vi",
+   "q": "rửa kính bằng nước nóng có hỏng lớp phủ không",
+   "metric": "paragraph-only",
+   "type": "intent",
+   "expect": [
+    "/caring-for-your-glasses.html",
+    "/chinh-sach-bao-hanh.html"
+   ],
+   "must": [
+    "nước nóng"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-038",
+   "lang": "vi",
+   "q": "để kính cạnh bếp có bị biến dạng không",
+   "metric": "paragraph-only",
+   "type": "intent",
+   "expect": [
+    "/caring-for-your-glasses.html",
+    "/gong-kinh-acetate.html"
+   ],
+   "must": [
+    "cạnh bếp"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-039",
+   "lang": "vi",
+   "q": "trẻ tuổi teen có cần tròng chống UV không",
+   "metric": "paragraph-only",
+   "type": "intent",
+   "expect": [
+    "/zeiss-uvprotect.html"
+   ],
+   "must": [
+    "tuổi teen"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-040",
+   "lang": "en",
+   "q": "check the essilor box for authenticity labels",
+   "metric": "heading-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/essilor-authentic-check.html"
+   ],
+   "must": [
+    "authenticity labels"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-041",
+   "lang": "en",
+   "q": "can office lenses help my working posture",
+   "metric": "heading-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/zeiss-office-lenses.html"
+   ],
+   "must": [
+    "working posture"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-042",
+   "lang": "en",
+   "q": "common mistakes people make buying glasses",
+   "metric": "heading-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/how-to-choose-glasses-that-fit.html"
+   ],
+   "must": [
+    "common mistakes"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-043",
+   "lang": "en",
+   "q": "sample prescription explained line by line",
+   "metric": "heading-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/how-to-read-your-prescription.html"
+   ],
+   "must": [
+    "sample prescription"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-044",
+   "lang": "en",
+   "q": "does the free eye test include testing children",
+   "metric": "heading-only",
+   "type": "intent",
+   "expect": [
+    "/en/eye-test-hanoi.html"
+   ],
+   "must": [
+    "testing children"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-045",
+   "lang": "vi",
+   "q": "quy tắc vệ sinh khi dùng kính áp tròng",
+   "metric": "heading-only",
+   "type": "intent",
+   "expect": [
+    "/contacts-vs-glasses.html"
+   ],
+   "must": [
+    "quy tắc vệ sinh"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-046",
+   "lang": "vi",
+   "q": "làm tròng Tokai mất mấy ngày",
+   "metric": "heading-only",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-tokai.html"
+   ],
+   "must": [
+    "tokai mất"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-047",
+   "lang": "vi",
+   "q": "đặt tròng Chemi mất bao lâu thì có",
+   "metric": "heading-only",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-chemi.html"
+   ],
+   "must": [
+    "tròng chemi mất"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-048",
+   "lang": "vi",
+   "q": "nhiệt, mồ hôi có làm hỏng kính không",
+   "metric": "heading-only",
+   "type": "intent",
+   "expect": [
+    "/caring-for-your-glasses.html"
+   ],
+   "must": [
+    "nhiệt mồ hôi"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-049",
+   "lang": "vi",
+   "q": "Color Touch sẫm tới mức nào ngoài nắng",
+   "metric": "heading-only",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-transitions-color-touch.html"
+   ],
+   "must": [
+    "touch sẫm"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-050",
+   "lang": "en",
+   "q": "can I claim glasses bought in Vietnam on insurance",
+   "metric": "table-only",
+   "type": "intent",
+   "expect": [
+    "/en/glasses-in-hanoi-vs-at-home.html"
+   ],
+   "must": [
+    "insurance"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-051",
+   "lang": "en",
+   "q": "frame plating peeling is it a warranty fault",
+   "metric": "table-only",
+   "type": "intent",
+   "expect": [
+    "/en/warranty-policy.html"
+   ],
+   "must": [
+    "plating"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-052",
+   "lang": "en",
+   "q": "preschool kids eye test schedule",
+   "metric": "table-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/choosing-glasses-for-nearsighted-children.html"
+   ],
+   "must": [
+    "preschool"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-053",
+   "lang": "en",
+   "q": "which zeiss office lens for a receptionist",
+   "metric": "table-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/zeiss-office-lenses.html"
+   ],
+   "must": [
+    "receptionist"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-054",
+   "lang": "en",
+   "q": "Elements PhotoGrey price",
+   "metric": "table-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/photochromic-vs-polarized-sunglasses.html"
+   ],
+   "must": [
+    "photogrey"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-055",
+   "lang": "vi",
+   "q": "Rocky Smart 1.56 nhận độ cận tới mấy độ",
+   "metric": "table-only",
+   "type": "intent",
+   "expect": [
+    "/so-sanh-doi-mau-polarized.html"
+   ],
+   "must": [
+    "rocky smart"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-056",
+   "lang": "vi",
+   "q": "Transitions Gen S năm ra mắt",
+   "metric": "table-only",
+   "type": "intent",
+   "expect": [
+    "/transitions-gen-s-advantages.html"
+   ],
+   "must": [
+    "năm ra mắt"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-057",
+   "lang": "vi",
+   "q": "đeo lens lâu năm thì chi phí dài hạn có đắt hơn kính gọng",
+   "metric": "table-only",
+   "type": "intent",
+   "expect": [
+    "/contacts-vs-glasses.html"
+   ],
+   "must": [
+    "chi phí dài hạn"
+   ],
+   "cats": [
+    "vi-accent",
+    "mixed-language"
+   ]
+  },
+  {
+   "id": "core-058",
+   "lang": "vi",
+   "q": "tròng Elements PhotoGrey nhận độ tới bao nhiêu",
+   "metric": "table-only",
+   "type": "intent",
+   "expect": [
+    "/so-sanh-doi-mau-polarized.html"
+   ],
+   "must": [
+    "elements photogrey"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-059",
+   "lang": "vi",
+   "q": "ZEISS AdaptiveSun Polarized giá",
+   "metric": "table-only",
+   "type": "intent",
+   "expect": [
+    "/zeiss-smartlife-individual.html"
+   ],
+   "must": [
+    "adaptivesun polarized"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-060",
+   "lang": "en",
+   "q": "did the WHO forecast half the world myopic by 2050",
+   "metric": "faq-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/myopia-statistics-vietnam-2026.html"
+   ],
+   "must": [
+    "who forecast"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-061",
+   "lang": "en",
+   "q": "why is myopia in hanoi higher than the national figure",
+   "metric": "faq-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/myopia-statistics-vietnam-2026.html"
+   ],
+   "must": [
+    "national figure"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-062",
+   "lang": "en",
+   "q": "are essilor lenses sold in vietnam the same as at home",
+   "metric": "faq-only",
+   "type": "intent",
+   "expect": [
+    "/en/glasses-in-hanoi-vs-at-home.html"
+   ],
+   "must": [
+    "sold in vietnam"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-063",
+   "lang": "en",
+   "q": "where crizal rock lenses are processed and how long it takes",
+   "metric": "faq-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/essilor-crizal-rock-digital-surfacing-lenses.html"
+   ],
+   "must": [
+    "lenses are processed"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-064",
+   "lang": "vi",
+   "q": "vì sao tỷ lệ cận ở TP.HCM cao hơn cả nước",
+   "metric": "faq-only",
+   "type": "intent",
+   "expect": [
+    "/thong-ke-can-thi-viet-nam-2026.html"
+   ],
+   "must": [
+    "tp.hcm cao"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-065",
+   "lang": "vi",
+   "q": "con phải đeo 12 tiếng mỗi ngày có nổi không",
+   "metric": "faq-only",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-essilor-stellest.html"
+   ],
+   "must": [
+    "đeo 12 tiếng"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-066",
+   "lang": "vi",
+   "q": "kính Stellest có ngăn con tăng độ hẳn không",
+   "metric": "faq-only",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-essilor-stellest.html"
+   ],
+   "must": [
+    "ngăn con tăng"
+   ],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-067",
+   "lang": "vi",
+   "q": "ngồi máy tính trên sáu tiếng mỗi ngày có cần tròng blue light",
+   "metric": "faq-only",
+   "type": "intent",
+   "expect": [
+    "/cua-hang.html"
+   ],
+   "must": [
+    "sáu tiếng"
+   ],
+   "cats": [
+    "vi-accent",
+    "mixed-language"
+   ]
+  },
+  {
+   "id": "core-068",
+   "lang": "en",
+   "q": "how many children in vietnam have a refractive error",
+   "metric": "faq-only",
+   "type": "intent",
+   "expect": [
+    "/en/learn/myopia-statistics-vietnam-2026.html"
+   ],
+   "must": [
+    "children in vietnam"
+   ],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-069",
+   "lang": "vi",
+   "q": "Essilor Blue UV Capture 1.56 giá",
+   "metric": "brand-lens",
+   "type": "intent",
+   "expect": [
+    "/essilor-lenses.html",
+    "/kinh-chong-anh-sang-xanh-co-can-thiet.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-070",
+   "lang": "vi",
+   "q": "tròng progressive Comfort Max Fit giá",
+   "metric": "brand-lens",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh.html",
+    "/varilux-physio-extensee-review.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "mixed-language"
+   ]
+  },
+  {
+   "id": "core-071",
+   "lang": "vi",
+   "q": "Transitions XTRActive khác GEN S ở điểm nào",
+   "metric": "brand-lens",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-transitions-color-touch.html",
+    "/trong-kinh.html",
+    "/essilor-lenses.html",
+    "/essilor-eyezen.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-072",
+   "lang": "vi",
+   "q": "tròng Tokai Sereno là loại gì",
+   "metric": "brand-lens",
+   "type": "intent",
+   "expect": [
+    "/trong-kinh-tokai.html",
+    "/trong-kinh.html",
+    "/so-sanh-trong-kinh-theo-hang.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-073",
+   "lang": "vi",
+   "q": "trong zeiss smartlife individual 3 co dang tien khong",
+   "metric": "brand-lens",
+   "type": "intent",
+   "expect": [
+    "/zeiss-smartlife-individual.html"
+   ],
+   "must": [],
+   "cats": [
+    "no-accent"
+   ]
+  },
+  {
+   "id": "core-074",
+   "lang": "vi",
+   "q": "tròng ZEISS DriveSafe lái xe ban đêm",
+   "metric": "brand-lens",
+   "type": "intent",
+   "expect": [
+    "/zeiss-lenses.html",
+    "/trong-kinh.html",
+    "/kinh-da-trong-la-gi.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ]
+  },
+  {
+   "id": "core-075",
+   "lang": "en",
+   "q": "Tokai Sereno",
+   "metric": "brand-lens",
+   "type": "exact",
+   "expect": [
+    "/en/learn/tokai-lenses.html",
+    "/en/lenses.html",
+    "/en/lens-brands-compared.html"
+   ],
+   "must": [],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-076",
+   "lang": "en",
+   "q": "ZEISS DriveSafe",
+   "metric": "brand-lens",
+   "type": "ambiguous",
+   "expect": [
+    "/en/learn/zeiss-lenses.html",
+    "/en/lenses.html",
+    "/en/learn/multifocal-lenses-explained.html"
+   ],
+   "must": [],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-077",
+   "lang": "en",
+   "q": "Varilux Comfort Max Fit vs standard Comfort Max",
+   "metric": "brand-lens",
+   "type": "intent",
+   "expect": [
+    "/en/learn/varilux-comfort-max.html",
+    "/en/learn/varilux-physio-extensee.html",
+    "/en/lenses.html"
+   ],
+   "must": [],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-078",
+   "lang": "en",
+   "q": "do Transitions XTRActive darken inside a car",
+   "metric": "brand-lens",
+   "type": "intent",
+   "expect": [
+    "/en/learn/transitions-color-touch.html",
+    "/en/learn/essilor-lenses.html",
+    "/en/lenses.html"
+   ],
+   "must": [],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-079",
+   "lang": "en",
+   "q": "Essilor Stellest cost for my child",
+   "metric": "brand-lens",
+   "type": "intent",
+   "expect": [
+    "/en/learn/essilor-stellest-myopia-control.html"
+   ],
+   "must": [],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-080",
+   "lang": "en",
+   "q": "ZEISS PhotoFusion X vs Transitions",
+   "metric": "brand-lens",
+   "type": "intent",
+   "expect": [
+    "/en/learn/photochromic-vs-polarized-sunglasses.html",
+    "/en/essilor-vs-zeiss.html",
+    "/en/lens-brands-compared.html",
+    "/en/lenses.html"
+   ],
+   "must": [],
+   "cats": [
+    "en"
+   ]
+  },
+  {
+   "id": "core-081",
+   "lang": "vi",
+   "q": "đặt kính xong về nước thì ship sang Úc được không",
+   "metric": "service",
+   "type": "intent",
+   "expect": [
+    "/chinh-sach-giao-hang.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "mixed-language"
+   ],
+   "topic": "international shipping"
+  },
+  {
+   "id": "core-082",
+   "lang": "vi",
+   "q": "warranty lớp phủ tròng bị bong tróc",
+   "metric": "service",
+   "type": "intent",
+   "expect": [
+    "/chinh-sach-bao-hanh.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "mixed-language"
+   ],
+   "topic": "warranty"
+  },
+  {
+   "id": "core-083",
+   "lang": "vi",
+   "q": "trả bằng card được không hay chỉ nhận tiền mặt",
+   "metric": "service",
+   "type": "intent",
+   "expect": [
+    "/chinh-sach-thanh-toan.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "mixed-language"
+   ],
+   "topic": "payment"
+  },
+  {
+   "id": "core-084",
+   "lang": "vi",
+   "q": "kinh da cat theo do co duoc tra lai khong",
+   "metric": "service",
+   "type": "intent",
+   "expect": [
+    "/chinh-sach-doi-tra.html"
+   ],
+   "must": [],
+   "cats": [
+    "no-accent"
+   ],
+   "topic": "returns"
+  },
+  {
+   "id": "core-085",
+   "lang": "vi",
+   "q": "đo mắt ở cửa hàng có mất phí không",
+   "metric": "service",
+   "type": "intent",
+   "expect": [
+    "/do-mat-mien-phi-tron-doi.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ],
+   "topic": "eye test"
+  },
+  {
+   "id": "core-086",
+   "lang": "vi",
+   "q": "21h30 còn ghé cắt kính được không",
+   "metric": "service",
+   "type": "ambiguous",
+   "expect": [
+    "/kinh-mat-gan-day.html",
+    "/cat-kinh-can-lay-ngay.html",
+    "/cau-hoi-thuong-gap.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ],
+   "topic": "opening hours"
+  },
+  {
+   "id": "core-087",
+   "lang": "vi",
+   "q": "gửi kính tới tận nhà ở quận Đống Đa có mất ship không",
+   "metric": "service",
+   "type": "intent",
+   "expect": [
+    "/chinh-sach-giao-hang.html"
+   ],
+   "must": [],
+   "cats": [
+    "vi-accent",
+    "mixed-language"
+   ],
+   "topic": "delivery"
+  },
+  {
+   "id": "core-088",
+   "lang": "en",
+   "q": "is there a card machine or cash only",
+   "metric": "service",
+   "type": "intent",
+   "expect": [
+    "/en/payment-policy.html"
+   ],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "topic": "payment"
+  },
+  {
+   "id": "core-089",
+   "lang": "en",
+   "q": "how many days for a zeiss progressive to be made",
+   "metric": "service",
+   "type": "intent",
+   "expect": [
+    "/en/delivery-policy.html",
+    "/en/progressive-glasses-hanoi.html"
+   ],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "topic": "turnaround"
+  },
+  {
+   "id": "core-090",
+   "lang": "en",
+   "q": "glasses not ready before my flight can you post them abroad",
+   "metric": "service",
+   "type": "intent",
+   "expect": [
+    "/en/delivery-policy.html"
+   ],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "topic": "international shipping"
+  },
+  {
+   "id": "core-091",
+   "lang": "en",
+   "q": "is kham mat free for tourists",
+   "metric": "service",
+   "type": "intent",
+   "expect": [
+    "/en/eye-test-hanoi.html"
+   ],
+   "must": [],
+   "cats": [
+    "en",
+    "mixed-language",
+    "no-accent"
+   ],
+   "topic": "eye test"
+  },
+  {
+   "id": "core-092",
+   "lang": "en",
+   "q": "loose screws on my frame fixed free",
+   "metric": "service",
+   "type": "intent",
+   "expect": [
+    "/en/warranty-policy.html"
+   ],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "topic": "repairs"
+  },
+  {
+   "id": "core-093",
+   "lang": "en",
+   "q": "how many days do I have to return glasses",
+   "metric": "service",
+   "type": "intent",
+   "expect": [
+    "/en/returns-policy.html"
+   ],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "topic": "returns"
+  },
+  {
+   "id": "core-094",
+   "lang": "vi",
+   "q": "tròng ZEISS MyoVision cho trẻ cận",
+   "metric": "unsupported",
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ],
+   "absent": [
+    "myovision"
+   ],
+   "note": "ZEISS MyoVision is not published; the myopia-control lens on the site is Essilor Stellest."
+  },
+  {
+   "id": "core-095",
+   "lang": "vi",
+   "q": "kính áp tròng Acuvue Oasys giá bao nhiêu",
+   "metric": "unsupported",
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ],
+   "absent": [
+    "acuvue"
+   ],
+   "note": "No contact-lens products or brands are published; the site only compares contact lenses with glasses in an article."
+  },
+  {
+   "id": "core-096",
+   "lang": "vi",
+   "q": "Transitions Gen 10 ra chưa",
+   "metric": "unsupported",
+   "type": "nonexistent",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ],
+   "absent": [
+    "gen 10"
+   ],
+   "note": "No Transitions \"Gen 10\" is published; the site covers Transitions GEN S, Classic, XTRActive and Color Touch."
+  },
+  {
+   "id": "core-097",
+   "lang": "vi",
+   "q": "kính MiyoSmart cho trẻ cận",
+   "metric": "unsupported",
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ],
+   "absent": [
+    "miyosmart"
+   ],
+   "note": "MiyoSmart is not published; the myopia-control lens on the site is Essilor Stellest."
+  },
+  {
+   "id": "core-098",
+   "lang": "vi",
+   "q": "tròng Seiko chiết suất cao",
+   "metric": "unsupported",
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ],
+   "absent": [
+    "seiko"
+   ],
+   "note": "Seiko lenses are not published; high-index lenses on the site are Tokai (up to 1.76), Essilor, ZEISS and Chemi."
+  },
+  {
+   "id": "core-099",
+   "lang": "en",
+   "q": "Acuvue daily disposable contacts",
+   "metric": "unsupported",
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "absent": [
+    "acuvue"
+   ],
+   "note": "No contact-lens products are published; the site has an article comparing contact lenses and glasses."
+  },
+  {
+   "id": "core-100",
+   "lang": "en",
+   "q": "MiyoSmart lenses for kids",
+   "metric": "unsupported",
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "absent": [
+    "miyosmart"
+   ],
+   "note": "MiyoSmart is not published; the children's myopia-control lens on the site is Essilor Stellest."
+  },
+  {
+   "id": "core-101",
+   "lang": "en",
+   "q": "Seiko lens dealer in Hanoi",
+   "metric": "unsupported",
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "absent": [
+    "seiko"
+   ],
+   "note": "Seiko is not published; high-index options on the site go up to 1.76 (Tokai)."
+  },
+  {
+   "id": "core-102",
+   "lang": "en",
+   "q": "ZEISS MyoVision lenses",
+   "metric": "unsupported",
+   "type": "gap",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "absent": [
+    "myovision"
+   ],
+   "note": "ZEISS MyoVision is not published; the site covers Essilor Stellest for myopia control."
+  },
+  {
+   "id": "core-103",
+   "lang": "vi",
+   "q": "công thức làm bánh flan",
+   "metric": "off-topic",
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ],
+   "absent": [
+    "bánh flan"
+   ]
+  },
+  {
+   "id": "core-104",
+   "lang": "vi",
+   "q": "lich thi dau bong da",
+   "metric": "off-topic",
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "no-accent"
+   ],
+   "absent": [
+    "bong da"
+   ]
+  },
+  {
+   "id": "core-105",
+   "lang": "vi",
+   "q": "lịch cắt điện Hà Nội tuần này",
+   "metric": "off-topic",
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ],
+   "absent": [
+    "cắt điện"
+   ]
+  },
+  {
+   "id": "core-106",
+   "lang": "vi",
+   "q": "niềng răng mắc cài giá bao nhiêu",
+   "metric": "off-topic",
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ],
+   "absent": [
+    "niềng răng"
+   ]
+  },
+  {
+   "id": "core-107",
+   "lang": "vi",
+   "q": "mua iphone cũ ở đâu uy tín",
+   "metric": "off-topic",
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "vi-accent"
+   ],
+   "absent": [
+    "iphone"
+   ]
+  },
+  {
+   "id": "core-108",
+   "lang": "vi",
+   "q": "chung khoan hom nay",
+   "metric": "off-topic",
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "no-accent"
+   ],
+   "absent": [
+    "chung khoan"
+   ]
+  },
+  {
+   "id": "core-109",
+   "lang": "en",
+   "q": "sleeper bus from Hanoi to Sapa",
+   "metric": "off-topic",
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "absent": [
+    "sleeper bus"
+   ]
+  },
+  {
+   "id": "core-110",
+   "lang": "en",
+   "q": "used macbook air price",
+   "metric": "off-topic",
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "absent": [
+    "macbook"
+   ]
+  },
+  {
+   "id": "core-111",
+   "lang": "en",
+   "q": "ethereum staking rewards",
+   "metric": "off-topic",
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "absent": [
+    "ethereum"
+   ]
+  },
+  {
+   "id": "core-112",
+   "lang": "en",
+   "q": "grab bike fare to the airport",
+   "metric": "off-topic",
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "absent": [
+    "grab"
+   ]
+  },
+  {
+   "id": "core-113",
+   "lang": "en",
+   "q": "bun cha recipe",
+   "metric": "off-topic",
+   "type": "negative",
+   "expect": [],
+   "must": [],
+   "cats": [
+    "en"
+   ],
+   "absent": [
+    "bun cha"
+   ]
+  }
+ ]
+}

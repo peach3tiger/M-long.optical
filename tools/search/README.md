@@ -198,10 +198,39 @@ development data from then on: never report it as independent; write a new one.
   named after the query), the list is labelled as related pages, not as a match. Partial matches must
   carry a matched word in their title, headings or keywords.
 
-Known limits found by the S10 held-out benchmark (not fixed, see the S10 evidence package): frame
-matching reads only the frame name (not shape, material or colour); no-exact detection misses some
-model words that are common on the site ("Pro"); refractive indexes are bound to a page, not to a model;
-customer-service wording and mixed-language queries; "580k"-style prices.
+Known limits found by the S10 held-out benchmark were worked on in S11 (below).
+
+## Search V2.2 (S11) additions
+
+- **Frame attributes** (`frame_attributes` in `search-config.json`): shape, rim, material and
+  category words in Vietnamese and English. They are read only from what the store page publishes
+  (the frame name, its shape and material lines, and the sunglasses flag); nothing is added to the
+  catalogue. An exact model still wins over extra words ("HUMARS 90163 rimless titanium frame").
+  When a typed attribute contradicts the frame ("BEETHOVEN 1077 tròn" for a square frame), the frame is
+  still shown with a note in the visitor's words ("this frame is listed as square, not “round”").
+  Rim and colour are never used to reject a frame, because they are not recorded for every frame.
+- **Model binding**: without a brand, a frame matches only an exact model number of three or more
+  characters; a brand typed in the query that differs from the frame's brand is not an exact match.
+- **Lens identity**: lens model names are in `identity_families`, coatings in `identity_coatings`.
+  A refractive index counts only when it is written one or two words after the model name on the
+  same page (for a coating, anywhere on the same page). A word that already exists on the site is
+  not completed as a prefix ("Pro" is not "progressive"). A product named in an article with no
+  price nearby is shown as "mentioned" (these pages mention it but list no price or availability),
+  not as available for sale; this never says the shop does not have it.
+- **Result states** (`res.state`): `exact`, `info`, `related`, `noexact`; `res.availability`: `priced`
+  or `mentioned`.
+- **Customer-service vocabulary** (`service_terms`): bilingual topic groups (hours, holidays,
+  appointment, payment and cards, delivery and abroad, collection, repair, warranty, returns). A page
+  whose title, H1 or URL carries the topic is offered; a query with a word that appears nowhere on the
+  site ("pizza delivery") is not rescued.
+- **Price formats** in queries: 580k, 580000, 580,000, 580.000đ, 580,000 VND, 1.5 million, 1,500,000
+  VND, 1.5 triệu, 1tr5. Only the query is rewritten; a price matches only where the page prints it.
+  Index numbers, prescriptions, generations and model numbers are not read as prices.
+- **Switches** (`features`): `brand_list`, `attribute_notes`, `availability_notes`. Turning all three
+  off gives the reduced "Option B" behaviour (article full-text search plus exact frame/lens identity).
+- Targeted tests: `tests/make_targeted.py` writes `tests/search-targeted-s11.json` (development tests,
+  not independent evidence). Run with
+  `node tools/search/tests/run-independent.js --data tools/search/tests/search-targeted-s11.json`.
 
 ## How to add things
 
@@ -216,7 +245,10 @@ customer-service wording and mixed-language queries; "580k"-style prices.
 - **A new synonym**: add a group to `synonyms` (accent-free, lower case). Only words that mean the same
   thing; never group distinct lens lines (Magic Form ST / Indoor / Outdoor are different products).
 - **A new store frame**: edit `CATALOG` on the store page as usual; the generator picks it up. Do not add
-  price or colour data to the index.
+  price or colour data to the index. Renaming or removing a frame works the same way: rebuild, and the
+  validator reports the index as stale until you do.
+- **A new service wording**: add the word to the right topic in `service_terms` only if the site's own
+  service or policy page covers that topic; if it does not, it is a content gap, not a synonym.
 - After any of these: rebuild, `--regression`, and add 2-3 labelled queries for the new item to
   `tests/search-regression.json` so it stays covered.
 

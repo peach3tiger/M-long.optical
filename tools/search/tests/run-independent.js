@@ -40,6 +40,12 @@ function judge(c, items, total, mode) {
       const prank = items.findIndex(x => x.kind === "product" && (c.expect_product || []).includes(x.pid)) + 1;
       return { pass: prank === 1, rank: prank, top5: prank >= 1 && prank <= 5 };
     }
+    case "product_conflict": {
+      /* S11: rank 1 = the frame, and the contradicting attribute is shown to the visitor */
+      const top = items[0] || {};
+      const ok = top.kind === "product" && (c.expect_product || []).includes(top.pid) && !!(top.conflict && top.conflict.length);
+      return { pass: ok, rank: ok ? 1 : 0, top5: ok };
+    }
     case "intent": case "ambiguous": return { pass: rank >= 1 && rank <= 5, rank };
     case "negative": return { pass: total === 0, rank: 0, strict: total === 0 };
     /* nonexistent / gap: nothing may be presented as a match. Zero results (strict), or results
@@ -55,10 +61,10 @@ for (const c of data.cases) {
   const hid = urls.map(base).filter(u => hidden.has(u) || /khuyen-mai\.html$/.test(u));
   /* store frames live on the store page in both languages (?lang=en) */
   const wrongLang = r.items.filter(x => x.kind !== "product").map(x => x.u).filter(u => (c.lang === "en") !== u.startsWith("/en/"));
-  rows.push({ id: c.id, lang: c.lang, q: c.q, type: c.type, cats: c.cats, expect: c.expect, expect_product: c.expect_product, top: urls.slice(0, 5), total: r.total, mode: r.mode, rank: j.rank, pass: j.pass, top5: j.top5 === undefined ? (c.type === "exact" ? j.rank >= 1 && j.rank <= 5 : j.pass) : j.top5, strictZero: j.strict, dup, hidden: hid, wrongLang, ms: +ms.toFixed(2) });
+  rows.push({ id: c.id, lang: c.lang, q: c.q, type: c.type, cats: c.cats || [c.group || "uncategorised"], expect: c.expect || [], expect_product: c.expect_product, top: urls.slice(0, 5), total: r.total, mode: r.mode, rank: j.rank, pass: j.pass, top5: j.top5 === undefined ? (c.type === "exact" ? j.rank >= 1 && j.rank <= 5 : j.pass) : j.top5, strictZero: j.strict, dup, hidden: hid, wrongLang, ms: +ms.toFixed(2) });
 }
 const rate = (sel) => { const s = rows.filter(sel), p = s.filter(r => r.pass).length; return { n: s.length, pass: p, pct: s.length ? +(100 * p / s.length).toFixed(1) : 0 }; };
-const labelled = r => ["exact", "intent", "product", "ambiguous"].includes(r.type);
+const labelled = r => ["exact", "intent", "product", "ambiguous", "product_conflict"].includes(r.type);
 const isExact = r => r.type === "exact" || r.type === "product";
 const byCat = {};
 for (const r of rows) for (const k of r.cats) (byCat[k] = byCat[k] || []).push(r);

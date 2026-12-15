@@ -322,7 +322,10 @@ def build(lang, pages, cfg):
     conf = {"synonyms": cfg["synonyms"], "aliases": cfg["aliases"],
             "cues": cfg.get("intent_cues", {}).get(lang, {}), "pgeneric": cfg.get("product_generic", []),
             "service": cfg.get("service_categories", []), "store": cfg.get("store", {}),
-            "identity": {"families": verified_families(docs, cfg, stats), "brands": brands}}
+            "attrs": cfg.get("frame_attributes", {}), "svc": cfg.get("service_terms", []),
+            "features": cfg.get("features", {}),
+            "identity": {"families": verified_families(docs, cfg, stats), "brands": brands,
+                         "coatings": cfg.get("identity_coatings", [])}}
     src = hashlib.sha256(json.dumps([meta_docs, body_docs, conf, products], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
     meta = {"v": FORMAT, "lang": lang, "src": src, "n": len(docs), "conf": conf, "docs": meta_docs, "p": products}
     body = {"v": FORMAT, "lang": lang, "src": src, "docs": body_docs}

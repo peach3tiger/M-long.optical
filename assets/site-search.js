@@ -1,4 +1,4 @@
-/* Manh Long Optical — site search V2.1 (homepage search box, VI and EN).
+/* Manh Long Optical — site search V2.2 (homepage search box, VI and EN).
    Runs entirely in the browser. Loaded on first use of the search box by the small loader
    in index.html / en/index.html; it then fetches
      /search-index.json  (titles, headings, descriptions, keywords)   then
@@ -38,7 +38,9 @@
   var TOKEN_RE = new RegExp("[" + LN + "]+(?:[.,][0-9]+)*", RF);
   /* Tokens of folded text. Numbers keep their decimal point (1.60, 1.74); a grouped number
      (1.850.000) also yields its digits (1850000); "1,6" is read as "1.6". */
-  function tokens(folded) {
+  /* Price units in queries: 580k, 1tr5, 1.5 triệu / million, 580 nghìn. */
+  var UNIT = { trieu: 1e6, tr: 1e6, million: 1e6, nghin: 1e3, ngan: 1e3, thousand: 1e3 };
+  function tokens(folded, query) {
     var out = [], m;
     TOKEN_RE.lastIndex = 0;
     while ((m = TOKEN_RE.exec(folded))) {
@@ -48,6 +50,17 @@
         else if (/^\d+[.,]\d+$/.test(t)) out.push(t.replace(",", "."));
         else { var parts = t.split(/[.,]/); for (var i = 0; i < parts.length; i++) out.push(parts[i]); }
       } else out.push(t);
+    }
+    if (query) {
+      /* Only in what the visitor types: a price written another way becomes the plain number the
+         pages carry (580.000đ is indexed as 580000). A refractive index (1.67) has no unit and
+         is never touched; a model number or generation (Gen 8) neither. */
+      for (var j = 0; j < out.length; j++) {
+        var u = out[j], n;
+        if ((n = /^(\d+(?:\.\d+)?)k$/.exec(u))) out[j] = String(Math.round(parseFloat(n[1]) * 1e3));
+        else if ((n = /^(\d+)(?:tr|trieu)(\d{1,3})?$/.exec(u))) out[j] = String(Math.round(parseFloat(n[1] + "." + (n[2] || "0")) * 1e6));
+        else if (/^\d+(\.\d+)?$/.test(u) && UNIT[out[j + 1]]) out[j] = String(Math.round(parseFloat(u) * UNIT[out[j + 1]]));
+      }
     }
     return out;
   }
@@ -94,9 +107,17 @@
     for (var f = 0; f < FIELDS.length; f++) { this.len[FIELDS[f]] = []; this.avg[FIELDS[f]] = 1; }
     for (var d = 0; d < meta.docs.length; d++) this._addDoc(meta.docs[d]);
     /* Published store frames (cua-hang.html): [id, name, shape, material, sunglasses]. */
+    var self0 = this, brands = Object.keys(this.brandSet).map(function (b) { return b.split(" "); });
     this.products = (meta.p || []).map(function (r) {
-      var nm = String(r[1]);
-      return { id: r[0], name: nm, shape: r[2], mat: r[3], sun: !!r[4], toks: tokens(fold(nm)), model: tokens(fold(nm.split(" · ")[0])) };
+      var nm = String(r[1]), head = tokens(fold(nm.split(" · ")[0])), variant = nm.indexOf(" · ") >= 0 ? tokens(fold(nm.slice(nm.indexOf(" · ") + 3))) : [];
+      var brand = brands.filter(function (b) { return seqAt(head, 0, b, function (x, y) { return x === y; }); }).sort(function (a, b) { return b.length - a.length; })[0] || head.slice(0, 1);
+      var pr = { id: r[0], name: nm, shape: r[2], mat: r[3], sun: !!r[4], toks: tokens(fold(nm)), brand: brand, rest: head.slice(brand.length), variant: variant };
+      /* Verified attributes: only what the published name, shape and material say. */
+      var words = " " + tokens(fold([nm, r[2], r[3]].join(" "))).join(" ") + " ";
+      pr.attr = Object.create(null);
+      self0.attrLex.forEach(function (a) { if (a.cls !== "category" && words.indexOf(" " + a.toks.join(" ") + " ") >= 0) (pr.attr[a.cls] = pr.attr[a.cls] || Object.create(null))[a.val] = 1; });
+      if (self0.attrLex.length) (pr.attr.category = Object.create(null))[pr.sun ? "sunglasses" : "optical"] = 1;
+      return pr;
     });
     this._finish();
   }
@@ -105,6 +126,14 @@
     /* Synonym groups and aliases, folded into token lists. */
     var groups = [], self = this;
     (conf.synonyms || []).forEach(function (g) {
+      groups.push(g.map(function (p) { return tokens(fold(p)); }).filter(function (x) { return x.length; }));
+    });
+    /* Customer-service wording (bilingual), grounded in the published pages. */
+    /* groups so far are meaning-groups (synonyms); service groups below are too; aliases are spellings */
+    this.meaningGroups = groups.length + (conf.svc || []).length;
+    this.svcGroup = Object.create(null);
+    (conf.svc || []).forEach(function (g) {
+      self.svcGroup[groups.length] = 1;
       groups.push(g.map(function (p) { return tokens(fold(p)); }).filter(function (x) { return x.length; }));
     });
     Object.keys(conf.aliases || {}).forEach(function (k) {
@@ -124,7 +153,17 @@
     this.storeConf = conf.store || {};
     /* Product identity: family names checked against the published text at build time, frame brands. */
     var idc = conf.identity || {};
-    this.fams = (idc.families || []).map(function (f) { return tokens(fold(f)); }).concat((idc.brands || []).map(function (b) { return tokens(fold(b)); }));
+    /* Lens families and model names; frame brands are matched against the store records instead. */
+    this.fams = (idc.families || []).map(function (f) { return tokens(fold(f)); });
+    this.coating = Object.create(null);
+    (idc.coatings || []).forEach(function (f) { self.coating[tokens(fold(f)).join(" ")] = 1; });
+    /* Frame attributes: class -> value -> phrases (shape, rim, material, category). */
+    var at = conf.attrs || {}, lex = [];
+    Object.keys(at).forEach(function (cls) { Object.keys(at[cls]).forEach(function (val) { at[cls][val].forEach(function (ph) { lex.push({ cls: cls, val: val, toks: tokens(fold(ph)) }); }); }); });
+    lex.sort(function (a, b) { return b.toks.length - a.toks.length; });
+    this.attrLex = lex;
+    var ft = conf.features || {};
+    this.feat = { brandList: ft.brand_list !== false, attrNotes: ft.attribute_notes !== false, availability: ft.availability_notes !== false };
     this.brandSet = Object.create(null);
     (idc.brands || []).forEach(function (b) { self.brandSet[tokens(fold(b)).join(" ")] = 1; });
     /* index: first token -> list of [groupIndex, memberIndex] */
@@ -181,7 +220,7 @@
     this.vocab = Object.keys(this.post).sort();
     this.df = Object.create(null);
     for (var k = 0; k < this.vocab.length; k++) this.df[this.vocab[k]] = Object.keys(this.post[this.vocab[k]]).length;
-    this._all = null; this._head = null; this._arrs = [];
+    this._all = null; this._head = null; this._arrs = []; this._sp = null; this._famOcc = null; this._pv = null; this._forms = null;
   };
   /* Whole-site text (all fields), and headline text (title, H1, headings, keywords, address). */
   Engine.prototype.allText = function () {
@@ -309,8 +348,9 @@
     function add(t, f, k) { if (!seen[t]) { seen[t] = 1; alts.push([t, f, k]); } }
     if (this.post[tok]) add(tok, 1, "exact");
     /* Prefix: always for the word being typed; for other words only when there is no exact match. */
-    /* Not for numbers with a decimal point (1.6 must not become 1.67), nor short words already typed in full. */
-    if (tok.length >= 2 && tok.indexOf(".") < 0 && (isLast || !this.post[tok]) && !(tok.length < 4 && !isLast)) {
+    /* Not for numbers with a decimal point (1.6 must not become 1.67), nor short words already typed in full,
+       nor a whole amount of five or more digits (1500000 must not become 15000000). */
+    if (tok.length >= 2 && tok.indexOf(".") < 0 && !/^\d{5,}$/.test(tok) && (isLast || !this.post[tok]) && !(tok.length < 4 && !isLast)) {
       this.prefixTerms(tok, isLast ? 40 : 20).forEach(function (t) { add(t, isLast ? 0.85 : 0.6, "prefix"); });
     }
     /* English word forms: lens/lenses, thin/thinner, progressive/progressives. */
@@ -366,7 +406,7 @@
   };
 
   Engine.prototype.parse = function (q) {
-    var fq = fold(q), toks = tokens(fq), concepts = [], i = 0, self = this;
+    var fq = fold(q), toks = tokens(fq, true), concepts = [], i = 0, self = this;
     var cueAt = this.cueMarks(toks);
     while (i < toks.length) {
       var best = null;
@@ -378,7 +418,7 @@
       });
       if (best) {
         var g = this.groups[best.gi];
-        concepts.push({ text: toks.slice(i, i + best.len), members: g.map(function (m, mi) { return { toks: m, factor: mi === best.mi ? 1 : 0.8, syn: mi !== best.mi }; }), stop: false, pos: i, group: true });
+        concepts.push({ text: toks.slice(i, i + best.len), members: g.map(function (m, mi) { return { toks: m, factor: mi === best.mi ? 1 : 0.8, syn: mi !== best.mi }; }), stop: false, pos: i, group: true, svc: !!this.svcGroup[best.gi], meaning: best.gi < this.meaningGroups });
         i += best.len;
         continue;
       }
@@ -469,9 +509,10 @@
   /* A word or phrase (Hà Nội) used on more than this share of the pages. */
   Engine.prototype.softPhrase = function (toks, share) {
     if (toks.length === 1) return (this.df[toks[0]] || 0) > this.docs.length * share;
-    var ph = " " + toks.join(" ") + " ", n = 0;
+    var ph = " " + toks.join(" ") + " ", n = 0, memo = this._sp || (this._sp = Object.create(null));
+    if (memo[ph + share] !== undefined) return memo[ph + share];
     for (var d = 0; d < this.docs.length; d++) { var c = this.docs[d].cmp; for (var f in c) if (c[f].indexOf(ph) >= 0) { n++; break; } }
-    return n > this.docs.length * share;
+    return (memo[ph + share] = n > this.docs.length * share);
   };
   /* Very common words (kính, lens, Hanoi...) on more than a third of the pages. */
   Engine.prototype.soft = function (t) { return (this.df[t] || 0) > this.docs.length * 0.35; };
@@ -501,7 +542,9 @@
     var key = fam.join(" "), c = this._famOcc || (this._famOcc = Object.create(null));
     if (c[key]) return c[key];
     var out = { docs: [], prods: [] }, p = this.post[fam[0]] || {}, eq = function (a, b) { return a === b; };
+    var ph = " " + key + " ";
     for (var d in p) for (var f in this.docs[d].cmp) {
+      if (this.docs[d].cmp[f].indexOf(ph) < 0) continue;
       var arr = this.arr(+d, f);
       for (var k = 0; k < arr.length; k++) if (arr[k] === fam[0] && seqAt(arr, k, fam, eq)) out.docs.push([+d, f, k + fam.length]);
     }
@@ -509,6 +552,45 @@
       for (var k = 0; k < pr.toks.length; k++) if (seqAt(pr.toks, k, fam, eq)) out.prods.push([pi, k + fam.length]);
     });
     return (c[key] = out);
+  };
+  /* Every page word a query word may stand for (itself, English plural/singular, or its typo
+     corrections), as a lookup set: scanning a page is then one test per word. */
+  Engine.prototype.forms = function (q) {
+    var c = this._forms || (this._forms = Object.create(null));
+    if (c[q]) return c[q];
+    var set = Object.create(null), self = this;
+    set[q] = 1;
+    if (this.lang === "en" && !hasDigit(q)) [q + "s", q + "es", q.replace(/s$/, ""), q.replace(/es$/, "")].forEach(function (w) { if (self.post[w]) set[w] = 1; });
+    if (!this.post[q]) this.fuzzyTerms(q).forEach(function (x) { set[x[0]] = 1; });
+    return (c[q] = set);
+  };
+  /* Words used after a product family in titles, headings and keywords (Easy Pro, Comfort Max). */
+  Engine.prototype.prodVocab = function () {
+    if (this._pv) return this._pv;
+    var pv = Object.create(null), self = this;
+    this.fams.forEach(function (fam) {
+      var ph = " " + fam.join(" ") + " ";
+      self.docs.forEach(function (doc) {
+        ["t", "h1", "h", "k"].forEach(function (f) {
+          var c = doc.cmp[f] || "", at = c.indexOf(ph);
+          while (at >= 0) {
+            c.slice(at + ph.length).split(" ").slice(0, 3).forEach(function (w) { if (w && !hasDigit(w)) pv[w] = 1; });
+            at = c.indexOf(ph, at + 1);
+          }
+        });
+      });
+    });
+    return (this._pv = pv);
+  };
+  /* A price (1.850.000 or 1,850,000) within 15 words after the family name: the page lists it for sale. */
+  Engine.prototype.pricedNear = function (d, fam) {
+    var self = this;
+    return this.famOcc(fam).docs.some(function (x) {
+      if (x[0] !== d) return false;
+      var arr = self.arr(x[0], x[1]);
+      for (var k = x[2]; k < Math.min(arr.length, x[2] + 15); k++) if (/^\d{1,3}(\.\d{3})+$/.test(arr[k]) || /^\d{6,}$/.test(arr[k])) return true;
+      return false;
+    });
   };
   Engine.prototype.identity = function (P) {
     var toks = P.toks, n = toks.length, self = this, spans = [];
@@ -526,15 +608,20 @@
       }
       return o.prods.some(function (x) { var pt = self.products[x[0]].toks; for (var k = x[1]; k < pt.length; k++) if (self.tokOK(t, pt[k], last)) return true; return false; });
     }
+    /* Positions that are synonyms (đổi màu, progressive) or frame attributes end a model name. */
+    var held = Object.create(null), pv = this.prodVocab();
+    P.concepts.forEach(function (c) { if (c.meaning) for (var k = 0; k < c.text.length; k++) held[c.pos + k] = 1; });
+    this.attrScan(toks).forEach(function (a) { for (var k = 0; k < a.len; k++) held[a.i + k] = 1; });
     for (var i = 0; i < n;) {
       var fam = famAt(i);
       if (!fam) { i++; continue; }
       var j = i + fam.length, tail = [];
       while (j < n && tail.length < 3) {
         var t = toks[j];
-        if (P.cueAt[j] || this.stop[t] || GENERIC[t] || this.pgen[t] || famAt(j)) break;
-        /* A common word that never follows this family is the rest of the sentence, not a model. */
-        if (!hasDigit(t) && t.length > 2 && (this.df[t] || 0) > this.docs.length * 0.05 && !nearFam(fam, t, j === n - 1)) break;
+        if (P.cueAt[j] || held[j] || this.stop[t] || GENERIC[t] || this.pgen[t] || famAt(j)) break;
+        /* A common word that never follows this family is the rest of the sentence, not a model,
+           unless the site uses it in product names (Easy Pro, Comfort Max: "pro", "max"). */
+        if (!hasDigit(t) && t.length > 2 && (this.df[t] || 0) > this.docs.length * 0.05 && !nearFam(fam, t, j === n - 1) && !pv[t]) break;
         tail.push(t); j++;
       }
       spans.push({ fam: fam, tail: tail, last: j === n, text: toks.slice(i, j).join(" ") });
@@ -542,9 +629,11 @@
     }
     var withTail = spans.filter(function (sp) { return sp.tail.length; });
     if (!withTail.length) return { spans: spans, failed: null, docs: null, prods: null };
-    var docs = Object.create(null), prods = Object.create(null), failed = null;
+    var docs = Object.create(null), prods = Object.create(null), priced = Object.create(null), failed = null;
     withTail.forEach(function (sp) {
-      var o = self.famOcc(sp.fam), T = sp.tail, L = T.length, got = 0, ok = function (q, d, lastOfSeq) { return self.tokOK(q, d, lastOfSeq && sp.last); };
+      /* Word-start completion only for a word still being typed (not itself a word of the site):
+         "Pro" is a word (Easy Pro), so it is not read as "progressive". */
+      var o = self.famOcc(sp.fam), T = sp.tail, L = T.length, got = 0, ok = function (q, d, lastOfSeq) { return self.tokOK(q, d, lastOfSeq && sp.last && !self.post[q]); };
       var full = sp.fam.concat(T), byDoc = Object.create(null);
       o.docs.forEach(function (x) { (byDoc[x[0]] = byDoc[x[0]] || []).push(x); });
       for (var d in byDoc) {
@@ -560,11 +649,28 @@
           T.forEach(function (t, ti) {
             var lastT = ti === L - 1;
             if (hasDigit(t)) {
-              if (isIndex(t)) { if (!(self.post[t] || {})[d]) digit = false; return; }
-              var prev = ti ? T[ti - 1] : sp.fam[sp.fam.length - 1], hit = false;
+              if (isIndex(t)) {
+                /* A refractive index belongs to the model written just before it (Lutina 1.67, Comfort
+                   Max Fit 1.74: at most two words after), not to any page that happens to mention both
+                   ("1.60, Lutina 1.67" does not make a Lutina 1.60). */
+                var anc = ti ? T[ti - 1] : sp.fam[sp.fam.length - 1], hitI = false;
+                /* A coating or treatment (Crizal Rock, Transitions) is offered across indexes: the same page is enough. */
+                if (self.coating[sp.fam.join(" ")] && (self.post[t] || {})[d]) hitI = true;
+                var ancOK = self.forms(anc);
+                for (var fI in self.docs[d].cmp) {
+                  if (hitI) break;
+                  var aI = self.arr(+d, fI);
+                  for (var kI = 0; kI < aI.length && !hitI; kI++) if (ancOK[aI[kI]])
+                    for (var zI = kI + 1; zI <= Math.min(aI.length - 1, kI + 2); zI++) if (aI[zI] === t) { hitI = true; break; }
+                  if (hitI) break;
+                }
+                if (!hitI) digit = false;
+                return;
+              }
+              var prev = ti ? T[ti - 1] : sp.fam[sp.fam.length - 1], hit = false, prevOK = self.forms(prev);
               for (var f in self.docs[d].cmp) {
                 var arr = self.arr(+d, f);
-                for (var k = 1; k < arr.length && !hit; k++) if (ok(t, arr[k], lastT) && self.tokOK(prev, arr[k - 1], false)) hit = true;
+                for (var k = 1; k < arr.length && !hit; k++) if (prevOK[arr[k - 1]] && ok(t, arr[k], lastT)) hit = true;
                 if (hit) break;
               }
               if (!hit) digit = false;
@@ -587,7 +693,7 @@
             if (lvl) break;
           }
         }
-        if (lvl) { docs[d] = Math.max(docs[d] || 0, lvl); got++; }
+        if (lvl) { docs[d] = Math.max(docs[d] || 0, lvl); got++; if (self.pricedNear(+d, sp.fam)) priced[d] = 1; }
       }
       o.prods.forEach(function (x) {
         var pt = self.products[x[0]].toks;
@@ -595,48 +701,97 @@
       });
       if (!got && !failed) failed = sp;
     });
-    return { spans: spans, failed: failed, docs: docs, prods: prods };
+    return { spans: spans, failed: failed, docs: docs, prods: prods, priced: priced };
   };
 
-  /* Store frames matching the query: every meaningful query word in the frame's name, and at
-     least a brand or a model number among them. */
+  /* Frame attributes named in the query: [{i, len, cls, val, text}]. */
+  Engine.prototype.attrScan = function (toks, orig) {
+    var out = [], used = Object.create(null);
+    for (var i = 0; i < toks.length; i++) {
+      if (used[i]) continue;
+      for (var a = 0; a < this.attrLex.length; a++) {
+        var L = this.attrLex[a];
+        if (seqAt(toks, i, L.toks, function (x, y) { return x === y; })) {
+          /* the words as the visitor typed them, for the conflict note */
+          var typed = orig && orig.length === toks.length && orig.slice(i, i + L.toks.length).every(Boolean) ? orig.slice(i, i + L.toks.length).join(" ") : toks.slice(i, i + L.toks.length).join(" ");
+          out.push({ i: i, len: L.toks.length, cls: L.cls, val: L.val, text: typed });
+          for (var k = 0; k < L.toks.length; k++) used[i + k] = 1;
+          break;
+        }
+      }
+    }
+    return out;
+  };
+
+  /* Store frames (layer 1, verified identity). A frame is an exact match when its model part
+     (the name before " · ", without the brand) is fully in the query, with its brand or with a
+     model number. Shape, rim, material and category words in the query are checked against the
+     frame's published wording: support, conflict (shown to the visitor) or unknown (never assumed).
+     A brand plus a model number that no published frame has is "no exact match". */
   Engine.prototype.productMatch = function (P) {
     if (!this.products.length) return null;
-    var toks = P.toks, self = this, content = [], brandToks = Object.create(null);
-    /* A brand, or the start of one ("Jean" for Jean Philippe Joly). */
-    Object.keys(this.brandSet).forEach(function (b) {
-      var bt = b.split(" ");
-      for (var i = 0; i < toks.length; i++) {
-        var k = 0;
-        while (k < bt.length && toks[i + k] === bt[k]) k++;
-        if (k) for (var z = 0; z < k; z++) brandToks[i + z] = 1;
-      }
+    var toks = P.toks, n = toks.length, self = this, attrs = this.attrScan(toks, P.orig), skip = Object.create(null);
+    attrs.forEach(function (a) { for (var k = 0; k < a.len; k++) skip[a.i + k] = 1; });
+    for (var i = 0; i < n; i++) if (P.cueAt[i] || this.stop[toks[i]] || this.pgen[toks[i]] || GENERIC[toks[i]]) skip[i] = 1;
+    var last = n - 1, ok = function (q, d, i) { return self.tokOK(q, d, i === last); };
+    var brandHit = Object.create(null), anyBrand = false;
+    this.products.forEach(function (pr) {
+      var b0 = pr.brand[0];
+      if (brandHit[b0] !== undefined) return;
+      brandHit[b0] = toks.some(function (t, i) { return !skip[i] && ok(t, b0, i); });
+      if (brandHit[b0]) anyBrand = true;
     });
-    for (var i = 0; i < toks.length; i++) {
-      var t = toks[i];
-      if (P.cueAt[i] || this.stop[t] || this.pgen[t] || GENERIC[t]) continue;
-      content.push(i);
-    }
-    var hasBrand = content.some(function (i) { return brandToks[i]; });
-    var model = content.filter(function (i) { return !brandToks[i]; });
-    if (!content.length || (!hasBrand && !model.some(function (i) { return hasDigit(toks[i]) && toks[i].length >= 3; }))) return null;
-    var list = [], fit = Object.create(null);
+    var digits = [];
+    for (i = 0; i < n; i++) if (!skip[i] && hasDigit(toks[i]) && !isIndex(toks[i])) digits.push(i);
+    if (!anyBrand && !digits.length) return null;
+    var exact = [], brandList = [];
     this.products.forEach(function (pr, pi) {
-      if (!content.every(function (i) { return pr.toks.some(function (w) { return self.tokOK(toks[i], w, i === toks.length - 1); }); })) return;
-      /* The frame whose name has the most of the typed words (colour included: "đen" is also a
-         stop word), then the shortest name: "AIYC 619" before "AIYC 619 · khói". */
-      fit[pi] = toks.filter(function (t, i) { return pr.toks.some(function (w) { return self.tokOK(t, w, i === toks.length - 1); }); }).length * 100 - pr.toks.length;
-      list.push(pi);
+      var bh = brandHit[pr.brand[0]];
+      var need = pr.rest.length ? pr.rest : pr.variant, used = Object.create(null);
+      pr.brand.forEach(function (w) { toks.forEach(function (t, i) { if (!skip[i] && ok(t, w, i)) used[i] = 1; }); });
+      /* Without its brand a frame is only found by its exact model number (no word-start, no typo):
+         "3" or "Individual 3" must not turn into frame 3002. */
+      var mok = bh ? ok : function (q, d) { return q === d && (!hasDigit(q) || q.length >= 3); };
+      var got = need.length && need.every(function (w) {
+        for (var i = 0; i < n; i++) if (mok(toks[i], w, i)) { used[i] = 1; return true; }
+        return false;
+      });
+      /* a model number in the query that this frame does not carry: another model */
+      var otherNum = digits.some(function (i) { return !used[i] && !pr.toks.some(function (w) { return ok(toks[i], w, i); }); });
+      var fit = 0;
+      pr.variant.forEach(function (w) { if (toks.some(function (t, i) { return ok(t, w, i); })) fit++; });
+      var sup = [], con = [];
+      attrs.forEach(function (a) {
+        var has = pr.attr[a.cls];
+        if (has && has[a.val]) sup.push(a);
+        else if (has && (a.cls === "category" || a.cls === "shape" || a.cls === "material")) con.push(a);
+      });
+      var rec = { pi: pi, fit: fit, sup: sup, con: con };
+      /* a brand named in the query that is not this frame's brand: another frame (VOXY 917 is not CHNKELUOXIN 917) */
+      if (got && !otherNum && (bh || (!anyBrand && need.some(hasDigit)))) exact.push(rec);
+      else if (bh && !digits.length) { if (!con.length && sup.length === attrs.length) brandList.push(rec); }
     });
-    list.sort(function (a, b) { return fit[b] - fit[a] || a - b; });
-    return { list: list, exact: model.length > 0 && list.length > 0, brandOnly: !model.length && list.length > 0 };
+    var order = function (a, b) { return a.con.length - b.con.length || b.sup.length - a.sup.length || b.fit - a.fit || self.products[a.pi].toks.length - self.products[b.pi].toks.length || a.pi - b.pi; };
+    exact.sort(order);
+    if (exact.length) return { list: exact, exact: true, attrs: attrs };
+    if (anyBrand && digits.length) {
+      /* brand + a number no published frame of that brand has */
+      var alt = [];
+      this.products.forEach(function (pr, pi) { if (brandHit[pr.brand[0]]) alt.push({ pi: pi, fit: 0, sup: [], con: [] }); });
+      return { list: [], exact: false, noexact: true, alt: alt, attrs: attrs, missing: toks.filter(function (t, i) { return !skip[i]; }).join(" ") };
+    }
+    if (!this.feat.brandList) return null;
+    brandList.sort(order);
+    return { list: brandList, exact: false, brandOnly: brandList.length > 0, attrs: attrs };
   };
-  Engine.prototype.productItem = function (pi, score) {
+  Engine.prototype.productItem = function (rec, score) {
+    var pi = typeof rec === "number" ? rec : rec.pi;
     var pr = this.products[pi], sc = this.storeConf, en = this.lang === "en";
     var u = (sc.url || "/cua-hang.html") + (en ? sc.en_query || "?lang=en" : "") + (sc.product_hash || "#/product/") + encodeURIComponent(pr.id);
     return { u: u, t: pr.name, c: en ? (pr.sun ? "Store · Sunglasses" : "Store · Frame") : (pr.sun ? "Cửa hàng · Kính mát" : "Cửa hàng · Gọng kính"),
-      d: [pr.shape, pr.mat].filter(function (x, i, a) { return x && (i === 0 || String(a[0]).indexOf(x) < 0); }).join(" · "),
-      kind: "product", pid: pr.id, score: score, terms: [], doc: -1, fuzzy: false, syn: false, near: false };
+      d: [pr.shape, pr.mat].filter(function (x, i, a) { return x && (i === 0 || String(a[0]).toLowerCase().indexOf(String(x).toLowerCase()) < 0); }).join(" · "),
+      kind: "product", pid: pr.id, score: score, terms: [], doc: -1, fuzzy: false, syn: false, near: false,
+      conflict: this.feat.attrNotes && rec.con && rec.con.length ? rec.con.map(function (a) { return a.text; }) : null };
   };
 
   /* Are two neighbouring query words close together on this page (or is the page named after
@@ -666,6 +821,16 @@
     var P = this.parse(q);
     if (!P.toks.length) return { query: P, items: [], total: 0, mode: "empty" };
     var self = this, nC = P.concepts.length, perConcept = [];
+    /* Layer 1: store frames. A brand with a model number no published frame has: no exact match. */
+    var prod = opts.noProducts ? null : this.productMatch(P), storeDi = -1;
+    for (var sd = 0; sd < this.docs.length; sd++) if (this.docs[sd].u === (this.storeConf.url || "/cua-hang.html")) storeDi = sd;
+    if (prod && prod.noexact && !opts.noIdentity) {
+      var fr = [];
+      if (storeDi >= 0) { var sdoc = this.docs[storeDi]; fr.push({ u: sdoc.u, t: sdoc.t, c: sdoc.c, d: sdoc.d, score: 0, terms: [], doc: storeDi, alt: true }); }
+      prod.alt.slice(0, 5).forEach(function (r) { var it = self.productItem(r, 0); it.alt = true; fr.push(it); });
+      return { query: P, items: fr, total: fr.length, mode: "noexact", state: "noexact", missing: prod.missing };
+    }
+    /* Layer 1b: lens families and models. */
     var id = opts.noIdentity ? null : this.identity(P);
     if (id && id.failed) {
       /* The exact product is not published: never show another model as if it were it. Related
@@ -675,7 +840,7 @@
       var rest = P.toks.filter(function (t) { return !drop[t]; }).join(" ");
       var alt = rest ? this.search(rest, { noIdentity: true }) : { items: [] };
       var altItems = alt.items.slice(0, 6).map(function (it) { var o = {}; for (var k in it) o[k] = it[k]; o.alt = true; return o; });
-      return { query: P, items: altItems, total: altItems.length, mode: "noexact", missing: id.failed.text };
+      return { query: P, items: altItems, total: altItems.length, mode: "noexact", state: "noexact", missing: id.failed.text };
     }
     P.concepts.forEach(function (c, ci) {
       var best = Object.create(null);
@@ -694,7 +859,7 @@
       P.concepts.forEach(function (c, ci) {
         if (c.group || c.members.length !== 1 || c.members[0].toks.length !== 1) return;
         var w = P.orig[c.pos], t = c.members[0].toks[0];
-        if (!w || w.toLowerCase() === t) return;
+        if (!w || w.toLowerCase() === t || !/[^\u0000-\u007f]/.test(w)) return;
         var want = quality(w), best = perConcept[ci];
         for (var d in best) if (best[d].terms[0] === t && !self.hasWord(+d, t, want)) delete best[d];
         /* No page has the word as typed: it is as rare as a word the site never uses. */
@@ -749,7 +914,8 @@
       for (var d4 in cand) {
         if (flag && cand[d4].req >= required) continue;
         var got = 0;
-        for (var ci2 = 0; ci2 < perConcept.length; ci2++) if (perConcept[ci2][d4]) got += wts[ci2];
+        /* a concept met only through a synonym counts half: "repair" -> "adjusted" is weak evidence */
+        for (var ci2 = 0; ci2 < perConcept.length; ci2++) if (perConcept[ci2][d4]) got += wts[ci2] * (perConcept[ci2][d4].member.syn ? 0.5 : 1);
         if (cand[d4].req >= 2 && got / wsum >= 0.6) { cand[d4].s *= got / wsum; if (flag) cand[d4].near = true; out.push(cand[d4]); }
       }
       return out;
@@ -771,16 +937,29 @@
         });
       });
     }
+    /* Service questions (payment, delivery, returns...): the page named after the topic is the
+       answer, even when it does not use every other word of the question. */
+    /* ...but only when every other word of the question is on the site ("pizza delivery" is not). */
+    var unseenWord = P.concepts.some(function (c, ci) { return !c.stop && !Object.keys(perConcept[ci]).length; });
+    if (!unseenWord) P.concepts.forEach(function (c, ci) {
+      if (!c.svc) return;
+      var phr = c.members.map(function (m) { return " " + m.toks.join(" ") + " "; });
+      for (var d5 in perConcept[ci]) {
+        var dc = self.docs[d5].cmp, head = (dc.t || "") + (dc.h1 || "") + (dc.s || "");
+        if (!phr.some(function (ph) { return head.indexOf(ph) >= 0; })) continue;
+        var x5 = cand[d5];
+        if (!x5) continue;
+        if (all.indexOf(x5) < 0) { x5.near = false; all.push(x5); }
+        x5.s += 20;
+      }
+    });
+    if (mode === "partial" && all.some(function (x) { return x.req >= required; })) mode = "all";
     all.forEach(function (x) { x.s += self.bonus(x, P); });
     /* Verified product name: pages that carry it rank first; pages that only share some of its
        words (another model, another generation) drop. */
     var idOn = id && id.docs && Object.keys(id.docs).length;
     if (idOn) all.forEach(function (x) { var l = id.docs[x.d]; if (l) x.s += l === 3 ? 40 : l === 2 ? 20 : 10; else x.s *= 0.5; });
-    var prod = opts.noProducts ? null : this.productMatch(P), storeDi = -1;
-    if (prod && prod.list.length) {
-      for (var sd = 0; sd < this.docs.length; sd++) if (this.docs[sd].u === (this.storeConf.url || "/cua-hang.html")) storeDi = sd;
-      all.forEach(function (x) { if (x.d === storeDi) x.s += 30; });
-    }
+    if (prod && prod.list.length) all.forEach(function (x) { if (x.d === storeDi) x.s += 30; });
     all.sort(function (a, b) { return (a.near ? 1 : 0) - (b.near ? 1 : 0) || (b.req - a.req) * (mode === "partial" ? 1 : 0) || b.s - a.s || (a.d - b.d); });
     var items = all.map(function (x) {
       var doc = self.docs[x.d];
@@ -790,14 +969,14 @@
       var top = items.length ? items[0].score : 0;
       if (prod.exact) {
         /* An exact frame model: the frame itself first, then the store page and guides. */
-        items = prod.list.slice(0, 8).map(function (pi) { return self.productItem(pi, top + 100); }).concat(items);
+        items = prod.list.slice(0, 8).map(function (r) { return self.productItem(r, top + 100); }).concat(items);
         mode = "all";
       } else {
         /* A brand: the store page first, then a few of its frames. */
         mode = "all";
         var at = 0;
         for (var si = 0; si < items.length; si++) if (items[si].doc === storeDi) { at = si + 1; break; }
-        var pl = prod.list.slice(0, 4).map(function (pi) { return self.productItem(pi, top); });
+        var pl = prod.list.slice(0, 4).map(function (r) { return self.productItem(r, top); });
         items = items.slice(0, at).concat(pl, items.slice(at));
       }
     }
@@ -805,7 +984,16 @@
       var first = all.filter(function (x) { return !x.near; }).slice(0, 5);
       if (first.length && !first.some(function (x) { return self.close(x, P); })) mode = "related";
     }
-    return { query: P, items: items, total: items.length, mode: mode };
+    /* Result state: verified exact match, informational result, related alternatives (or no exact
+       match, returned earlier). A lens model that is only mentioned (no price beside it) is
+       informational: the pages talk about it, they do not say it is sold. */
+    var state = mode === "related" || mode === "partial" ? "related" : "info", availability = null;
+    if (mode === "all") {
+      if (prod && prod.exact) state = "exact";
+      else if (idOn) { availability = Object.keys(id.priced).length ? "priced" : "mentioned"; state = availability === "priced" ? "exact" : "info"; }
+      else if (items.length && items[0].doc >= 0 && (this.docs[items[0].doc].cmp.t === P.phrase || this.docs[items[0].doc].cmp.h1 === P.phrase)) state = "exact";
+    }
+    return { query: P, items: items, total: items.length, mode: mode, state: state, availability: this.feat.availability ? availability : null };
   };
 
   /* Ranking signals on top of BM25F: exact title, phrase, dedicated page (all words in the
@@ -961,6 +1149,8 @@
       contactUrl: "/kinh-mat-gan-day.html",
       related: "Liên quan, không phải sản phẩm bạn tìm:",
       lowconf: "Không trang nào khớp sát cụm từ này. Các trang có liên quan:",
+      conflict: "Lưu ý: mẫu này được ghi là {b}, không phải “{a}”.",
+      mentioned: "Các trang dưới đây nhắc đến sản phẩm này nhưng không ghi giá hay tình trạng bán.",
       all: "Xem tất cả {n} kết quả",
       count: "{n} kết quả",
       other: "Trang tiếng Anh",
@@ -981,6 +1171,8 @@
       contactUrl: "#visit",
       related: "Related, not the product you searched for:",
       lowconf: "No page matches this phrase closely. Related pages:",
+      conflict: "Note: this frame is listed as {b}, not “{a}”.",
+      mentioned: "These pages mention this product but list no price or availability.",
       all: "Show all {n} results",
       count: "{n} results",
       other: "Vietnamese pages",
@@ -1071,7 +1263,8 @@
         /* A store frame: name, shape and material as the store page shows them. No price. */
         return '<a role="option" id="qo' + i + '" aria-selected="false" href="' + h(it.u) + '">' +
           '<span class="qc">' + h(it.c) + '</span><span class="qt">' + h(it.t) + '</span>' +
-          (it.d ? '<span class="qd">' + h(it.d) + '</span>' : '') + '</a>';
+          (it.d ? '<span class="qd">' + h(it.d) + '</span>' : '') +
+          (it.conflict ? '<span class="qd">' + h(T.conflict.replace("{b}", it.d || "").replace("{a}", it.conflict.join(", "))) + '</span>' : '') + '</a>';
       }
       var sn = e.snippet(it, 150);
       return '<a role="option" id="qo' + i + '" aria-selected="false" href="' + h(it.u) + '">' +
@@ -1118,6 +1311,7 @@
           if (items.length) html += '<p class="qnote">' + h(T.related) + "</p>";
         }
         else if (res && res.mode === "related" && items.length) html += '<p class="qnote">' + h(T.lowconf) + "</p>";
+        else if (res && res.availability === "mentioned" && items.length) html += '<p class="qnote">' + h(T.mentioned) + ' <a href="' + h(T.contactUrl) + '">' + h(T.contact) + "</a>.</p>";
         else if (res && res.mode === "partial" && items.length) html += '<p class="qnote">' + h(T.partial) + "</p>";
         else if (items.length && shown.every(function (x) { return x.fuzzy; })) html += '<p class="qnote">' + h(T.fuzzy) + "</p>";
         var nearShown = false;

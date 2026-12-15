@@ -1,5 +1,5 @@
 {
- "_comment": "Search V2.0 configuration. Edited by hand; read by tools/search/build_search_index.py and copied into each index file. Synonym groups must only join terms that mean the same thing; never join distinct lens products, technologies or conditions. S10: identity_families = product family names checked against the published text at build time (a name not on the site is dropped); intent_cues = question words that are optional and steer ranking; product_generic = words ignored when matching store frames.",
+ "_comment": "Search V2.0 configuration. Edited by hand; read by tools/search/build_search_index.py and copied into each index file. Synonym groups must only join terms that mean the same thing; never join distinct lens products, technologies or conditions. S10: identity_families = product family names checked against the published text at build time (a name not on the site is dropped); intent_cues = question words that are optional and steer ranking; product_generic = words ignored when matching store frames. S11: frame_attributes = published frame wording (value groups); service_terms = bilingual customer-service vocabulary grounded in published pages; features = release-scope switches (Option B turns off brand listing, attribute notes and availability notes). identity_coatings = families that are coatings or treatments (offered across indexes): a refractive index on the same page is enough; for lens designs and tiers the index must be written next to the model name.",
  "exclude_files": [
   "404.html",
   "googlea08b0e6d179dfe6a.html"
@@ -257,10 +257,6 @@
    "chong choi"
   ],
   [
-   "bao hanh",
-   "warranty"
-  ],
-  [
    "uu dai",
    "khuyen mai",
    "offers",
@@ -299,20 +295,6 @@
   [
    "bang gia",
    "price list"
-  ],
-  [
-   "doi tra",
-   "returns",
-   "return policy"
-  ],
-  [
-   "giao hang",
-   "delivery",
-   "shipping"
-  ],
-  [
-   "thanh toan",
-   "payment"
   ]
  ],
  "aliases": {
@@ -364,7 +346,21 @@
   "blueguard",
   "uvprotect",
   "office",
-  "myocare"
+  "myocare",
+  "comfort max",
+  "physio",
+  "crizal rock",
+  "natural look",
+  "easy pro",
+  "sapphire",
+  "eyezen boost",
+  "color touch",
+  "xtractive",
+  "lutina",
+  "sereno",
+  "photofusion",
+  "blue uv capture",
+  "gen s"
  ],
  "intent_cues": {
   "vi": {
@@ -391,7 +387,16 @@
     "ton tien",
     "re",
     "mien phi",
-    "tra phi"
+    "tra phi",
+    "trieu",
+    "tr",
+    "million",
+    "nghin",
+    "ngan",
+    "thousand",
+    "vnd",
+    "d",
+    "k"
    ],
    "time": [
     "bao lau",
@@ -434,7 +439,11 @@
     "nua",
     "giup",
     "xin",
-    "hoi"
+    "hoi",
+    "roi",
+    "chua",
+    "that",
+    "a"
    ]
   },
   "en": {
@@ -463,7 +472,16 @@
     "cheapest",
     "expensive",
     "affordable",
-    "free"
+    "free",
+    "trieu",
+    "tr",
+    "million",
+    "nghin",
+    "ngan",
+    "thousand",
+    "vnd",
+    "d",
+    "k"
    ],
    "time": [
     "how long",
@@ -548,5 +566,198 @@
    "vi": "/kinh-mat-gan-day.html",
    "en": "#visit"
   }
- }
+ },
+ "frame_attributes": {
+  "shape": {
+   "round": [
+    "tron",
+    "round"
+   ],
+   "square": [
+    "vuong",
+    "square"
+   ],
+   "cateye": [
+    "mat meo",
+    "cat eye",
+    "cateye"
+   ],
+   "oval": [
+    "oval"
+   ],
+   "rectangle": [
+    "chu nhat",
+    "rectangle",
+    "rectangular"
+   ]
+  },
+  "rim": {
+   "rimless": [
+    "khong vien",
+    "rimless"
+   ],
+   "halfrim": [
+    "nua vien",
+    "half rim",
+    "semi rimless"
+   ]
+  },
+  "material": {
+   "titanium": [
+    "titan",
+    "titanium"
+   ],
+   "acetate": [
+    "acetate",
+    "axetat"
+   ],
+   "metal": [
+    "kim loai",
+    "metal"
+   ]
+  },
+  "category": {
+   "sunglasses": [
+    "kinh mat",
+    "kinh ram",
+    "sunglasses",
+    "sunglass"
+   ],
+   "optical": [
+    "kinh can",
+    "eyeglasses",
+    "optical frame",
+    "optical frames"
+   ]
+  }
+ },
+ "service_terms": [
+  [
+   "mo cua",
+   "gio mo cua",
+   "opening hours",
+   "opening times",
+   "open",
+   "hours",
+   "closing time"
+  ],
+  [
+   "ngay le",
+   "ngay le tet",
+   "le tet",
+   "nghi le",
+   "tet",
+   "public holiday",
+   "public holidays",
+   "holiday",
+   "holidays"
+  ],
+  [
+   "hen truoc",
+   "dat hen",
+   "dat lich",
+   "can hen",
+   "appointment",
+   "booking",
+   "walk in"
+  ],
+  [
+   "thanh toan",
+   "thanh toan the",
+   "tra bang the",
+   "quet the",
+   "the tin dung",
+   "the ghi no",
+   "tien mat",
+   "payment",
+   "pay",
+   "card",
+   "cards",
+   "credit card",
+   "debit card",
+   "mastercard",
+   "cash",
+   "truc tuyen",
+   "online",
+   "thanh toan online",
+   "tra tien online",
+   "gio hang",
+   "them vao gio",
+   "cart",
+   "shopping cart"
+  ],
+  [
+   "giao hang",
+   "gui kinh",
+   "chuyen phat",
+   "nuoc ngoai",
+   "ra nuoc ngoai",
+   "delivery",
+   "shipping",
+   "ship",
+   "post",
+   "courier",
+   "abroad",
+   "overseas",
+   "another country"
+  ],
+  [
+   "nhan kinh",
+   "lay kinh",
+   "den lay",
+   "collect",
+   "collecting",
+   "pick up",
+   "pickup"
+  ],
+  [
+   "chinh gong",
+   "sua gong",
+   "sua kinh",
+   "thay ve mui",
+   "repair",
+   "repairs",
+   "fix",
+   "adjust",
+   "adjustment"
+  ],
+  [
+   "bao hanh",
+   "warranty",
+   "guarantee"
+  ],
+  [
+   "doi tra",
+   "hoan tien",
+   "doi kinh",
+   "returns",
+   "return policy",
+   "return",
+   "refund",
+   "refunds",
+   "exchange"
+  ]
+ ],
+ "features": {
+  "brand_list": true,
+  "attribute_notes": true,
+  "availability_notes": true
+ },
+ "identity_coatings": [
+  "crizal",
+  "crizal rock",
+  "natural look",
+  "easy pro",
+  "sapphire",
+  "duravision",
+  "blueguard",
+  "uvprotect",
+  "clearview",
+  "photofusion",
+  "blue uv capture",
+  "transitions",
+  "xtractive",
+  "color touch",
+  "gen s"
+ ]
 }

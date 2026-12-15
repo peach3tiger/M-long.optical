@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Search V2.0 index generator for manhlongoptical.com (Vietnamese and English).
+"""Search V3.0 Lite index generator for manhlongoptical.com (Vietnamese and English).
 
 Writes, per language, two static files read by /assets/site-search.js:
-  search-index.json   small: title, H1, headings, description, keywords, category
-  search-body.json    full text: paragraphs, lists, tables, FAQ answers, image alt text
+  search-index.json   small: title, H1, headings, description, keywords, category, store frames,
+                      and the small configuration the browser needs (stopwords, synonyms,
+                      service topics, verified lens names, frame attributes)
+  search-body.json    full text in three fields: b = paragraphs and lists, tb = table rows
+                      (one row per line, cells separated by " | "), fq = FAQ questions and answers
 (/en/search-index.json and /en/search-body.json for English.)
 
 Which pages are indexed: every page listed in sitemap.xml that is not noindex, not a
@@ -36,7 +39,7 @@ from bs4 import BeautifulSoup, Comment, NavigableString
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CFG_PATH = ROOT / "tools" / "search" / "search-config.json"
 SITE = "https://manhlongoptical.com"
-FORMAT = 2
+FORMAT = 3
 
 BLOCKS = {"p", "li", "td", "th", "dt", "dd", "figcaption", "caption", "summary", "blockquote",
           "h1", "h2", "h3", "h4", "h5", "h6", "pre", "address", "label", "legend"}
@@ -177,6 +180,75 @@ def blocks_of(root):
     return out
 
 
+FAQ_HEAD = re.compile(r"^(câu hỏi thường gặp|hỏi đáp|faq|frequently asked questions|questions? (and|&) answers?)\b", re.I)
+
+
+def tables_of(root):
+    """Every table as rows: caption first, then one line per row with its cells joined by " | ".
+    Rows keep a product and its specification together (Lutina | 1.67 | price), which is the only
+    place the browser accepts as proof that a lens model comes in a given index. Tables are then
+    removed so their text is not counted again in the paragraphs."""
+    rows = []
+    for tb in root.find_all("table"):
+        cap = tb.find("caption")
+        if cap:
+            c = clean(cap.get_text(" "))
+            if c:
+                rows.append(c)
+        carry = {}  # column -> [text, rows left] for cells spanning several rows (rowspan)
+        for tr in tb.find_all("tr"):
+            cells, col = [], 0
+            for td in tr.find_all(["th", "td"]):
+                while col in carry:
+                    cells.append(carry[col][0]); carry[col][1] -= 1
+                    if carry[col][1] <= 0: del carry[col]
+                    col += 1
+                txt = clean(td.get_text(" "))
+                try:
+                    span = int(td.get("rowspan", 1))
+                except ValueError:
+                    span = 1
+                if span > 1:
+                    carry[col] = [txt, span - 1]
+                cells.append(txt)
+                col += 1
+            while col in carry:
+                cells.append(carry[col][0]); carry[col][1] -= 1
+                if carry[col][1] <= 0: del carry[col]
+                col += 1
+            cells = [c for c in cells if c]
+            if cells:
+                rows.append(" | ".join(cells))
+        tb.decompose()
+    return rows
+
+
+def faq_of(root):
+    """FAQ questions and answers: blocks inside an element whose class names an FAQ (la-faq,
+    faq-list...), or everything between a heading called FAQ / Câu hỏi thường gặp and the next
+    heading of the same level. The FAQ heading itself stays a heading. Removed afterwards."""
+    out, gone = [], []
+    for el in root.find_all(class_=re.compile(r"faq", re.I)):
+        if any(p in gone for p in el.parents):
+            continue
+        out.extend(s for _, s in blocks_of(el))
+        gone.append(el)
+    for h in root.find_all(["h2", "h3"]):
+        if h in gone or any(p in gone for p in h.parents) or not FAQ_HEAD.match(clean(h.get_text(" "))):
+            continue
+        sib = h.find_next_sibling()
+        while sib is not None and sib.name != h.name:
+            if sib.name in ("h1", "h2") and h.name == "h3":
+                break
+            if getattr(sib, "name", None) and sib not in gone:
+                out.extend(s for _, s in blocks_of(sib))
+                gone.append(sib)
+            sib = sib.find_next_sibling()
+    for el in gone:
+        el.decompose()
+    return [x for x in out if x]
+
+
 def alts_of(root):
     out = []
     for img in root.find_all("img"):
@@ -214,13 +286,37 @@ def _fold(s):
 def verified_families(docs, cfg, stats):
     """Product family names (Varilux, Magic Form...) kept only if the published text of this
     language uses them; a name that is not on the site never becomes a known product."""
-    text = "".join(_fold(" ".join([d["t"], d["d"], d["h1"], " ".join(d["h"]), " ".join(d["b"]), d["k"]])) for d in docs)
+    text = "".join(_fold(" ".join([d["t"], d["d"], d["h1"], " ".join(d["h"]), " ".join(d["b"]), " ".join(d["tb"]), " ".join(d["fq"]), d["k"]])) for d in docs)
     keep, drop = [], []
     for f in cfg.get("identity_families", []):
         (keep if _fold(f) in text else drop).append(_fold(f).strip())
     stats["identity_families"] = len(keep)
     stats["identity_families_not_published"] = drop
     return keep
+
+
+def service_topics(docs, body_docs, cfg, lang, stats):
+    """Service vocabulary for this language: each topic keeps only destination pages that are
+    indexed in this language and whose published text actually uses one of the topic's words.
+    A topic with no such page is dropped and listed in the report (a content gap, not a synonym)."""
+    text = {}
+    for d, b in zip(docs, body_docs):
+        text[d["u"]] = _fold(" ".join([d["t"], d["d"], d["h1"], " ".join(d["h"]), b["b"], b.get("tb", ""), b.get("fq", ""), d["k"]]))
+    out, gaps = [], []
+    for t in cfg.get("service_topics", []):
+        # the visitor may type in either language on either homepage: both vocabularies count
+        terms = list(dict.fromkeys(_fold(x).strip() for x in t[lang]["terms"] + t["en" if lang == "vi" else "vi"]["terms"]))
+        pages = [u for u in t[lang]["pages"] if u in text and any(" " + w + " " in text[u] for w in terms)]
+        if pages:
+            out.append({"id": t["id"], "terms": terms, "pages": pages})
+        else:
+            gaps.append(t["id"])
+        missing = [u for u in t[lang]["pages"] if u not in pages]
+        if missing:
+            stats.setdefault("service_pages_rejected", []).append([t["id"], missing])
+    stats["service_topics"] = len(out)
+    stats["service_topics_without_page"] = gaps
+    return out
 
 
 def store_products(lang):
@@ -263,6 +359,8 @@ def extract(url, f, soup, cfg, lang, stats):
     desc = meta_desc(soup)
     root = soup.find("main") or soup.body or soup
     strip_noise(root, cfg)
+    tables = tables_of(root)
+    faq = faq_of(root)
     h1 = ""
     heads, body = [], []
     for name, s in blocks_of(root):
@@ -283,7 +381,7 @@ def extract(url, f, soup, cfg, lang, stats):
         heads = [h for h in heads if "{{" not in h]
         h1 = "" if "{{" in h1 else h1
     return {"u": url, "t": title, "c": category(url, lang, cfg), "d": desc, "h1": h1,
-            "h": heads, "b": body, "a": alts,
+            "h": heads, "b": body, "a": alts, "tb": tables, "fq": faq,
             "k": cfg["page_keywords"][lang].get(f.name if f.parent in (ROOT,) else "", "")}
 
 
@@ -317,15 +415,21 @@ def build(lang, pages, cfg):
     common, removed = drop_boilerplate(docs, cfg)
     docs.sort(key=lambda d: d["u"])
     meta_docs = [{k: d[k] for k in ("u", "t", "c", "d", "h1", "h", "a", "k") if d[k]} for d in docs]
-    body_docs = [{"u": d["u"], "b": "\n".join(d["b"])} for d in docs]
+    body_docs = []
+    for d in docs:
+        x = {"u": d["u"], "b": "\n".join(d["b"])}
+        if d["tb"]:
+            x["tb"] = "\n".join(d["tb"])
+        if d["fq"]:
+            x["fq"] = "\n".join(d["fq"])
+        body_docs.append(x)
     products, brands = store_products(lang)
-    conf = {"synonyms": cfg["synonyms"], "aliases": cfg["aliases"],
-            "cues": cfg.get("intent_cues", {}).get(lang, {}), "pgeneric": cfg.get("product_generic", []),
-            "service": cfg.get("service_categories", []), "store": cfg.get("store", {}),
-            "attrs": cfg.get("frame_attributes", {}), "svc": cfg.get("service_terms", []),
-            "features": cfg.get("features", {}),
+    conf = {"stop": cfg["stopwords"][lang], "synonyms": cfg["synonyms"], "aliases": cfg["aliases"],
+            "store": cfg.get("store", {}), "attrs": cfg.get("frame_attributes", {}),
+            "pgeneric": cfg.get("product_generic", []), "lensgeneric": cfg.get("lens_generic", []),
+            "svc": service_topics(docs, body_docs, cfg, lang, stats),
             "identity": {"families": verified_families(docs, cfg, stats), "brands": brands,
-                         "coatings": cfg.get("identity_coatings", [])}}
+                         "coatings": verified_families(docs, {"identity_families": cfg.get("identity_coatings", [])}, {})}}
     src = hashlib.sha256(json.dumps([meta_docs, body_docs, conf, products], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
     meta = {"v": FORMAT, "lang": lang, "src": src, "n": len(docs), "conf": conf, "docs": meta_docs, "p": products}
     body = {"v": FORMAT, "lang": lang, "src": src, "docs": body_docs}

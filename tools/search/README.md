@@ -1,21 +1,61 @@
-# Search V2.0 (homepage search box)
+# Search V3.0 Lite (homepage search box)
 
 Full-text, bilingual search that runs in the visitor's browser. No external service, no
-cookies, no tracking, nothing sent anywhere.
+cookies, no tracking, nothing sent anywhere. V3.0 Lite replaced the V2.x engine (history below)
+with three independent modules in one file of about 680 engine lines plus the dropdown UI.
 
 | File | Role |
 |---|---|
-| `assets/site-search.js` | Search engine + search box behaviour. Loaded only when a visitor touches the search box. |
+| `assets/site-search.js` | Engine (modules A/B/C) + search box behaviour. Loaded only when a visitor touches the search box. |
 | `index.html`, `en/index.html` | Small loader (inline) + styles. Markup of the box is unchanged. |
-| `search-index.json`, `en/search-index.json` | Titles, H1, headings, descriptions, keywords, category of each page (loaded first). |
-| `search-body.json`, `en/search-body.json` | Full text: paragraphs, lists, tables, FAQ answers, image alt text, store catalogue (loaded next). |
+| `search-index.json`, `en/search-index.json` | Title, H1, headings, description, keywords, category of each page, the store frames, and the small configuration the browser needs (format `v: 3`). |
+| `search-body.json`, `en/search-body.json` | Full text in three fields: `b` paragraphs and lists, `tb` table rows (cells joined by " \| "), `fq` FAQ questions and answers. |
 | `tools/search/build_search_index.py` | Generator (both languages). |
 | `tools/search/store-catalog.js` | Reads the published frames of `cua-hang.html` (rendered in the browser) for the index. |
-| `tools/search/search-config.json` | Category labels, excluded page parts, boilerplate rules, curated keywords, synonym groups, aliases. |
-| `tools/search/validate_search_index.py` | Pre-publish checks. |
-| `tools/search/tests/` | Query regression (207), hold-out (40), S9 benchmarks (152, 130) and the S10 third held-out set (242, written by a separate reviewer session), with runners. All but the S10 set are development data now. |
-| `tools/search/ci/search-index.yml` | Proposed CI check, validation only (never generates). Not active. |
-| `tools/search/ci/search-index-autogen.yml` | Proposed automatic index generation (opens a PR, never pushes to main). Not active. |
+| `tools/search/search-config.json` | Excluded page parts, boilerplate rules, curated keywords, stopwords, synonym groups, aliases, lens names, frame attribute words, service topics. |
+| `tools/search/validate_search_index.py` | Pre-publish checks (coverage, freshness, duplicates, broken URLs, engine stamp). |
+| `tools/search/tests/coverage_v3.py` | Deterministic coverage test (see below). Uses `extract_pagetext.py` (independent page-text extractor) and `query-batch.js`. |
+| `tools/search/tests/` | Earlier query sets (development data now) and the frozen held-out sets of S10 (242), S11 (220) with their runners. |
+| `tools/search/ci/search-index.yml`, `ci/search-index-autogen.yml` | Proposed CI: validation only, and automatic generation via a PR. Not active. |
+
+## V3.0 Lite architecture
+
+Three modules; none can remove another module's results. They are merged at the end into groups.
+
+- **A. Articles**: BM25F over title (weight 8), H1 (6), keywords (5), headings (3), description (2.5),
+  URL words (2), FAQ (2), table rows (1.5), paragraphs (1), image alt (0.5). Accents are optional
+  (one-to-one folding, so highlights land on the original text). A query word is matched exactly,
+  then as a synonym/alias (0.8 / 1.0), by prefix only if it does not exist as typed (or is the last
+  word and 3 letters or less), and by a spelling mistake (1-2 letters, swaps included) only if nothing
+  else matches; never for numbers. Ranking factors, all multiplicative: share of query words on the
+  page (0.25 + 0.75 x coverage); neighbouring query words standing together on the page; share of the
+  query in the title/H1; share of the title that is the query; the query word for word in the text; the
+  query equal to / contained in / starting the title. Off-topic: a query of up to four words with a word
+  that is nowhere on the site gives no results; in Vietnamese, a page must also show evidence for half
+  the words (two query words together, a multi-word term, or a word that is rare on the site).
+- **B. Products**: store frames by brand and model (the whole model code typed, glued or word by word,
+  beats a frame that only shares a number; without the brand only codes of 3+ characters). Published
+  attributes (shape, material, sunglasses) order the frames and produce a note when the query
+  contradicts them; rim and colour never reject a frame. A brand with a number it does not have gives
+  "no exact match" with that brand's frames as alternatives. Lens names with a specification (index,
+  generation, a number or a short tail after the name) are checked conservatively: a table cell, the
+  title/H1 or a heading naming them together = verified; the same words in running text, or the index
+  elsewhere on a page about the lens = informational ("no price table or page title lists ..."); neither =
+  no exact match. Numbers are never changed: a number found nowhere on the site means no exact match.
+- **C. Services**: `service_topics` in the config, each topic with Vietnamese and English words and its
+  destination pages. The generator keeps a page only if its text uses one of the topic's words; both
+  languages' words count on both homepages. Service pages come first when the query is about the service
+  and no article is named in the query itself.
+- **Integration**: groups in this order: frames (when the product module matched), then services or
+  articles. Group headings appear only when more than one group is shown. Up to 7 results, then "show all".
+
+## Deterministic coverage test
+
+`python3 tools/search/tests/coverage_v3.py` checks: every eligible page indexed; up to two phrases per
+page that occur only in its paragraphs / table rows / FAQ (and on no other page) are retrieved; every
+exact title (as published and typed without accents) is first; English optical terms; product rules do
+not hide pages named after a lens or frame brand; every frame model returns that frame first and every
+product link points to a real frame. Retrieval is reported apart from ranking.
 
 ## After adding, editing, renaming or removing a page
 
@@ -58,6 +98,8 @@ files and the two old generator scripts from the previous commit.
 # Engine reference
 
 Everything below describes the code as it is in this repository. Nothing here is a plan.
+
+# History: V2.0 to V2.2 engine (replaced by V3.0 Lite; kept for reference)
 
 ## Architecture
 
@@ -237,7 +279,7 @@ Known limits found by the S10 held-out benchmark were worked on in S11 (below).
 - **A new article or page**: add the page and its `sitemap.xml` entry (and the `/en/` twin if it exists),
   then run the three commands under "After adding, editing...". A page that is not in the sitemap is not
   indexed and appears as `not_in_sitemap` in the generator report.
-- **A new lens family** (V2.1): add it to `identity_families`; the generator keeps it only if the site publishes it.
+- **A new lens family**: add it to `identity_families` (or a coating to `identity_coatings`); the generator keeps it only if the site publishes it.
 - **A new brand or lens model**: no code change. Make sure the page title, H1 or a heading names it.
   If people type it glued or split (`CrizalRock` / `Crizal Rock`), add one entry to `aliases` in
   `search-config.json`. If a page should answer to a name it does not contain, add it to that page's
@@ -247,10 +289,11 @@ Known limits found by the S10 held-out benchmark were worked on in S11 (below).
 - **A new store frame**: edit `CATALOG` on the store page as usual; the generator picks it up. Do not add
   price or colour data to the index. Renaming or removing a frame works the same way: rebuild, and the
   validator reports the index as stale until you do.
-- **A new service wording**: add the word to the right topic in `service_terms` only if the site's own
-  service or policy page covers that topic; if it does not, it is a content gap, not a synonym.
-- After any of these: rebuild, `--regression`, and add 2-3 labelled queries for the new item to
-  `tests/search-regression.json` so it stays covered.
+- **A new service wording**: add the word to the right topic in `service_topics` only if the site's own
+  service or policy page covers that topic; if it does not, it is a content gap, not a synonym. A new
+  service page: add it to the topic's `pages`; the generator drops it if its text does not use the topic's words.
+- After any of these: rebuild, `--regression`, `tests/coverage_v3.py`, and add 2-3 labelled queries for
+  the new item to `tests/search-regression.json` so it stays covered.
 
 ## Automatic indexing: three different things
 

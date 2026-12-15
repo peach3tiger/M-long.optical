@@ -1,5 +1,5 @@
 {
- "_comment": "Search V2.0 configuration. Edited by hand; read by tools/search/build_search_index.py and copied into each index file. Synonym groups must only join terms that mean the same thing; never join distinct lens products, technologies or conditions. S10: identity_families = product family names checked against the published text at build time (a name not on the site is dropped); intent_cues = question words that are optional and steer ranking; product_generic = words ignored when matching store frames. S11: frame_attributes = published frame wording (value groups); service_terms = bilingual customer-service vocabulary grounded in published pages; features = release-scope switches (Option B turns off brand listing, attribute notes and availability notes). identity_coatings = families that are coatings or treatments (offered across indexes): a refractive index on the same page is enough; for lens designs and tiers the index must be written next to the model name.",
+ "_comment": "Search V3.0 Lite configuration. Edited by hand; read by tools/search/build_search_index.py, which copies what the browser needs into each index file. stopwords: words ignored in queries. synonyms: groups of terms that mean the same thing (never join distinct products or conditions). aliases: spellings. identity_families / identity_coatings: lens names, kept only if the site publishes them. frame_attributes: published frame wording. product_generic: words ignored when matching store frames. lens_generic: words that are not part of a lens name. service_topics: bilingual service vocabulary, each topic mapped to existing pages; a page is kept only if its text uses one of the topic's words.",
  "exclude_files": [
   "404.html",
   "googlea08b0e6d179dfe6a.html"
@@ -315,7 +315,8 @@
   "ha noi": "hanoi",
   "hanoi": "ha noi",
   "eyeglasses": "glasses",
-  "spectacles": "glasses"
+  "spectacles": "glasses",
+  "chiet xuat": "chiet suat"
  },
  "drop_block_patterns": [
   "^(Trang chủ|Home) ›",
@@ -362,176 +363,6 @@
   "blue uv capture",
   "gen s"
  ],
- "intent_cues": {
-  "vi": {
-   "comparison": [
-    "so sanh",
-    "khac nhau",
-    "khac gi",
-    "khac",
-    "giua",
-    "hay la",
-    "vs",
-    "versus",
-    "nhau",
-    "hon"
-   ],
-   "price": [
-    "gia",
-    "gia ca",
-    "bao nhieu",
-    "bao nhieu tien",
-    "chi phi",
-    "mat tien",
-    "mat phi",
-    "ton tien",
-    "re",
-    "mien phi",
-    "tra phi",
-    "trieu",
-    "tr",
-    "million",
-    "nghin",
-    "ngan",
-    "thousand",
-    "vnd",
-    "d",
-    "k"
-   ],
-   "time": [
-    "bao lau",
-    "may ngay",
-    "bao gio",
-    "khi nao",
-    "nhanh",
-    "lay lien",
-    "bao nhieu ngay"
-   ],
-   "info": [
-    "la gi",
-    "nhu the nao",
-    "the nao",
-    "tai sao",
-    "vi sao",
-    "co nen",
-    "co tot",
-    "tot khong",
-    "loai nao",
-    "nao tot",
-    "tot nhat",
-    "cach"
-   ],
-   "stock": [
-    "con hang",
-    "het hang",
-    "co san",
-    "san hang"
-   ],
-   "filler": [
-    "su",
-    "dung",
-    "deo",
-    "mua",
-    "bi",
-    "nguoi",
-    "toi",
-    "vay",
-    "nua",
-    "giup",
-    "xin",
-    "hoi",
-    "roi",
-    "chua",
-    "that",
-    "a"
-   ]
-  },
-  "en": {
-   "comparison": [
-    "vs",
-    "versus",
-    "difference",
-    "differences",
-    "different",
-    "differ",
-    "compare",
-    "compared",
-    "comparison",
-    "between",
-    "better",
-    "which"
-   ],
-   "price": [
-    "price",
-    "prices",
-    "pricing",
-    "cost",
-    "costs",
-    "how much",
-    "cheap",
-    "cheapest",
-    "expensive",
-    "affordable",
-    "free",
-    "trieu",
-    "tr",
-    "million",
-    "nghin",
-    "ngan",
-    "thousand",
-    "vnd",
-    "d",
-    "k"
-   ],
-   "time": [
-    "how long",
-    "how fast",
-    "how soon",
-    "how quickly",
-    "fast",
-    "quick",
-    "quickly",
-    "ready",
-    "wait",
-    "waiting",
-    "turnaround",
-    "soon"
-   ],
-   "info": [
-    "what is",
-    "what are",
-    "how to",
-    "why",
-    "should",
-    "worth",
-    "worth it",
-    "need",
-    "best",
-    "good",
-    "benefits",
-    "explained",
-    "explain"
-   ],
-   "stock": [
-    "in stock",
-    "stock",
-    "available",
-    "availability"
-   ],
-   "filler": [
-    "use",
-    "using",
-    "get",
-    "buy",
-    "want",
-    "looking",
-    "please",
-    "me",
-    "really",
-    "just"
-   ]
-  }
- },
  "product_generic": [
   "gong",
   "kinh",
@@ -548,15 +379,6 @@
   "eyewear",
   "pair",
   "sunglass"
- ],
- "service_categories": [
-  "Dịch vụ",
-  "Chính sách",
-  "Hỏi đáp",
-  "Cửa hàng",
-  "Service",
-  "Policy",
-  "FAQ"
  ],
  "store": {
   "url": "/cua-hang.html",
@@ -631,118 +453,6 @@
    ]
   }
  },
- "service_terms": [
-  [
-   "mo cua",
-   "gio mo cua",
-   "opening hours",
-   "opening times",
-   "open",
-   "hours",
-   "closing time"
-  ],
-  [
-   "ngay le",
-   "ngay le tet",
-   "le tet",
-   "nghi le",
-   "tet",
-   "public holiday",
-   "public holidays",
-   "holiday",
-   "holidays"
-  ],
-  [
-   "hen truoc",
-   "dat hen",
-   "dat lich",
-   "can hen",
-   "appointment",
-   "booking",
-   "walk in"
-  ],
-  [
-   "thanh toan",
-   "thanh toan the",
-   "tra bang the",
-   "quet the",
-   "the tin dung",
-   "the ghi no",
-   "tien mat",
-   "payment",
-   "pay",
-   "card",
-   "cards",
-   "credit card",
-   "debit card",
-   "mastercard",
-   "cash",
-   "truc tuyen",
-   "online",
-   "thanh toan online",
-   "tra tien online",
-   "gio hang",
-   "them vao gio",
-   "cart",
-   "shopping cart"
-  ],
-  [
-   "giao hang",
-   "gui kinh",
-   "chuyen phat",
-   "nuoc ngoai",
-   "ra nuoc ngoai",
-   "delivery",
-   "shipping",
-   "ship",
-   "post",
-   "courier",
-   "abroad",
-   "overseas",
-   "another country"
-  ],
-  [
-   "nhan kinh",
-   "lay kinh",
-   "den lay",
-   "collect",
-   "collecting",
-   "pick up",
-   "pickup"
-  ],
-  [
-   "chinh gong",
-   "sua gong",
-   "sua kinh",
-   "thay ve mui",
-   "repair",
-   "repairs",
-   "fix",
-   "adjust",
-   "adjustment"
-  ],
-  [
-   "bao hanh",
-   "warranty",
-   "guarantee"
-  ],
-  [
-   "doi tra",
-   "hoan tien",
-   "doi kinh",
-   "returns",
-   "return policy",
-   "return",
-   "refund",
-   "refunds",
-   "exchange"
-  ]
- ],
- "features": {
-  "brand_list": true,
-  "attribute_notes": true,
-  "availability_notes": true
- },
  "identity_coatings": [
   "crizal",
   "crizal rock",
@@ -759,5 +469,526 @@
   "xtractive",
   "color touch",
   "gen s"
+ ],
+ "stopwords": {
+  "vi": [
+   "la",
+   "gi",
+   "cua",
+   "cho",
+   "va",
+   "voi",
+   "cac",
+   "nhung",
+   "mot",
+   "nay",
+   "o",
+   "tai",
+   "ma",
+   "nhu",
+   "the",
+   "nao",
+   "co",
+   "khong",
+   "duoc",
+   "de",
+   "phai",
+   "nen",
+   "hay",
+   "sau",
+   "nhieu",
+   "muon",
+   "minh",
+   "a",
+   "ah",
+   "oi",
+   "nhe",
+   "vay",
+   "roi",
+   "that",
+   "bi",
+   "lam",
+   "sao",
+   "tot",
+   "hon",
+   "rat",
+   "qua"
+  ],
+  "en": [
+   "the",
+   "a",
+   "an",
+   "of",
+   "for",
+   "in",
+   "to",
+   "and",
+   "or",
+   "is",
+   "are",
+   "what",
+   "how",
+   "do",
+   "does",
+   "with",
+   "my",
+   "i",
+   "at",
+   "on",
+   "by",
+   "it",
+   "be",
+   "can",
+   "should",
+   "which",
+   "your",
+   "you",
+   "from",
+   "another",
+   "this",
+   "that",
+   "there",
+   "will",
+   "would",
+   "could",
+   "if",
+   "when",
+   "where",
+   "why",
+   "who",
+   "than",
+   "then",
+   "so",
+   "as",
+   "up",
+   "out",
+   "any",
+   "some",
+   "get",
+   "have",
+   "has",
+   "had",
+   "did",
+   "was",
+   "were",
+   "been",
+   "me",
+   "we",
+   "us",
+   "our",
+   "am",
+   "about",
+   "into",
+   "please",
+   "tell",
+   "know",
+   "need",
+   "want",
+   "worth",
+   "really",
+   "actually",
+   "anything",
+   "something",
+   "thing",
+   "things",
+   "got",
+   "much",
+   "many",
+   "lot",
+   "very",
+   "too",
+   "also",
+   "just",
+   "still",
+   "even",
+   "ever",
+   "its",
+   "they",
+   "them",
+   "their",
+   "these",
+   "those",
+   "such",
+   "like"
+  ]
+ },
+ "lens_generic": [
+  "trong",
+  "kinh",
+  "gia",
+  "bao nhieu",
+  "la gi",
+  "co tot",
+  "tot",
+  "review",
+  "so sanh",
+  "vs",
+  "lens",
+  "lenses",
+  "price",
+  "cost",
+  "glasses",
+  "hanoi",
+  "ha noi",
+  "mua",
+  "o dau",
+  "buy",
+  "where",
+  "da trong",
+  "don trong",
+  "doi mau",
+  "trong kinh",
+  "kinh mat",
+  "lop phu",
+  "coating",
+  "phu",
+  "loai",
+  "dong",
+  "model",
+  "version",
+  "ban"
+ ],
+ "service_topics": [
+  {
+   "id": "eye-test",
+   "vi": {
+    "terms": [
+     "do mat",
+     "kiem tra mat",
+     "kham mat",
+     "do thi luc",
+     "do kinh",
+     "eye test"
+    ],
+    "pages": [
+     "/do-mat-mien-phi-tron-doi.html",
+     "/cau-hoi-thuong-gap.html"
+    ]
+   },
+   "en": {
+    "terms": [
+     "eye test",
+     "eye exam",
+     "eye examination",
+     "sight test",
+     "vision test",
+     "eye check",
+     "refraction"
+    ],
+    "pages": [
+     "/en/eye-test-hanoi.html",
+     "/en/faq.html"
+    ]
+   }
+  },
+  {
+   "id": "hours",
+   "vi": {
+    "terms": [
+     "gio mo cua",
+     "mo cua",
+     "dong cua",
+     "may gio",
+     "gio lam viec",
+     "ngay le",
+     "le tet",
+     "tet",
+     "chu nhat"
+    ],
+    "pages": [
+     "/kinh-mat-gan-day.html",
+     "/"
+    ]
+   },
+   "en": {
+    "terms": [
+     "opening hours",
+     "opening times",
+     "open",
+     "hours",
+     "closing time",
+     "closed",
+     "holiday",
+     "holidays",
+     "public holiday",
+     "tet",
+     "sunday"
+    ],
+    "pages": [
+     "/en/",
+     "/en/faq.html"
+    ]
+   }
+  },
+  {
+   "id": "turnaround",
+   "vi": {
+    "terms": [
+     "lay ngay",
+     "lay lien",
+     "bao lau",
+     "may ngay",
+     "trong ngay",
+     "bao nhieu ngay",
+     "bao lau thi co",
+     "mat bao lau",
+     "nhanh"
+    ],
+    "pages": [
+     "/cat-kinh-can-lay-ngay.html",
+     "/cau-hoi-thuong-gap.html"
+    ]
+   },
+   "en": {
+    "terms": [
+     "same day",
+     "same-day",
+     "how long",
+     "turnaround",
+     "how many days",
+     "ready",
+     "wait",
+     "waiting",
+     "how fast",
+     "how quickly",
+     "quick"
+    ],
+    "pages": [
+     "/en/same-day-glasses-hanoi.html",
+     "/en/faq.html"
+    ]
+   }
+  },
+  {
+   "id": "payment",
+   "vi": {
+    "terms": [
+     "thanh toan",
+     "tra tien",
+     "the tin dung",
+     "the ghi no",
+     "quet the",
+     "tien mat",
+     "chuyen khoan",
+     "the visa",
+     "visa card",
+     "mastercard",
+     "tra truoc",
+     "dat coc",
+     "tra gop"
+    ],
+    "pages": [
+     "/chinh-sach-thanh-toan.html"
+    ]
+   },
+   "en": {
+    "terms": [
+     "payment",
+     "pay",
+     "paying",
+     "card",
+     "credit card",
+     "debit card",
+     "cash",
+     "bank transfer",
+     "visa card",
+     "mastercard",
+     "deposit",
+     "pay online"
+    ],
+    "pages": [
+     "/en/payment-policy.html"
+    ]
+   }
+  },
+  {
+   "id": "delivery",
+   "vi": {
+    "terms": [
+     "giao hang",
+     "giao kinh",
+     "gui kinh",
+     "ship",
+     "giao tan nha",
+     "chuyen phat",
+     "phi giao",
+     "phi ship",
+     "nhan tai nha"
+    ],
+    "pages": [
+     "/chinh-sach-giao-hang.html"
+    ]
+   },
+   "en": {
+    "terms": [
+     "delivery",
+     "deliver",
+     "shipping",
+     "ship",
+     "courier",
+     "hotel",
+     "post",
+     "send"
+    ],
+    "pages": [
+     "/en/delivery-policy.html"
+    ]
+   }
+  },
+  {
+   "id": "international",
+   "vi": {
+    "terms": [
+     "nuoc ngoai",
+     "quoc te",
+     "ra nuoc ngoai",
+     "gui ve nuoc"
+    ],
+    "pages": [
+     "/chinh-sach-giao-hang.html"
+    ]
+   },
+   "en": {
+    "terms": [
+     "abroad",
+     "overseas",
+     "international",
+     "another country",
+     "ship home",
+     "send home"
+    ],
+    "pages": [
+     "/en/delivery-policy.html"
+    ]
+   }
+  },
+  {
+   "id": "warranty",
+   "vi": {
+    "terms": [
+     "bao hanh"
+    ],
+    "pages": [
+     "/chinh-sach-bao-hanh.html"
+    ]
+   },
+   "en": {
+    "terms": [
+     "warranty",
+     "guarantee"
+    ],
+    "pages": [
+     "/en/warranty-policy.html"
+    ]
+   }
+  },
+  {
+   "id": "returns",
+   "vi": {
+    "terms": [
+     "doi tra",
+     "hoan tien",
+     "tra hang",
+     "tra lai",
+     "doi kinh",
+     "doi gong"
+    ],
+    "pages": [
+     "/chinh-sach-doi-tra.html"
+    ]
+   },
+   "en": {
+    "terms": [
+     "return",
+     "returns",
+     "refund",
+     "exchange",
+     "money back"
+    ],
+    "pages": [
+     "/en/returns-policy.html"
+    ]
+   }
+  },
+  {
+   "id": "repairs",
+   "vi": {
+    "terms": [
+     "sua kinh",
+     "sua gong",
+     "chinh gong",
+     "nan gong",
+     "thay ve mui",
+     "ve mui",
+     "thay oc",
+     "oc vit",
+     "gong bi lech",
+     "gay gong"
+    ],
+    "pages": [
+     "/chinh-sach-bao-hanh.html",
+     "/cau-hoi-thuong-gap.html"
+    ]
+   },
+   "en": {
+    "terms": [
+     "repair",
+     "repairs",
+     "fix",
+     "adjust",
+     "adjustment",
+     "nose pad",
+     "nose pads",
+     "screw",
+     "broken frame",
+     "bent"
+    ],
+    "pages": [
+     "/en/warranty-policy.html",
+     "/en/faq.html"
+    ]
+   }
+  },
+  {
+   "id": "contact",
+   "vi": {
+    "terms": [
+     "lien he",
+     "so dien thoai",
+     "sdt",
+     "hotline",
+     "zalo",
+     "whatsapp",
+     "dia chi",
+     "o dau",
+     "chi duong",
+     "ban do",
+     "cua hang o dau"
+    ],
+    "pages": [
+     "/kinh-mat-gan-day.html",
+     "/"
+    ]
+   },
+   "en": {
+    "terms": [
+     "contact",
+     "phone",
+     "phone number",
+     "call",
+     "zalo",
+     "whatsapp",
+     "address",
+     "location",
+     "directions",
+     "map",
+     "find you"
+    ],
+    "pages": [
+     "/en/",
+     "/en/faq.html"
+    ]
+   }
+  }
  ]
 }

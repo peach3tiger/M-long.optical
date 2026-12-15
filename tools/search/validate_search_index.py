@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Search V2.0 index validator. Exit 0 = the committed search files are safe to publish.
+"""Search index validator (V3.0 Lite, format 3). Exit 0 = the committed search files are safe to publish.
 
   python3 tools/search/validate_search_index.py               # all checks
   python3 tools/search/validate_search_index.py --stamp       # also write the site-search.js

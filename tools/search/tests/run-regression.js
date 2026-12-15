@@ -59,7 +59,10 @@ function present(e, q) {
   /* The query as a phrase (accents, case and punctuation ignored) in any field of any page. */
   const P = e.parse(q);
   if (!P.toks.length) return false;
-  return e.docs.some(d => Object.values(d.cmp).some(c => c.indexOf(P.phrase) >= 0));
+  /* V3 keeps the folded text per page in e.cmp (one entry per field); V2 kept it on each doc. */
+  const phrase = P.phrase || (" " + P.toks.join(" ") + " ");
+  const pages = e.cmp || e.docs.map(d => d.cmp);
+  return pages.some(c => Object.values(c || {}).some(x => x.indexOf(phrase) >= 0));
 }
 
 function judge(c, urls, total) {

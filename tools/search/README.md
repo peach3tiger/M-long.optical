@@ -315,9 +315,16 @@ Known limits found by the S10 held-out benchmark were worked on in S11 (below).
 
 | Step | What it does | Who does it | File |
 |---|---|---|---|
-| Generation | rewrites the four JSON files from the pages | `build_search_index.py` (today: by hand) | `ci/search-index-autogen.yml` (proposed, opens a PR) |
-| Freshness validation | fails when committed JSON differs from a fresh build, has duplicates, missing pages, broken sitemap URLs or a wrong engine stamp | `validate_search_index.py` | `ci/search-index.yml` (proposed, validation only) |
+| Generation | rewrites the four JSON files from the pages | `build_search_index.py` (by hand in the content PR, or by the bot after merge) | `.github/workflows/search-index-autogen.yml` (opens one Draft PR; never pushes to main) |
+| Freshness validation | fails on content defects found on a fresh build (sitemap URL without a file, duplicate URLs, broken result URLs, engine stamp, coverage test); a stale committed index fails only when the PR itself commits index files, otherwise it is a warning | `validate_search_index.py` + `tests/coverage_v3.py` | `.github/workflows/search-index.yml` (validation only, read-only) |
 | Deployment | GitHub Pages publishes `main` as it is | unchanged | none (nothing new is deployed by these files) |
 
-Validation alone does not generate anything. Neither file is active; both need the owner's separate
-approval to be copied into `.github/workflows/`.
+Both workflows are revision 2 (final review: `WORKFLOW-REVIEW.md` of the release package). The copies in
+`tools/search/ci/` are the reference and must stay identical to `.github/workflows/`.
+
+Publishing (Path A, recommended): rebuild the index in the same PR as the article, so search is current the moment
+the PR is merged. Path B (safety net): if the index was not rebuilt, the check warns, and after merge the bot opens a
+Draft PR `bot/search-index-<sha>`; the owner marks it Ready for review (the check then runs), and merges it. Merging
+is the deployment step. Only one bot PR is open at a time; an older one is closed as superseded.
+
+Turning it off: GitHub → Actions → the workflow → Disable workflow (reversible), or revert the activation commit.

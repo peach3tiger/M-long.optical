@@ -1,35 +1,78 @@
-# Search V2.0 — PROPOSED GitHub Actions check (VALIDATION ONLY, it never generates). NOT ACTIVE.
-# Generation is a separate proposal: ci/search-index-autogen.yml.
-# It only runs once copied to .github/workflows/search-index.yml, which needs the owner's
-# separate approval. It never commits or pushes (no commit loops): it fails the pull request
-# when the committed search index is stale, invalid or incomplete, so a broken index cannot
-# reach main (GitHub Pages publishes main as is). To make it blocking, add it as a required
-# status check in the branch protection rule for main.
+# Search V3.0 Core — search index validation check, revision 2 (VALIDATION ONLY: it never writes).
+# Runs only from .github/workflows/search-index.yml (activated with owner approval); tools/search/ci/ holds the
+# reference copy, which must stay identical.
+#
+# What it fails on (any pull request, push to main or manual run):
+#   real content defects found on a FRESH build of the index: a sitemap URL with no file, a duplicate URL in
+#   sitemap.xml, an obsolete or non-canonical page in the index, a broken result URL, a missing title, the
+#   engine stamp, and the full-text coverage test.
+# Stale committed index:
+#   - FAIL only when the pull request itself commits search-index / search-body files (they must then be current);
+#   - otherwise a WARNING, so a content-only pull request is never blocked. After it reaches main, the autogen
+#     workflow opens a Draft PR with the regenerated index. Running build_search_index.py in the same pull
+#     request remains the recommended path: then there is no gap at all.
+# No `paths:` filter on pull_request: a required check skipped by a path filter stays "Pending" and would block
+# unrelated pull requests. The whole job takes about 20 s of script time.
+# `ready_for_review` starts the check when the owner marks the bot's Draft PR ready. A PR opened by
+# GITHUB_TOKEN gets its runs in an "approval-required" state; either click starts the check.
 name: Search index check
 on:
   pull_request:
     branches: [main]
-    paths: ["**.html", "sitemap.xml", "assets/site-search.js", "tools/search/**", "search-*.json", "en/search-*.json"]
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
-    paths: ["**.html", "sitemap.xml", "assets/site-search.js", "tools/search/**", "search-*.json", "en/search-*.json"]
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: search-index-check-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
       - run: pip install -r tools/search/requirements.txt
-      - name: Validate index (stale, duplicates, coverage, canonical URLs, engine version)
-        run: python3 tools/search/validate_search_index.py
-      - name: Deterministic full-text coverage (pages, unique phrases, titles, frames, product URLs)
-        run: python3 tools/search/tests/coverage_v3.py
-      - name: Query regression (report only; V2-era bar, not a release gate for V3.0 Lite)
+      - name: Does this pull request commit search index files?
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          strict=false
+          if [ "$EVENT" = "pull_request" ] && git diff --name-only HEAD^1 HEAD -- \
+               search-index.json search-body.json en/search-index.json en/search-body.json | grep -q .; then
+            strict=true
+          fi
+          echo "strict=$strict" >> "$GITHUB_OUTPUT"
+          echo "index files committed by this pull request: $strict"
+      - name: Committed index as it is (stale, duplicates, coverage, canonical URLs, engine stamp)
+        id: committed
+        run: |
+          set +e
+          python3 tools/search/validate_search_index.py
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+      - name: Content defects on a fresh build (never committed)
+        run: |
+          python3 tools/search/build_search_index.py
+          python3 tools/search/validate_search_index.py --stamp
+          python3 tools/search/tests/coverage_v3.py
+      - name: Query regression (report only; V2-era bar, not a release gate for V3.0 Core)
         run: node tools/search/tests/run-regression.js || true
+      - name: Decision on the committed index
+        env:
+          STRICT: ${{ steps.scope.outputs.strict }}
+          RC: ${{ steps.committed.outputs.rc }}
+        run: |
+          if [ "$RC" = "0" ]; then echo "Committed search index is current."; exit 0; fi
+          if [ "$STRICT" = "true" ]; then
+            echo "::error::This pull request commits search index files that are not current. Run python3 tools/search/build_search_index.py and commit the four JSON files again."
+            exit 1
+          fi
+          echo "::warning::The committed search index does not include this change yet. The content itself passed. After merge, the autogen workflow opens a Draft PR with the regenerated index; until that PR is merged, search shows the previous index. To avoid the gap, run python3 tools/search/build_search_index.py in this pull request."

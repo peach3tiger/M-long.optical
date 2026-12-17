@@ -7,6 +7,7 @@ outside tables, nav, header, footer)."""
 import json,re,sys,pathlib
 from bs4 import BeautifulSoup
 R=pathlib.Path(sys.argv[1]); SITE="https://manhlongoptical.com"
+DROP=[re.compile(x) for x in json.loads((R/"tools/search/search-config.json").read_text(encoding="utf-8")).get("drop_block_patterns",[])]
 urls=re.findall(r"<loc>\s*"+re.escape(SITE)+r"([^<\s]*)\s*</loc>",(R/"sitemap.xml").read_text(encoding="utf-8"))
 def clean(s): return re.sub(r"\s+"," ",s.replace("\xa0"," ")).strip()
 out={}
@@ -49,6 +50,9 @@ for u in dict.fromkeys(urls):
         t.decompose()
     # text shown to visitors only: template placeholders ({{ ... }}) are filled in by the browser
     paras=[clean(x.get_text(" ")) for x in main.find_all(["p","li","dd","dt","blockquote","figcaption"]) if clean(x.get_text(" ")) and "{{" not in x.get_text()]
+    # blocks the index generator drops on purpose (search-config.json "drop_block_patterns", e.g. "Written by Alvin ·"
+    # bylines) are not searchable by design, so they must not be picked as unique phrases
+    paras=[x for x in paras if not any(r.search(x) for r in DROP)]
     out[u]={"lang":"en" if u.startswith("/en/") else "vi","title":title,"h1":h1,"desc":desc,"heads":heads,"tables":tables,"faq":[x for x in faq if x],"paras":paras}
 json.dump(out,open(sys.argv[2],"w"),ensure_ascii=False,indent=0)
 print(len(out),"pages;",sum(1 for v in out.values() if v["faq"]),"with FAQ;",sum(1 for v in out.values() if v["tables"]),"with tables")

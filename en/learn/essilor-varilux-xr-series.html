@@ -195,12 +195,11 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e
 .la .xr-claims table{min-width:640px}
 @media (max-width:720px){.la .la-scroll-hint{display:block}}
 @media (min-width:721px){
-.la .la-table:not(.xr-range){box-sizing:border-box;width:max(100%,min(1100px,calc(100vw - 64px)));position:relative;left:50%;transform:translateX(-50%)}
 .la .la-table:not(.xr-range) table{table-layout:fixed;min-width:0}
 .la .xr-cmp thead th:first-child{width:34%}
 .la .xr-cmp thead th:not(:first-child){width:22%}
-.la .xr-claims thead th:nth-child(1){width:28%}
-.la .xr-claims thead th:nth-child(2){width:18%}
+.la .xr-claims thead th:nth-child(1){width:26%}
+.la .xr-claims thead th:nth-child(2){width:20%}
 .la .xr-claims thead th:nth-child(3){width:24%}
 .la .xr-claims thead th:nth-child(4){width:30%}
 .la .xr-price thead th:first-child{width:12%}
@@ -232,6 +231,25 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e
 .la .xr-video .shopvideo__notice[hidden]{display:none}
 .la .xr-video .shopvideo__notice button{font:inherit;color:#7A5A2B;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .la .xr-video .shopvideo__caption{font-size:13px;color:#6E6759;margin:8px 0 0;line-height:1.5;text-align:center}
+
+/* Varilux XR article only: one shared content column (desktop and tablet, >=721px).
+   Headings, text, images, tables and sections all share the same left and right edge:
+   up to 1000px, centred. Both side gutters are 96px at every width from 721px up, so the
+   column never runs under the WhatsApp/Zalo buttons (right) or the cookie button (left);
+   on tablets the column narrows instead. No breakout, no transform.
+   Body text 18px / 1.68 on desktop and tablet; mobile (<=720px) keeps its current size. */
+@media (min-width:721px){
+.la{max-width:1192px;padding-left:96px;padding-right:96px;font-size:18px;line-height:1.68}
+.la h3,.la .la-faq h3{font-size:18px}
+}
+/* Tablet column (721-900px wide screens, column about 530-710px): let the browser size the
+   table columns from their content, slightly tighter cell padding, and let an English price
+   ("VND 25,580,000") break after "VND". Same font size; nothing is cut. */
+@media (min-width:721px) and (max-width:900px){
+.la .la-table:not(.xr-range) table{table-layout:auto}
+.la .la-table th,.la .la-table td{padding-left:10px;padding-right:10px}
+.la .xr-price td{white-space:normal}
+}
 </style>
 </head>
 <body>

@@ -195,12 +195,12 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e
 .la .xr-claims table{min-width:640px}
 @media (max-width:720px){.la .la-scroll-hint{display:block}}
 @media (min-width:721px){
-.la .la-table:not(.xr-range){box-sizing:border-box;width:max(100%,min(1100px,calc(100vw - 64px)));position:relative;left:50%;transform:translateX(-50%)}
+/* G.2: no transform, no 100vw. Wide tables sit in a centered 1100px column (see end of this block). */
 .la .la-table:not(.xr-range) table{table-layout:fixed;min-width:0}
 .la .xr-cmp thead th:first-child{width:34%}
 .la .xr-cmp thead th:not(:first-child){width:22%}
-.la .xr-claims thead th:nth-child(1){width:28%}
-.la .xr-claims thead th:nth-child(2){width:18%}
+.la .xr-claims thead th:nth-child(1){width:26%}
+.la .xr-claims thead th:nth-child(2){width:20%}
 .la .xr-claims thead th:nth-child(3){width:24%}
 .la .xr-claims thead th:nth-child(4){width:30%}
 .la .xr-price thead th:first-child{width:12%}
@@ -232,6 +232,19 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e
 .la .xr-video .shopvideo__notice[hidden]{display:none}
 .la .xr-video .shopvideo__notice button{font:inherit;color:#7A5A2B;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .la .xr-video .shopvideo__caption{font-size:13px;color:#6E6759;margin:8px 0 0;line-height:1.5;text-align:center}
+
+/* G.2 - Varilux XR article only: two centred widths on one axis (desktop >=721px).
+   Reading column: 664px text inside the old 704px box. Wide tables: up to 1100px.
+   .la widens to 1100px + gutters; padding % resolves against the page width, so the
+   gutters stay equal on both sides (min 20px, max 96px = clear of the floating
+   contact buttons and the cookie button). Every direct child keeps the reading
+   column through equal side margins; only the five wide tables use the full width. */
+@media (min-width:721px){
+.la{max-width:1292px;padding-left:clamp(20px,calc((100% - 664px) / 2),96px);padding-right:clamp(20px,calc((100% - 664px) / 2),96px)}
+.la > :not(.la-table){margin-left:max(0px,calc((100% - 664px) / 2));margin-right:max(0px,calc((100% - 664px) / 2))}
+.la > .la-table.xr-range{margin-left:max(0px,calc((100% - 664px) / 2));margin-right:max(0px,calc((100% - 664px) / 2))}
+.la > .la-table:not(.xr-range){margin-left:0;margin-right:0;width:auto;max-width:1100px}
+}
 </style>
 </head>
 <body>

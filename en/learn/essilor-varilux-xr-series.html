@@ -189,6 +189,24 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e
 .la .xr-range th,.la .xr-range td{padding:9px 5px;font-size:12px}
 }
 
+/* Varilux XR series article only: wide data tables (page-scoped; learn.css untouched) */
+.la .la-table tbody th{white-space:normal}
+.la .xr-cmp table{min-width:540px}
+.la .xr-claims table{min-width:640px}
+@media (max-width:720px){.la .la-scroll-hint{display:block}}
+@media (min-width:721px){
+.la .la-table:not(.xr-range){box-sizing:border-box;width:max(100%,min(1100px,calc(100vw - 64px)));position:relative;left:50%;transform:translateX(-50%)}
+.la .la-table:not(.xr-range) table{table-layout:fixed;min-width:0}
+.la .xr-cmp thead th:first-child{width:34%}
+.la .xr-cmp thead th:not(:first-child){width:22%}
+.la .xr-claims thead th:nth-child(1){width:28%}
+.la .xr-claims thead th:nth-child(2){width:18%}
+.la .xr-claims thead th:nth-child(3){width:24%}
+.la .xr-claims thead th:nth-child(4){width:30%}
+.la .xr-price thead th:first-child{width:12%}
+.la .xr-price thead th:not(:first-child){width:22%}
+}
+
 /* page-scoped additions for the Varilux XR series article only */
 .la .xr-hero-wide img{aspect-ratio:2560/978;object-fit:contain}
 .la .xr-fig{margin:6px 0 28px}
@@ -341,7 +359,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2 id="evidence">The scientific evidence and how to read it</h2>
 <p>The numbers quoted for Varilux XR series come from two different kinds of source, and they should be read differently.</p>
 <p class="la-scroll-hint">Swipe the table sideways to see all columns →</p>
-<div class="la-table" tabindex="0" role="region" aria-label="Essilor claims about Varilux XR series and the type of evidence behind each">
+<div class="la-table xr-claims" tabindex="0" role="region" aria-label="Essilor claims about Varilux XR series and the type of evidence behind each">
 <table><caption>Essilor's claims and the evidence behind them</caption>
 <thead><tr><th scope="col">Claim</th><th scope="col">Type of evidence</th><th scope="col">Conditions</th><th scope="col">How to read it</th></tr></thead>
 <tbody>
@@ -386,7 +404,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2 id="compare">XR Design vs XR Track vs XR Pro</h2>
 <p>All three versions share XR-motion. What changes is which measurements go into the design calculation.</p>
 <p class="la-scroll-hint">Swipe the table sideways to see all columns →</p>
-<div class="la-table" tabindex="0" role="region" aria-label="Varilux XR Design, XR Track and XR Pro compared">
+<div class="la-table xr-cmp" tabindex="0" role="region" aria-label="Varilux XR Design, XR Track and XR Pro compared">
 <table><caption>Ordering parameters, per the Essilor Vietnam catalogue</caption>
 <thead><tr><th scope="col">Parameter</th><th scope="col">XR Design</th><th scope="col">XR Track</th><th scope="col">XR Pro</th></tr></thead>
 <tbody>

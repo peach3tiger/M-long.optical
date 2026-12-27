@@ -17,9 +17,11 @@ Language switcher target, in this order (see other_lang_href):
   4. the other language's homepage.
 
 Three variants, same template:
-  page   every article, policy, landing and listing page (inner width 1080px)
-  home   / and /en/ (1240px, like the page's .wrap) plus the homepage's footer link row.
-         Written by tools/store-footer.py, which imports render() from this file.
+  page   the compact footer: every page that is not listed below (inner width 1080px)
+  home   the main footer: / and /en/ (1240px, like the page's .wrap) plus the footer link row
+         and the company line. The two homepages are written by tools/store-footer.py, which
+         imports render() from this file. The pages in tools/site-footer-main-pages.txt get the
+         same footer from here; their link row is read from store-footer.py, so there is one list.
   store  /cua-hang.html (1600px, like that page). The page is rendered in the browser and
          switches language without reloading, so both language sets are written and
          assets/site-footer.css shows the one matching the page's data-lang. Its footer
@@ -30,6 +32,7 @@ so the existing click listeners in each page's <head> record them with the exist
 No tracking code here.
 
 Run from the repo root:  python3 tools/site-footer.py
+Only the pages in the main-footer list:  python3 tools/site-footer.py --main-pages
 Idempotent: re-running replaces the existing block. Run again after adding new pages.
 Edit CONTENT to change wording or links; edit render() to change structure (all pages follow).
 """
@@ -42,6 +45,8 @@ CSS_LINK = '<link rel="stylesheet" href="/assets/site-footer.css">'
 SKIP_DIRS = {'.git', 'docs', 'templates', 'vendor', 'tools'}
 HOME_PAGES = {'index.html': 'vi', 'en/index.html': 'en'}
 STORE_PAGE = 'cua-hang.html'
+# Pages that carry the homepage's main footer (one path per line, relative to the repo root).
+MAIN_PAGES_FILE = ROOT / 'tools' / 'site-footer-main-pages.txt'
 
 # Same values as every existing contact link and the LocalBusiness schema.
 TEL = 'tel:+84777986999'
@@ -269,6 +274,19 @@ def put(s, block, rel):
     return FOOTER_RE.sub(lambda m: block, s, count=1)
 
 
+def main_pages():
+    lines = (l.strip() for l in MAIN_PAGES_FILE.read_text(encoding='utf-8').splitlines())
+    return {l for l in lines if l and not l.startswith('#')}
+
+
+def nav_row(s, links):
+    """The homepage's footer link row for page `s`. Same rule as store-footer.py: the language and
+    mailto entries are left out, and links the page's own header already shows are hidden on phones."""
+    hdr = re.search(r'<header\b[\s\S]*?</header>', s)
+    in_header = set(re.findall(r'href="([^"]+)"', hdr.group(0))) if hdr else set()
+    return [(h, t, h in in_header) for h, t, code in links if not code and not h.startswith('mailto:')]
+
+
 def load_store_footer():
     spec = importlib.util.spec_from_file_location('store_footer', ROOT / 'tools' / 'store-footer.py')
     mod = importlib.util.module_from_spec(spec)
@@ -277,10 +295,15 @@ def load_store_footer():
 
 
 def main():
+    only_main = '--main-pages' in sys.argv[1:]
+    main_set = main_pages()
+    sf = load_store_footer()
     changed, same, skipped = [], [], []
     for path in sorted(ROOT.rglob('*.html')):
         rel = path.relative_to(ROOT).as_posix()
         if any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts) or rel in HOME_PAGES:
+            continue
+        if only_main and rel not in main_set:
             continue
         s = path.read_text(encoding='utf-8')
         if '<footer' not in s:
@@ -291,15 +314,21 @@ def main():
         else:
             lang = page_lang(s)
             href, exact = other_lang_href(s, lang, rel)
-            block = render(lang, href, exact=exact)
+            if rel in main_set:
+                block = render(lang, href, 'home', nav=nav_row(s, sf.CONTENT[lang]['footer_links']), exact=exact)
+            else:
+                block = render(lang, href, exact=exact)
         new = put(s, block, rel)
         (changed if new != s else same).append(rel)
         if new != s:
             path.write_text(new, encoding='utf-8')
+    missing = main_set - set(changed) - set(same)
+    if missing:
+        sys.exit('site-footer: listed in %s but not written: %s' % (MAIN_PAGES_FILE.name, ', '.join(sorted(missing))))
     # The two homepages: the store block and the footer are written together by store-footer.py.
-    sf = load_store_footer()
-    for lang in sf.CONTENT:
-        sf.apply(lang)
+    if not only_main:
+        for lang in sf.CONTENT:
+            sf.apply(lang)
     print('site-footer: %d page(s) updated, %d already current, %d without a footer (%s)' % (
         len(changed), len(same), len(skipped), ', '.join(skipped)))
 
